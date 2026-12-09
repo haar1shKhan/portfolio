@@ -58,14 +58,15 @@ const About = () => {
           start: "top top",
           end: () =>
             "+=" + (IMAGE_PHASE_PX + READ_PAUSE_PX + horizontalDistance() + SPREAD_PX),
-          scrub: true,
+          scrub: 0.9,
           pin: true,
           pinSpacing: true,
           invalidateOnRefresh: true,
           snap: {
             snapTo: "labels",
-            duration: { min: 0.2, max: 0.6 },
-            ease: "power1.inOut",
+            duration: { min: 0.6, max: 1.3 },
+            delay: 0.05,
+            ease: "power3.inOut",
           },
         },
       });
