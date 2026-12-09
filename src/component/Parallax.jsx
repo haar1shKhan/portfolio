@@ -17,15 +17,7 @@ export default function Parallax() {
           scrollTrigger: { trigger, start, end, scrub: 0.6, invalidateOnRefresh: true },
         });
 
-      // Hero: ring, portrait and copy travel at different speeds while the hero shrinks away.
-      const hero = ".hero";
-      if (document.querySelector(hero)) {
-        const hs = (t, y) => scrub(t, { from: {}, to: { y } }, hero, "top top", "60% top");
-        hs(".hero .semi-circle-stroke", -90);
-        hs(".hero .hero-art", -40);
-        hs(".hero .hero-left h1", -50);
-        hs(".hero .hero-left h2, .hero .hero-left p", -25);
-      }
+      // Hero: no parallax here. The hero spins away as one rigid card, so its layout must stay intact while it rotates.
 
       // Services: header drifts slower than the cards.
       const sv = ".services-section";
