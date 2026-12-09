@@ -306,3 +306,8 @@ button {
   html body .semi-circle { width: 92vw; height: 92vw; bottom: -34vw; right: -8vw; }
   html body .semi-circle-stroke { width: 108vw; height: 108vw; bottom: -41vw; right: -16vw; }
 }
+
+/* Character image +24% on every screen below the desktop breakpoint */
+@media (max-width: 1400px) {
+  html body .hero-right { scale: 1.24; transform-origin: 50% 100%; }
+}
