@@ -1,6 +1,7 @@
 "use client";
 import gsap from "gsap";
 import Doodles from "./Doodles";
+import SocialIcons from "./SocialIcons";
 import "../styles/hero2.css";
 import "../styles/whoosh.css";
 import { useEffect, useRef, useState } from "react";
@@ -136,6 +137,12 @@ const Hero = () => {
           <div className="buttons">
             <Link href={hero.primaryCta.href} className="view-projects">{hero.primaryCta.label}</Link>
             <Link href={hero.secondaryCta.href} className="btn">{hero.secondaryCta.label}</Link>
+          </div>
+
+          <div className="hero-socials">
+            <span className="label">Find me</span>
+            <span className="rule" />
+            <SocialIcons tone="light" />
           </div>
         </div>
         <div className="hero-right">

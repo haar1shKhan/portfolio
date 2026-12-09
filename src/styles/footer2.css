@@ -167,24 +167,6 @@
   align-items: center;
 }
 
-.footer-socials a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  border: 0.5px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.4);
-  text-decoration: none;
-  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-
-.footer-socials a:hover {
-  border-color: #FE6523;
-  color: #FE6523;
-  transform: translateY(-2px);
-}
 
 /* ── Bottom row ── */
 .footer-bottom {

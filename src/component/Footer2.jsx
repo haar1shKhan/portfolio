@@ -2,16 +2,14 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LuFacebook, LuInstagram, LuLinkedin } from "react-icons/lu";
-import { FaWhatsapp } from "react-icons/fa";
+import SocialIcons from "./SocialIcons";
 import "../styles/footer2.css";
 import Link from "next/link";
-import { site, footer, whatsappLink } from "../data";
+import { site, footer } from "../data";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const footerNav = site.nav.filter((n) => !n.requires);
-const social = (label) => site.socials.find((s) => s.label === label)?.href;
 
 const Footer = () => {
   const footerRef = useRef(null);
@@ -67,20 +65,7 @@ const Footer = () => {
             {footer.tagline}
           </p>
 
-          <div className="footer-socials">
-            <a href={social("Facebook")} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <LuFacebook size={18} />
-            </a>
-            <a href={social("Instagram")} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <LuInstagram size={18} />
-            </a>
-            <a href={social("LinkedIn")} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <LuLinkedin size={18} />
-            </a>
-            <a href={whatsappLink("")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-              <FaWhatsapp size={18} />
-            </a>
-          </div>
+          <SocialIcons tone="dark" className="footer-socials" />
         </div>
       </div>
 

@@ -53,16 +53,26 @@ const cardsRef = useRef([]);
   useEffect(() => {
     if (!svgContent || !lineRef.current) return;
 
+    lineRef.current.querySelectorAll(".svc-outline").forEach((n) => n.remove());
     const line =
       lineRef.current.querySelector("line") ||
-      lineRef.current.querySelector("path");
+      lineRef.current.querySelector("path:not(.svc-outline)");
     if (!line) return;
 
     const length = line.getTotalLength();
     line.style.strokeDasharray = length;
     line.style.strokeDashoffset = length;
 
-    gsap.to(line, {
+    // brand look: a thicker orange stroke over an ink outline
+    const outline = line.cloneNode();
+    outline.setAttribute("class", "svc-outline");
+    outline.setAttribute("stroke", "#1A1A1A");
+    outline.setAttribute("stroke-width", "13");
+    line.setAttribute("stroke", "#FF4D00");
+    line.setAttribute("stroke-width", "7");
+    line.parentNode.insertBefore(outline, line);
+
+    gsap.to([line, outline], {
       strokeDashoffset: 0,
       ease: "none",
       scrollTrigger: {
