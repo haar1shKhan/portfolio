@@ -148,6 +148,9 @@ const About = () => {
       const cards = gsap.utils.toArray(".cert-card", certsRef.current);
       const mid = cards[Math.floor(cards.length / 2)];
 
+      const spreadStart = master.duration();
+      const spreadDur = timePerPx * SPREAD_PX;
+      // Burst out fast, brake hard, overshoot a touch (inertia), then settle
       master.from(cards, {
         // function-based values are re-evaluated on resize (invalidateOnRefresh)
         x: (i, el) => {
@@ -156,13 +159,16 @@ const About = () => {
           const stackOffset = (i - 1) * 28; // small peek so the stack reads as 3 cards
           return (m.left + m.width / 2) - (e.left + e.width / 2) + stackOffset;
         },
+        ease: "back.out(2.4)",
+        duration: spreadDur,
+      }, spreadStart);
+      master.from(cards, {
         y: (i) => (i === 1 ? 0 : 14),
         rotation: (i) => (i - 1) * 9,
         scale: 0.92,
-        ease: "power2.out",
-        duration: timePerPx * SPREAD_PX,
-        stagger: 0,
-      });
+        ease: "elastic.out(1, 0.38)",
+        duration: spreadDur,
+      }, spreadStart);
       master.addLabel("certificationsEnd");
 
       // Stack order: middle card on top, like your sketch
