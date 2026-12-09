@@ -72,7 +72,7 @@ const Hero = () => {
     // Whoosh: arcs and sparkles swirl counter-clockwise around the hero as it spins away (same scrub range as the pin below)
     const arcs = gsap.utils.toArray(".hero-whoosh .hw-arc");
     const orbits = gsap.utils.toArray(".hero-whoosh .hw-orbit");
-    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "60% top", scrub: 0.6, invalidateOnRefresh: true } })
+    gsap.timeline({ scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "60% top", scrub: 0.6, invalidateOnRefresh: true } })
       .fromTo(arcs, { rotation: 0, scale: 0.8, opacity: 0, svgOrigin: "0 0" },
         { rotation: (i) => -(200 + i * 40), scale: 1.12, ease: "none", duration: 1, svgOrigin: "0 0" }, 0)
       .fromTo(orbits, { rotation: 0, opacity: 0 }, { rotation: (i) => -(220 + i * 45), ease: "none", duration: 1 }, 0)
@@ -86,10 +86,10 @@ const Hero = () => {
         borderRadius: "20px",
         ease: "sine",
         scrollTrigger: {
-          trigger: ".hero",
+          trigger: ".hero-stage",
           start: "top top", // when stats enter viewport
           end: "60% top",
-          pin:true,
+          pin: ".hero-stage",
           scrub: true,
           toggleActions: "play none none reverse",
         },
@@ -101,7 +101,25 @@ const Hero = () => {
 
 
   return (
-    <>
+    <div className="hero-stage">
+    <div className="hero-whoosh" aria-hidden="true">
+      <svg className="hw-svg" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
+        {ARCS.map((a, i) => {
+          const circ = 2 * Math.PI * a.r;
+          const len = (a.d / 360) * circ;
+          return (
+            <g className="hw-arc" key={i} style={{ opacity: 0 }}>
+              <circle r={a.r} fill="none" stroke={a.c} strokeWidth={a.w} strokeLinecap="round" strokeDasharray={len + " " + (circ - len)} transform={"rotate(" + a.a + ")"} />
+            </g>
+          );
+        })}
+      </svg>
+      {STARS.map((st, i) => (
+        <div className="hw-orbit" key={i} style={{ opacity: 0 }}>
+          <span className="hw-star" style={{ top: (50 - st.r) + "%", fontSize: st.s / 16 + "rem", transform: "rotate(" + st.a + "deg)" }}>✦</span>
+        </div>
+      ))}
+    </div>
     <section  className="hero" ref={sectionRef}>
       <Doodles items={[{"n":"sparkle","t":"14%","l":"50%","s":44,"rot":8},{"n":"squiggle","b":"9%","l":"38%","s":92,"rot":-6},{"n":"heart","t":"40%","r":"3%","s":38,"rot":12},{"n":"planet","t":"13%","r":"15%","s":58,"rot":-12}]} />
  
@@ -137,25 +155,8 @@ const Hero = () => {
 
       </div>
     </section>
-    <div className="hero-whoosh" aria-hidden="true">
-      <svg className="hw-svg" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
-        {ARCS.map((a, i) => {
-          const circ = 2 * Math.PI * a.r;
-          const len = (a.d / 360) * circ;
-          return (
-            <g className="hw-arc" key={i} style={{ opacity: 0 }}>
-              <circle r={a.r} fill="none" stroke={a.c} strokeWidth={a.w} strokeLinecap="round" strokeDasharray={len + " " + (circ - len)} transform={"rotate(" + a.a + ")"} />
-            </g>
-          );
-        })}
-      </svg>
-      {STARS.map((st, i) => (
-        <div className="hw-orbit" key={i} style={{ opacity: 0 }}>
-          <span className="hw-star" style={{ top: (50 - st.r) + "%", fontSize: st.s / 16 + "rem", transform: "rotate(" + st.a + "deg)" }}>✦</span>
-        </div>
-      ))}
     </div>
-    </>
+
  
   );
 };
