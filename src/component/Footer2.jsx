@@ -16,7 +16,6 @@ const social = (label) => site.socials.find((s) => s.label === label)?.href;
 const Footer = () => {
   const footerRef = useRef(null);
   const bigNameRef = useRef(null);
-  const logoRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -31,37 +30,6 @@ const Footer = () => {
           start: "top 85%",
         },
       });
-
-      // As the page reaches its end, glide the footer logo onto the fixed navbar logo so the two "HK" marks merge.
-      const nav = document.querySelector(".navbar .logo");
-      const logo = logoRef.current;
-      if (nav && logo) {
-        const offset = (axis) => () => {
-          gsap.set(logo, { x: 0, y: 0 });
-          const a = logo.getBoundingClientRect();
-          const b = nav.getBoundingClientRect();
-          if (axis === "x") return b.left - a.left;
-          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-          const restingTopAtEnd = a.top + window.scrollY - maxScroll;
-          return b.top - restingTopAtEnd;
-        };
-        gsap.fromTo(
-          logo,
-          { x: 0, y: 0 },
-          {
-            x: offset("x"),
-            y: offset("y"),
-            ease: "none",
-            scrollTrigger: {
-              trigger: footerRef.current,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
-      }
     }, footerRef);
     return () => ctx.revert();
   }, []);
@@ -71,7 +39,7 @@ const Footer = () => {
 
       {/* Top row — logo + nav */}
       <div className="footer-top">
-        <div className="footer-logo" ref={logoRef}><img src="/logo/hk-sticker-light.png" alt={site.name} width="760" height="620" /></div>
+        <div className="footer-logo"><img src="/logo/hk-sticker-light.png" alt={site.name} width="760" height="620" /></div>
         <nav className="footer-nav">
           {footerNav.map((n) => (
             <Link key={n.href} href={n.href}>{n.label}</Link>

@@ -282,3 +282,27 @@ button {
 .hero-art.is-live canvas { opacity: 1; }
 .hero-art.is-live img { visibility: hidden; }
 .hero-left h1 { font-weight: 700; letter-spacing: -0.03em; }
+
+/* One layout everywhere: copy left, character right, scaling fluidly with the viewport (section keeps its full height) */
+@media (max-width: 1400px) {
+  html body .hero { padding: clamp(5.5rem, 8vw, 7rem) clamp(1rem, 4vw, 4rem) 0; min-height: 100svh; }
+  html body .hero-content { flex-direction: row; gap: 0; }
+  html body .hero-left { width: 56%; text-align: left; align-items: flex-start; }
+  html body .hero-right { width: 48%; min-height: 0; scale: none; }
+  html body .hero-left h1 { font-size: clamp(2rem, 7.2vw, 6.25rem); margin-bottom: clamp(.5rem, 1vw, 1rem); }
+  html body .hero-left h2 { width: 100%; font-size: clamp(1rem, 2.6vw, 2.25rem); margin-bottom: clamp(.75rem, 2vw, 2rem); }
+  html body .hero-left p { width: 100%; font-size: clamp(.78rem, 1.4vw, 1rem); margin-bottom: clamp(1rem, 2vw, 2rem); }
+  html body .buttons { justify-content: flex-start; flex-wrap: wrap; gap: clamp(.5rem, 1vw, 1rem); }
+  html body .buttons a { padding: clamp(.55rem, 1vw, .8rem) clamp(.9rem, 1.7vw, 1.5rem); font-size: clamp(.78rem, 1.2vw, .95rem); }
+  html body .semi-circle { width: 43vw; height: 43vw; bottom: -15.7vw; right: -3.6vw; transform: none; }
+  html body .semi-circle-stroke { width: 50vw; height: 50vw; bottom: -18.5vw; right: -7vw; transform: none; }
+}
+
+/* Portrait screens: text on top, the character fills the lower part so the full-height hero never looks empty */
+@media (max-width: 1400px) and (max-aspect-ratio: 1/1) {
+  html body .hero-right { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; }
+  html body .hero-left { width: 62%; }
+  html body .hero { padding-top: clamp(6.5rem, 14vw, 8rem); }
+  html body .semi-circle { width: 92vw; height: 92vw; bottom: -34vw; right: -8vw; }
+  html body .semi-circle-stroke { width: 108vw; height: 108vw; bottom: -41vw; right: -16vw; }
+}
