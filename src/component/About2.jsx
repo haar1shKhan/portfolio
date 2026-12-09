@@ -9,6 +9,19 @@ import { about } from '../data';
 
 const CERTS = about.certifications;
 
+// Speed streaks + sparkles that rip across during the pan to Certifications
+const WHOOSH = [
+  { t: "14%", w: 340, h: 5, c: "#FF4D00" }, { t: "22%", w: 180, h: 3, c: "#1A1A1A" },
+  { t: "31%", w: 420, h: 4, c: "#FF4D00" }, { t: "40%", w: 220, h: 6, c: "#FF9A6B" },
+  { t: "48%", w: 520, h: 4, c: "#1A1A1A" }, { t: "57%", w: 300, h: 5, c: "#FF4D00" },
+  { t: "64%", w: 200, h: 3, c: "#FF9A6B" }, { t: "72%", w: 460, h: 5, c: "#FF4D00" },
+  { t: "80%", w: 260, h: 4, c: "#1A1A1A" }, { t: "88%", w: 380, h: 3, c: "#FF9A6B" },
+  { t: "26%", w: 140, h: 3, c: "#FF4D00" }, { t: "68%", w: 150, h: 3, c: "#1A1A1A" },
+];
+const WHOOSH_STARS = [
+  { t: "20%", s: 34 }, { t: "36%", s: 22 }, { t: "52%", s: 44 }, { t: "66%", s: 26 }, { t: "78%", s: 36 },
+];
+
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const About = () => {
@@ -32,7 +45,7 @@ const About = () => {
       gsap.set(splitp.lines, { autoAlpha: 0, y: 30 });
       gsap.set(".stat", { autoAlpha: 0, y: 20 });
 
-      const panels = gsap.utils.toArray(horizontalRef.current.children);
+      const panels = gsap.utils.toArray(horizontalRef.current.children).filter((c) => c.classList.contains("h-panel"));
       const IMAGE_PHASE_PX = 1500;   // grow/reveal
       const READ_PAUSE_PX = 500;     // dead zone for reading
       const SPREAD_PX = 700;         // scroll budget for the certificate spread
@@ -99,6 +112,7 @@ const About = () => {
       // --- Phase 2: horizontal pan ---
       const perPanelDuration = timePerPx * (horizontalDistance() / (panels.length - 1));
 
+      const panStart = master.duration();
       panels.forEach((panel, i) => {
         if (i === 0) return;
         master.to(panels, {
@@ -109,6 +123,23 @@ const About = () => {
         const label = panel.id ? `${panel.id}Start` : `panel${i}Start`;
         master.addLabel(label);
       });
+
+      // --- Whoosh: streaks and sparkles fly past as if the scroll were sped up ---
+      const lines = gsap.utils.toArray(".wh-line");
+      const stars = gsap.utils.toArray(".wh-star");
+      const vw = () => window.innerWidth;
+      const whoosh = gsap.timeline();
+      whoosh
+        .fromTo(lines, { x: (i) => vw() * (0.35 + (i % 5) * 0.12), scaleX: 0.3, opacity: 0 },
+          { x: (i) => -vw() * (1.15 + (i % 4) * 0.2), scaleX: 1.6, ease: "none", duration: 1 }, 0)
+        .fromTo(stars, { x: (i) => vw() * (0.3 + i * 0.1), rotation: 0, opacity: 0 },
+          { x: (i) => -vw() * (1.05 + i * 0.12), rotation: -240, ease: "none", duration: 1 }, 0)
+        .to([...lines, ...stars], { opacity: 0.75, ease: "power2.out", duration: 0.35 }, 0.1)
+        .to([...lines, ...stars], { opacity: 0, ease: "power2.in", duration: 0.3 }, 0.7)
+        .to(panels, { skewX: -6, ease: "power2.out", duration: 0.4 }, 0.05)
+        .to(panels, { skewX: 0, ease: "power2.inOut", duration: 0.5 }, 0.5);
+      whoosh.duration(perPanelDuration);
+      master.add(whoosh, panStart);
 
       // --- Phase 3: certificates spread out of the stack ---
       // Cards are laid out in a row (their final spot). We start each one
@@ -149,6 +180,10 @@ const About = () => {
       </div>
 
       <div className="horizontal-scroll-wrapper" ref={horizontalRef}>
+        <div className="about-whoosh" aria-hidden="true">
+          {WHOOSH.map((l, i) => <span className="wh-line" key={i} style={{ top: l.t, width: l.w / 16 + "rem", height: l.h / 16 + "rem", background: l.c }} />)}
+          {WHOOSH_STARS.map((st, i) => <span className="wh-star" key={i} style={{ top: st.t, fontSize: st.s / 16 + "rem" }}>✦</span>)}
+        </div>
         <div className="about-image-wrap h-panel">
           <div className="about-image-box" ref={boxRef}>
             <img className="desk" src={about.image} alt="Haarish Khan" />

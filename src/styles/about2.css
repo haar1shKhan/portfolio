@@ -343,3 +343,8 @@
 .about-overlay .stat p{font-size:.95rem}
 .about-overlay .stats h3{font-size:clamp(2rem,3.4vw,3rem)}
 @media (max-width:800px){.about-overlay{padding:0 1.5rem 2rem;justify-content:flex-end}.about-overlay .stats{flex-direction:row;gap:.6rem}.about-overlay .stat{min-width:0;max-width:none;width:auto;padding:.5rem}.about-overlay .stats h3{font-size:1.6rem}.about-overlay .paragraph{font-size:.95rem;line-height:1.45}}
+
+/* Whoosh layer for the About → Certifications pan */
+.about-whoosh{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.wh-line{position:absolute;left:0;border-radius:999px;transform-origin:100% 50%;opacity:0;will-change:transform,opacity}
+.wh-star{position:absolute;left:0;color:#FF4D00;line-height:1;opacity:0;will-change:transform,opacity}
