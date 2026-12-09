@@ -19,12 +19,7 @@ export default function Parallax() {
 
       // Hero: no parallax here. The hero spins away as one rigid card, so its layout must stay intact while it rotates.
 
-      // Services: header drifts slower than the cards.
-      const sv = ".services-section";
-      if (document.querySelector(sv)) {
-        scrub(".services-subtitle", { from: { y: 60 }, to: { y: -40 } }, sv);
-        scrub(".services-heading", { from: { y: 90 }, to: { y: -60 } }, sv);
-      }
+      // Services heading stays put: the services line grows out of its full stop.
 
       // Contact backdrop glow + eyebrow float.
       if (document.querySelector(".contact-glow")) scrub(".contact-glow", { from: { y: -80 }, to: { y: 80 } }, ".contact-section");

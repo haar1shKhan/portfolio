@@ -180,3 +180,5 @@ html body .services-section { padding-top: 4.5rem; }
 html body .services-line { top: calc(8% + 9rem); padding: 1rem 1rem 0; box-sizing: content-box; }
 .services-line svg { overflow: visible; }
 .services-heading, .services-subtitle { position: relative; z-index: 2; }
+
+.services-heading .svc-dot { color: #FF4D00; }
