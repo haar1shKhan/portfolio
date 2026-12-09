@@ -112,6 +112,7 @@ export default function ProcessSection() {
         start: "top top",
         end: () => "+=" + Math.round(window.innerHeight * N * 1.35),
         pin: true,
+        refreshPriority: 2,
         scrub: 0.6,
         invalidateOnRefresh: true,
         onUpdate: (self) => { last = self.progress; render(last); },

@@ -61,6 +61,7 @@ const About = () => {
             "+=" + (IMAGE_PHASE_PX + READ_PAUSE_PX + horizontalDistance() + SPREAD_PX),
           scrub: 0.9,
           pin: true,
+          refreshPriority: 4,
           pinSpacing: true,
           invalidateOnRefresh: true,
           snap: {

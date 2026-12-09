@@ -90,6 +90,7 @@ const Hero = () => {
           start: "top top", // when stats enter viewport
           end: "60% top",
           pin: ".hero-stage",
+          refreshPriority: 5,
           invalidateOnRefresh: true,
           scrub: true,
           toggleActions: "play none none reverse",

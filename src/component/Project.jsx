@@ -60,6 +60,7 @@ const Spotlight = () => {
         start: "top top",
         end: `+=${window.innerHeight * (window.innerWidth <= 800 ? 3.6 : 5)}`,
         pin: true,
+        refreshPriority: 3, // pins refresh in page order (hero > about > projects > process) so spacers stack correctly
         scrub: 1,
         invalidateOnRefresh: true,
 
@@ -116,10 +117,14 @@ const Spotlight = () => {
 
     setupScrollTrigger();
 
-    window.addEventListener("resize", setupScrollTrigger);
+    // Rebuild only when the width changes: on phones the URL bar resizes the height mid-scroll, and
+    // re-creating the pin then re-orders it after the Process pin (Process overlaps Projects, then a blank gap).
+    let lastW = window.innerWidth;
+    const onResize = () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; setupScrollTrigger(); };
+    window.addEventListener("resize", onResize);
 
     return () => {
-      window.removeEventListener("resize", setupScrollTrigger);
+      window.removeEventListener("resize", onResize);
       scrollTriggerRef.current?.kill();
     };
   }, []);
