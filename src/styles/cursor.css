@@ -1,0 +1,16 @@
+/* Sticker cursor: orange tile, ink outline, hard shadow (same language as the buttons) */
+.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+.hk-cursor {
+  position: fixed; top: 0; left: 0; z-index: 10001; pointer-events: none; opacity: 0;
+  display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 0.3125rem;
+  background: #FF4D00; border: 2px solid #1a1a1a; box-shadow: 2px 2px 0 #1a1a1a;
+  transition: width 0.22s cubic-bezier(0.3, 1.5, 0.5, 1), height 0.22s cubic-bezier(0.3, 1.5, 0.5, 1), border-radius 0.22s, box-shadow 0.12s, opacity 0.2s, background-color 0.2s;
+  font-family: var(--font-sans); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.02em; color: #1a1a1a; white-space: nowrap;
+}
+.hk-cursor.is-on { opacity: 1; }
+.hk-cursor.is-link { width: 2.5rem; height: 2.5rem; border-radius: 0.8125rem; box-shadow: 0.1875rem 0.1875rem 0 #1a1a1a; }
+.hk-cursor.is-link::after { content: "\2192"; font-size: 1rem; line-height: 1; transform: rotate(-45deg); }
+.hk-cursor.has-label { width: auto; min-width: 4rem; height: 2.125rem; padding: 0 0.875rem; border-radius: 0.75rem; box-shadow: 0.1875rem 0.1875rem 0 #1a1a1a; }
+.hk-cursor.is-down { box-shadow: 0 0 0 #1a1a1a; }
+.hk-cursor-label:empty { display: none; }
+@media (hover: none), (pointer: coarse) { .hk-cursor { display: none; } }

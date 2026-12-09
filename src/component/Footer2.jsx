@@ -1,11 +1,17 @@
+"use client";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LuFacebook, LuInstagram, LuLinkedin } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa";
 import "../styles/footer2.css";
+import Link from "next/link";
+import { site, footer, whatsappLink } from "../data";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const footerNav = site.nav.filter((n) => !n.requires);
+const social = (label) => site.socials.find((s) => s.label === label)?.href;
 
 const Footer = () => {
   const footerRef = useRef(null);
@@ -33,13 +39,11 @@ const Footer = () => {
 
       {/* Top row — logo + nav */}
       <div className="footer-top">
-        <div className="footer-logo">HK</div>
+        <div className="footer-logo"><img src="/logo/hk-sticker-light.png" alt={site.name} width="760" height="620" /></div>
         <nav className="footer-nav">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#portfolio">Work</a>
-          <a href="#contact">Contact</a>
+          {footerNav.map((n) => (
+            <Link key={n.href} href={n.href}>{n.label}</Link>
+          ))}
         </nav>
       </div>
 
@@ -49,32 +53,32 @@ const Footer = () => {
       {/* Middle — big name + availability */}
       <div className="footer-middle">
         <h2 ref={bigNameRef} className="footer-big-name">
-          Haarish<br />
-          <em>Khan.</em>
+          {footer.nameLine1}<br />
+          <em>{footer.nameLine2}</em>
         </h2>
 
         <div className="footer-right-col">
           <div className="footer-badge">
             <span className="footer-badge-dot" />
-            Available for projects
+            {footer.badge}
           </div>
 
           <p className="footer-tagline">
-            Creative Developer based in UAE.<br />
-            Building websites that feel like something.
+            {site.tagline}<br />
+            {footer.tagline}
           </p>
 
           <div className="footer-socials">
-            <a href="https://www.facebook.com/profile.php?id=100004967836172" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href={social("Facebook")} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <LuFacebook size={18} />
             </a>
-            <a href="https://www.instagram.com/_haarish_khan_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href={social("Instagram")} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <LuInstagram size={18} />
             </a>
-            <a href="https://www.linkedin.com/in/haarish-khan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href={social("LinkedIn")} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LuLinkedin size={18} />
             </a>
-            <a href="https://wa.me/971569021105" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <a href={whatsappLink("")} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <FaWhatsapp size={18} />
             </a>
           </div>
@@ -87,10 +91,11 @@ const Footer = () => {
       {/* Bottom row — copyright + credit */}
       <div className="footer-bottom">
         <p className="footer-copy">
-          &copy; {new Date().getFullYear()} Haarish Khan. All rights reserved.
+          &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
         </p>
+        <button type="button" className="footer-top-btn" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
         <p className="footer-credit">
-          Designed & built by Haarish — no templates were harmed.
+          {footer.credit}
         </p>
       </div>
 

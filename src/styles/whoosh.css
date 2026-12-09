@@ -1,0 +1,7 @@
+/* Stage that holds the hero and its whoosh; it is the pinned element and clips the swirl so nothing spills onto other sections */
+.hero-stage{position:relative;height:100svh;overflow:hidden;background:#E8E0D0}
+.hero-whoosh{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hw-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hw-orbit{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity}
+.hw-star{position:absolute;left:50%;color:#FF4D00;line-height:1;margin-left:-.5em}
+.hero-stage > .hero{z-index:1}

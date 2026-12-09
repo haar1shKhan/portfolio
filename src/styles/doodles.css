@@ -1,0 +1,37 @@
+/* Background doodles: low-key, behind content, never interactive */
+.doodles { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.doodle { position: absolute; opacity: 0.38; color: #FF4D00; transform: rotate(var(--rot, 0deg)); animation: doodle-float var(--dur, 8s) ease-in-out var(--delay, 0s) infinite; }
+@keyframes doodle-float {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-0.75rem) rotate(calc(var(--rot, 0deg) + 7deg)); }
+}
+/* these sections need their own stacking context so z-index:-1 sits above their background but below their content */
+.hero, .about, .services-section, .spotlight, .contact-section { isolation: isolate; }
+.doodles--stage { z-index: 1; }
+.pw-stage .doodle { color: var(--accent); opacity: 0.28; transition: color 0.5s ease; }
+@media (max-width: 760px) { .doodle:nth-child(n+3) { display: none; } .doodle { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .doodle { animation: none; } }
+
+/* Draw-in when the section scrolls into view, redraws each time */
+.doodle .dg * { stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--i, 0) * 0.18s); }
+.doodles.is-in .doodle .dg * { stroke-dashoffset: 0; }
+/* Each shape has its own little personality */
+.dg { transform-box: fill-box; transform-origin: center; }
+.dg-sparkle, .dg-flower { animation: d-spin 22s linear infinite; }
+.dg-spiral { animation: d-spin 14s linear infinite reverse; }
+.dg-heart { animation: d-beat 1.6s ease-in-out infinite; }
+.dg-smiley { animation: d-wobble 3.4s ease-in-out infinite; }
+.dg-planet { animation: d-orbit 9s ease-in-out infinite; }
+.dg-bolt { animation: d-flicker 3.2s steps(1) infinite; }
+.dg-cloud { animation: d-drift 8s ease-in-out infinite; }
+.dg-cursor { animation: d-click 3.6s ease-in-out infinite; }
+.dg-cup { animation: d-wobble 5s ease-in-out infinite; }
+.dg-squiggle { animation: d-drift 6s ease-in-out infinite; }
+@keyframes d-spin { to { transform: rotate(360deg); } }
+@keyframes d-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.16); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+@keyframes d-wobble { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes d-orbit { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.06); } }
+@keyframes d-flicker { 0%, 100% { opacity: 1; } 8% { opacity: 0.2; } 12% { opacity: 1; } 16% { opacity: 0.3; } 20% { opacity: 1; } }
+@keyframes d-drift { 0%, 100% { transform: translateX(-0.375rem); } 50% { transform: translateX(0.375rem); } }
+@keyframes d-click { 0%, 70%, 100% { transform: translate(0, 0) scale(1); } 80% { transform: translate(-0.3125rem, -0.25rem) scale(0.9); } 90% { transform: translate(0, 0) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .dg { animation: none !important; } .doodle .dg * { transition: none; stroke-dashoffset: 0; } }
