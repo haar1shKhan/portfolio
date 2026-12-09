@@ -39,7 +39,6 @@ const Footer = () => {
 
       {/* Top row — logo + nav */}
       <div className="footer-top">
-        <div className="footer-logo"><img src="/logo/hk-sticker-light.png" alt={site.name} width="760" height="620" /></div>
         <nav className="footer-nav">
           {footerNav.map((n) => (
             <Link key={n.href} href={n.href}>{n.label}</Link>

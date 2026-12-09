@@ -294,8 +294,8 @@ button {
   html body .hero-left p { width: 78%; font-size: clamp(.78rem, 1.4vw, 20rem); margin-bottom: clamp(1rem, 2vw, 2rem); }
   html body .buttons { justify-content: flex-start; flex-wrap: wrap; gap: clamp(.5rem, 1vw, 1rem); }
   html body .buttons a { padding: clamp(.55rem, 1vw, 20rem) clamp(.9rem, 1.7vw, 20rem); font-size: clamp(.78rem, 1.2vw, 20rem); }
-  html body .semi-circle { width: 43vw; height: 43vw; bottom: -15.7vw; right: -3.6vw; transform: none; }
-  html body .semi-circle-stroke { width: 50vw; height: 50vw; bottom: -18.5vw; right: -7vw; transform: none; }
+  html body .semi-circle { width: 43vw; height: 43vw; bottom: -15.7vw; right: 4vw; transform: none; }
+  html body .semi-circle-stroke { width: 50vw; height: 50vw; bottom: -18.5vw; right: 1vw; transform: none; }
 }
 
 /* Portrait screens: text on top, the character fills the lower part so the full-height hero never looks empty */

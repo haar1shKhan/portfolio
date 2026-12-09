@@ -2,6 +2,7 @@
 import React, { useEffect, useRef } from 'react'
 import Doodles from "./Doodles";
 import '../styles/about2.css'
+import '../styles/whoosh.css'
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -18,6 +19,10 @@ const WHOOSH = [
   { t: "80%", w: 260, h: 4, c: "#1A1A1A" }, { t: "88%", w: 380, h: 3, c: "#FF9A6B" },
   { t: "26%", w: 140, h: 3, c: "#FF4D00" }, { t: "68%", w: 150, h: 3, c: "#1A1A1A" },
 ];
+const SWIRL = [
+  { r: 26, d: 90, w: 0.4, c: "#FF4D00", a: 20 }, { r: 34, d: 110, w: 0.3, c: "#1A1A1A", a: 160 }, { r: 42, d: 80, w: 0.4, c: "#FF9A6B", a: 280 },
+];
+const SWIRL_STARS = [{ r: 30, a: 60, s: 22 }, { r: 40, a: 230, s: 26 }];
 const WHOOSH_STARS = [
   { t: "20%", s: 34 }, { t: "36%", s: 22 }, { t: "52%", s: 44 }, { t: "66%", s: 26 }, { t: "78%", s: 36 },
 ];
@@ -48,9 +53,10 @@ const About = () => {
       const panels = gsap.utils.toArray(horizontalRef.current.children).filter((c) => c.classList.contains("h-panel"));
       const IMAGE_PHASE_PX = 1500;   // grow/reveal
       const READ_PAUSE_PX = 500;     // dead zone for reading
+      const PAN_STRETCH = 1.5;       // longer scroll for the whoosh pan
       const SPREAD_PX = 700;         // scroll budget for the certificate spread
       const horizontalDistance = () =>
-        horizontalRef.current.offsetWidth * (panels.length - 1);
+        horizontalRef.current.offsetWidth * (panels.length - 1) * PAN_STRETCH;
 
       const master = gsap.timeline({
         scrollTrigger: {
@@ -128,6 +134,8 @@ const About = () => {
       // --- Whoosh: streaks and sparkles fly past as if the scroll were sped up ---
       const lines = gsap.utils.toArray(".wh-line");
       const stars = gsap.utils.toArray(".wh-star");
+      const arcs = gsap.utils.toArray(".about-whoosh .hw-arc");
+      const orbits = gsap.utils.toArray(".about-whoosh .hw-orbit");
       const vw = () => window.innerWidth;
       const whoosh = gsap.timeline();
       whoosh
@@ -135,6 +143,10 @@ const About = () => {
           { x: (i) => -vw() * (1.15 + (i % 4) * 0.2), scaleX: 1.6, ease: "none", duration: 1 }, 0)
         .fromTo(stars, { x: (i) => vw() * (0.3 + i * 0.1), rotation: 0, opacity: 0 },
           { x: (i) => -vw() * (1.05 + i * 0.12), rotation: -240, ease: "none", duration: 1 }, 0)
+        .fromTo(arcs, { rotation: 0, scale: 0.85, opacity: 0, svgOrigin: "0 0" }, { rotation: (i) => -(170 + i * 40), scale: 1.1, ease: "none", duration: 1, svgOrigin: "0 0" }, 0)
+        .fromTo(orbits, { rotation: 0, opacity: 0 }, { rotation: (i) => -(200 + i * 45), ease: "none", duration: 1 }, 0)
+        .to([...arcs, ...orbits], { opacity: 0.5, ease: "power2.out", duration: 0.3 }, 0.1)
+        .to([...arcs, ...orbits], { opacity: 0, ease: "power2.in", duration: 0.3 }, 0.7)
         .to([...lines, ...stars], { opacity: 0.75, ease: "power2.out", duration: 0.35 }, 0.1)
         .to([...lines, ...stars], { opacity: 0, ease: "power2.in", duration: 0.3 }, 0.7)
         .to(panels, { skewX: -6, ease: "power2.out", duration: 0.4 }, 0.05)
@@ -188,6 +200,10 @@ const About = () => {
 
       <div className="horizontal-scroll-wrapper" ref={horizontalRef}>
         <div className="about-whoosh" aria-hidden="true">
+          <svg className="hw-svg" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
+            {SWIRL.map((a, i) => { const circ = 2 * Math.PI * a.r; const len = (a.d / 360) * circ; return (<g className="hw-arc" key={i} style={{ opacity: 0 }}><circle r={a.r} fill="none" stroke={a.c} strokeWidth={a.w} strokeLinecap="round" strokeDasharray={len + " " + (circ - len)} transform={"rotate(" + a.a + ")"} /></g>); })}
+          </svg>
+          {SWIRL_STARS.map((st, i) => <div className="hw-orbit" key={i} style={{ opacity: 0 }}><span className="hw-star" style={{ top: (50 - st.r) + "%", fontSize: st.s / 16 + "rem", transform: "rotate(" + st.a + "deg)" }}>✦</span></div>)}
           {WHOOSH.map((l, i) => <span className="wh-line" key={i} style={{ top: l.t, width: l.w / 16 + "rem", height: l.h / 16 + "rem", background: l.c }} />)}
           {WHOOSH_STARS.map((st, i) => <span className="wh-star" key={i} style={{ top: st.t, fontSize: st.s / 16 + "rem" }}>✦</span>)}
         </div>
