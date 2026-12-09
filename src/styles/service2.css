@@ -13,7 +13,7 @@
 }
 
 .services-wrapper {
-  max-width: 5000px;
+  max-width: 312.5rem;
   margin: 0 auto;
 }
 
@@ -41,16 +41,16 @@
   overflow: hidden;
   background: #1F1409;
   /* background: #1A1A1A; */
-  border-radius: 12px;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.625rem 1.25rem rgba(0, 0, 0, 0.4);
   opacity: 0; /* initial for animation */
-  transform: translateY(80px); /* initial for animation */
+  transform: translateY(5rem); /* initial for animation */
   width: 60%; /* make card narrower so it doesn't stretch full width */
-  max-width: 400px;
+  max-width: 25rem;
 }
 
 .service-card img{
-  height: 200px;
+  height: 12.5rem;
 }
 
 .service-card.left {
@@ -169,6 +169,6 @@
 
 /* The decorative line used to be cut off by the section edge; let it dissolve instead */
 .services-line {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 2150px, transparent 2480px);
-  mask-image: linear-gradient(to bottom, #000 0, #000 2150px, transparent 2480px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 134.375rem, transparent 155rem);
+  mask-image: linear-gradient(to bottom, #000 0, #000 134.375rem, transparent 155rem);
 }

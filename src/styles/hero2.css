@@ -2,7 +2,7 @@
 
 .hero {
   width: 100%;
-  /* max-height: 800px; */
+  /* max-height: 50rem; */
   max-width: none;
   min-height: 100%;
   /* background: #050505; */
@@ -65,14 +65,14 @@
   background: #FF4D00 ;
   color: #050505;
   padding: 0.8rem 1.5rem;
-  border-radius: 10px;
+  border-radius: 0.625rem;
 }
 
 .btn{
   border:#FF4D00 solid 2px;
   background: transparent;
   color: #FF4D00;
-  border-radius: 10px;
+  border-radius: 0.625rem;
 }
 
 button {
@@ -97,23 +97,23 @@ button {
 
 .semi-circle {
   position: absolute;
-  width: 600px;
-  height: 600px;
+  width: 37.5rem;
+  height: 37.5rem;
   border-radius: 50%;
   background: #FF4D00 ;
-  bottom: -220px;
-  right: -50px;
+  bottom: -13.75rem;
+  right: -3.125rem;
 }
 
 .semi-circle-stroke{
   position: absolute;
-  width: 700px;
-  height: 700px;
+  width: 43.75rem;
+  height: 43.75rem;
   border-radius: 50%;
   /* background: #FE9937; */
   border: 2px solid #FF4D00 ;
-  bottom: -259px;
-    right: -100px;
+  bottom: -16.1875rem;
+    right: -6.25rem;
 }
 
 
@@ -135,17 +135,17 @@ button {
   }
   
   .semi-circle {
-    width: 600px;
-    height: 500px;
-    bottom: -150px;
-    right: -60px;
+    width: 37.5rem;
+    height: 31.25rem;
+    bottom: -9.375rem;
+    right: -3.75rem;
   }
 
   .semi-circle-stroke {
-    width: 690px;
-    height: 600px;
-    bottom: -190px;
-    right: -100px;
+    width: 43.125rem;
+    height: 37.5rem;
+    bottom: -11.875rem;
+    right: -6.25rem;
   }
 }
 
@@ -155,7 +155,7 @@ button {
 @media (max-width: 850px) {
   .hero {
     padding: 5rem 1.5rem 0;  
-    min-height: 700px;
+    min-height: 43.75rem;
   }
 
   .hero-content {
@@ -195,22 +195,22 @@ button {
   }
 
   .hero-right {
-    min-height: 350px;
+    min-height: 21.875rem;
     scale: 1.8;
   }
 
   .semi-circle {
-    width: 350px;
-    height: 350px;
-    bottom: -60px;
+    width: 21.875rem;
+    height: 21.875rem;
+    bottom: -3.75rem;
     right: 50%;
     transform: translateX(50%);
   }
 
   .semi-circle-stroke {
-    width: 420px;
-    height: 420px;
-    bottom: -80px;
+    width: 26.25rem;
+    height: 26.25rem;
+    bottom: -5rem;
     right: 50%;
     transform: translateX(50%);
   }
@@ -224,7 +224,7 @@ button {
 @media (max-width: 480px) {
   .hero {
     padding: 5rem 1rem 0;
-    /* max-height: 610px; */
+    /* max-height: 38.125rem; */
   }
 
   .hero-left h1 {
@@ -244,15 +244,15 @@ button {
   }
 
   .semi-circle {
-    width: 280px;
-    height: 280px;
-    bottom: -50px;
+    width: 17.5rem;
+    height: 17.5rem;
+    bottom: -3.125rem;
   }
 
   .semi-circle-stroke {
-    width: 340px;
-    height: 340px;
-    bottom: -80px;
+    width: 21.25rem;
+    height: 21.25rem;
+    bottom: -5rem;
   }
 
  
@@ -263,7 +263,7 @@ button {
   display: inline-block;
   text-decoration: none;
   padding: 0.8rem 1.5rem;
-  border-radius: 10px;
+  border-radius: 0.625rem;
   font-size: 0.95rem;
   line-height: 1.2;
 }

@@ -41,14 +41,14 @@
 .pw-strip span { display: block; height: 0.86em; }
 .pw-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 7vh, 4.6rem); line-height: 1; margin-top: 0.4rem; animation: pwIn 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
 .pw-count { font-size: 0.75rem; letter-spacing: 0.14em; opacity: 0.6; margin-top: 0.9rem; }
-@keyframes pwIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pwIn { from { opacity: 0; transform: translateY(0.875rem); } to { opacity: 1; transform: none; } }
 
 /* right: thin line + framed image + text, crossfading per stage */
-.pw-right { border-left: 1px solid currentColor; padding-left: clamp(1.25rem, 3vw, 3rem); height: min(64vh, 560px); display: flex; align-items: center; transition: border-color 0.5s; }
+.pw-right { border-left: 1px solid currentColor; padding-left: clamp(1.25rem, 3vw, 3rem); height: min(64vh, 35rem); display: flex; align-items: center; transition: border-color 0.5s; }
 .pw-slides { position: relative; width: 100%; height: 100%; }
 .pw-slide {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(1rem, 3vh, 1.75rem);
-  opacity: 0; transform: translateY(26px); pointer-events: none;
+  opacity: 0; transform: translateY(1.625rem); pointer-events: none;
   transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .pw-slide.is-active { opacity: 1; transform: none; }
@@ -66,7 +66,7 @@
   .pw-title { font-size: clamp(1.8rem, 5vh, 2.6rem); margin-top: 0.2rem; }
   .pw-count { display: none; }
   .pw-right { border-left: 0; border-top: 1px solid currentColor; padding: 1rem 0 0; height: auto; align-self: stretch; }
-  .pw-frame { width: min(60%, 220px); max-height: 20vh; }
+  .pw-frame { width: min(60%, 13.75rem); max-height: 20vh; }
   .pw-slide p { font-size: 1rem; max-width: 34ch; }
 }
 
@@ -76,7 +76,7 @@
 .pw-block { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 4rem); display: grid; gap: 1rem; }
 .pw-block-n { font-family: var(--font-serif); font-size: clamp(5rem, 14vw, 9rem); line-height: 0.9; color: var(--accent); }
 .pw-block h3 { font-size: clamp(2rem, 5vw, 3.2rem); }
-.pw-block img { width: min(100%, 420px); aspect-ratio: 5 / 4; object-fit: cover; }
+.pw-block img { width: min(100%, 26.25rem); aspect-ratio: 5 / 4; object-fit: cover; }
 .pw-block p { max-width: 36ch; font-size: 1.1rem; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .pw-title, .pw-slide { animation: none; transition: none; } }
 
@@ -90,7 +90,7 @@
 .pw-slide.is-active .pw-art .pf { opacity: 1; transform: scale(1); transition: opacity 0.6s ease calc(var(--i, 0) * 0.11s + 0.5s), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 0.11s + 0.5s); }
 .process--static .pw-art .pa { stroke-dashoffset: 0; transition: none; }
 .process--static .pw-art .pf { opacity: 1; transform: none; transition: none; }
-.process--static .pw-frame--art { width: min(100%, 420px); aspect-ratio: 5 / 4; }
+.process--static .pw-frame--art { width: min(100%, 26.25rem); aspect-ratio: 5 / 4; }
 .pw-frame--art { width: min(100%, 32vw); max-height: 42vh; }
 .pw-frame--art, .pw-art { overflow: hidden; }
 .pw-grid { will-change: opacity; }

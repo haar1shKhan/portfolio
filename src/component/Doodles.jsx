@@ -40,7 +40,7 @@ export default function Doodles({ items = [], stage = false }) {
       {items.map((d, i) => (
         <svg key={i} className="doodle" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3.2"
           strokeLinecap="round" strokeLinejoin="round" focusable="false"
-          style={{ top: d.t, bottom: d.b, left: d.l, right: d.r, width: d.s || 56, height: d.s || 56, color: d.c, "--rot": `${d.rot || 0}deg`, "--dur": `${d.dur || 7 + (i % 3) * 2}s`, "--delay": `${-i * 1.3}s` }}>
+          style={{ top: d.t, bottom: d.b, left: d.l, right: d.r, width: `${(d.s || 56) / 16}rem`, height: `${(d.s || 56) / 16}rem`, color: d.c, "--rot": `${d.rot || 0}deg`, "--dur": `${d.dur || 7 + (i % 3) * 2}s`, "--delay": `${-i * 1.3}s` }}>
           <g className={`dg dg-${d.n}`} style={{ "--i": i }}>{Children.map(D[d.n], withLen)}</g>
         </svg>
       ))}

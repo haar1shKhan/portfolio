@@ -1,30 +1,30 @@
 /* HK sticker loading screen. Drop-in: markup in index.html, logic in hk-loader.js */
 .hk-loader{--hk-orange:#ff4f00;--hk-ink:#1a1a1a;--hk-bg:#f5f0e8;position:fixed;inset:0;z-index:9999;background:var(--hk-bg);display:grid;place-items:center;overflow:hidden;font-family:var(--font-display),system-ui,sans-serif}
 .hk-loader.is-hidden{display:none}
-.hk-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:44px}
+.hk-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:2.75rem}
 
 /* 1. the sticker slaps down */
 .hk-slap{animation:hk-slap .8s cubic-bezier(.2,1.5,.35,1) both}
-.hk-wob{position:relative;width:220px;height:152px;transform:rotate(-6deg);animation:hk-wobble 2.6s 1.4s ease-in-out infinite alternate}
-.hk-shadow{position:absolute;inset:0;border-radius:44px;background:var(--hk-ink);transform:translate(11px,11px);animation:hk-shadow .45s .55s cubic-bezier(.2,1.4,.4,1) both,hk-breathe 2.6s 1.4s ease-in-out infinite alternate}
-.hk-sticker{position:relative;z-index:1;width:100%;height:100%;border-radius:44px;background:var(--hk-orange);color:var(--hk-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:112px;letter-spacing:-.06em;line-height:1}
+.hk-wob{position:relative;width:13.75rem;height:9.5rem;transform:rotate(-6deg);animation:hk-wobble 2.6s 1.4s ease-in-out infinite alternate}
+.hk-shadow{position:absolute;inset:0;border-radius:2.75rem;background:var(--hk-ink);transform:translate(0.6875rem,0.6875rem);animation:hk-shadow .45s .55s cubic-bezier(.2,1.4,.4,1) both,hk-breathe 2.6s 1.4s ease-in-out infinite alternate}
+.hk-sticker{position:relative;z-index:1;width:100%;height:100%;border-radius:2.75rem;background:var(--hk-orange);color:var(--hk-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:7rem;letter-spacing:-.06em;line-height:1}
 /* 2. letters drop in one after the other */
 .hk-sticker span{display:inline-block;animation:hk-drop .55s cubic-bezier(.3,1.6,.5,1) both}
 .hk-h{animation-delay:.4s!important}.hk-k{animation-delay:.55s!important}
 /* 3. doodle sparkle pops, then twinkles */
-.hk-spark{position:absolute;top:-34px;right:-38px;width:58px;height:58px;fill:var(--hk-ink);animation:hk-pop .5s 1.05s cubic-bezier(.3,1.8,.5,1) both,hk-twinkle 1.8s 1.6s ease-in-out infinite}
+.hk-spark{position:absolute;top:-2.125rem;right:-2.375rem;width:3.625rem;height:3.625rem;fill:var(--hk-ink);animation:hk-pop .5s 1.05s cubic-bezier(.3,1.8,.5,1) both,hk-twinkle 1.8s 1.6s ease-in-out infinite}
 /* 4. squiggle = progress bar */
-.hk-prog{display:flex;flex-direction:column;align-items:center;gap:12px;animation:hk-fade .5s 1.2s both}
-.hk-wave{width:240px;height:34px;overflow:visible}
+.hk-prog{display:flex;flex-direction:column;align-items:center;gap:0.75rem;animation:hk-fade .5s 1.2s both}
+.hk-wave{width:15rem;height:2.125rem;overflow:visible}
 .hk-track{fill:none;stroke:var(--hk-orange);stroke-opacity:.22;stroke-width:5;stroke-linecap:round}
 .hk-bar{fill:none;stroke:var(--hk-orange);stroke-width:5;stroke-linecap:round}
-.hk-count{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.22em;color:var(--hk-ink)}
+.hk-count{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.75rem;letter-spacing:.22em;color:var(--hk-ink)}
 
 /* 4b. poke: tiny interaction while waiting (never delays the exit) */
-.hk-poke{position:absolute;left:50%;top:-8px;width:250px;height:182px;margin-left:-125px;background:none;border:0;padding:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.hk-poke:focus-visible{outline:3px solid var(--hk-ink);outline-offset:4px;border-radius:52px}
+.hk-poke{position:absolute;left:50%;top:-0.5rem;width:15.625rem;height:11.375rem;margin-left:-7.8125rem;background:none;border:0;padding:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hk-poke:focus-visible{outline:0.1875rem solid var(--hk-ink);outline-offset:0.25rem;border-radius:3.25rem}
 .hk-bit{position:absolute;left:0;top:0;z-index:3;pointer-events:none;will-change:transform,opacity}
-.hk-hint{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.14em;color:var(--hk-ink);opacity:0;transition:opacity .5s;min-height:16px}
+.hk-hint{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.75rem;letter-spacing:.14em;color:var(--hk-ink);opacity:0;transition:opacity .5s;min-height:1rem}
 .hk-loader.show-hint .hk-hint{opacity:.6}
 .hk-loader.is-exit .hk-poke{pointer-events:none}
 
@@ -35,14 +35,14 @@
 .hk-loader.is-exit .hk-wipe{animation:hk-flood .75s .2s cubic-bezier(.7,0,.2,1) forwards}
 .hk-loader.is-exit{animation:hk-lift .85s 1s cubic-bezier(.76,0,.24,1) forwards}
 
-@keyframes hk-slap{0%{opacity:0;transform:translateY(-90px) scale(.3) rotate(-24deg)}55%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes hk-shadow{from{transform:translate(0,0)}to{transform:translate(11px,11px)}}
+@keyframes hk-slap{0%{opacity:0;transform:translateY(-5.625rem) scale(.3) rotate(-24deg)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes hk-shadow{from{transform:translate(0,0)}to{transform:translate(0.6875rem,0.6875rem)}}
 @keyframes hk-drop{0%{opacity:0;transform:translateY(-110%) rotate(-12deg)}100%{opacity:1;transform:none}}
-@keyframes hk-wobble{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(-3deg) translateY(-5px)}}
-@keyframes hk-breathe{from{transform:translate(11px,11px)}to{transform:translate(17px,17px)}}
+@keyframes hk-wobble{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(-3deg) translateY(-0.3125rem)}}
+@keyframes hk-breathe{from{transform:translate(0.6875rem,0.6875rem)}to{transform:translate(1.0625rem,1.0625rem)}}
 @keyframes hk-pop{from{opacity:0;transform:scale(0) rotate(-120deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes hk-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.22) rotate(14deg)}}
-@keyframes hk-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes hk-fade{from{opacity:0;transform:translateY(0.5rem)}to{opacity:1;transform:none}}
 @keyframes hk-fadeout{to{opacity:0}}
 @keyframes hk-out{0%{transform:none}30%{transform:scale(1.12,.86)}100%{transform:scale(.1) rotate(30deg);opacity:0}}
 @keyframes hk-flood{to{transform:scale(1)}}

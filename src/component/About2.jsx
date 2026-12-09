@@ -61,7 +61,7 @@ const About = () => {
       master
         .addLabel("aboutStart")
         .to(boxRef.current, {
-          x: () => -Math.min(window.innerWidth, 1400) * (window.innerWidth < 800 ? 0 : 0.24),
+          x: () => -Math.min(window.innerWidth, 87.5 * parseFloat(getComputedStyle(document.documentElement).fontSize)) * (window.innerWidth < 800 ? 0 : 0.24),
           y: () => (window.innerWidth < 800 ? -window.innerHeight * 0.13 : 0),
           scale: () => (window.innerWidth < 800 ? 0.98 : 1.06),
           rotation: -2,
