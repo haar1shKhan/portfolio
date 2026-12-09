@@ -2,9 +2,19 @@
 import gsap from "gsap";
 import Doodles from "./Doodles";
 import "../styles/hero2.css";
+import "../styles/whoosh.css";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { hero } from "../data";
+
+// Swirl: curved arcs orbit the hero counter-clockwise while it spins away (r in viewBox units; dash = arc length in degrees)
+const ARCS = [
+  { r: 20, d: 70, w: 0.9, c: "#FF4D00", a: 10 }, { r: 25, d: 110, w: 0.5, c: "#1A1A1A", a: 120 },
+  { r: 30, d: 80, w: 1.1, c: "#FF9A6B", a: 250 }, { r: 35, d: 130, w: 0.6, c: "#FF4D00", a: 40 },
+  { r: 40, d: 90, w: 0.9, c: "#1A1A1A", a: 190 }, { r: 45, d: 120, w: 0.7, c: "#FF4D00", a: 300 },
+  { r: 28, d: 50, w: 0.5, c: "#FF4D00", a: 330 }, { r: 38, d: 60, w: 0.5, c: "#FF9A6B", a: 85 },
+];
+const STARS = [{ r: 22, a: 30, s: 30 }, { r: 31, a: 150, s: 22 }, { r: 40, a: 230, s: 38 }, { r: 27, a: 300, s: 24 }, { r: 44, a: 80, s: 30 }];
 
 const Hero = () => {
 
@@ -59,6 +69,16 @@ const Hero = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
 
+    // Whoosh: arcs and sparkles swirl counter-clockwise around the hero as it spins away (same scrub range as the pin below)
+    const arcs = gsap.utils.toArray(".hero-whoosh .hw-arc");
+    const orbits = gsap.utils.toArray(".hero-whoosh .hw-orbit");
+    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "60% top", scrub: 0.6, invalidateOnRefresh: true } })
+      .fromTo(arcs, { rotation: 0, scale: 0.8, opacity: 0, svgOrigin: "0 0" },
+        { rotation: (i) => -(200 + i * 40), scale: 1.12, ease: "none", duration: 1, svgOrigin: "0 0" }, 0)
+      .fromTo(orbits, { rotation: 0, opacity: 0 }, { rotation: (i) => -(220 + i * 45), ease: "none", duration: 1 }, 0)
+      .to([...arcs, ...orbits], { opacity: 0.9, ease: "power2.out", duration: 0.3 }, 0.1)
+      .to([...arcs, ...orbits], { opacity: 0, ease: "power2.in", duration: 0.3 }, 0.7);
+
     gsap.to(".hero", {
         scale: 0.5,
         rotation: -30,
@@ -81,6 +101,7 @@ const Hero = () => {
 
 
   return (
+    <>
     <section  className="hero" ref={sectionRef}>
       <Doodles items={[{"n":"sparkle","t":"14%","l":"50%","s":44,"rot":8},{"n":"squiggle","b":"9%","l":"38%","s":92,"rot":-6},{"n":"heart","t":"40%","r":"3%","s":38,"rot":12},{"n":"planet","t":"13%","r":"15%","s":58,"rot":-12}]} />
  
@@ -116,6 +137,25 @@ const Hero = () => {
 
       </div>
     </section>
+    <div className="hero-whoosh" aria-hidden="true">
+      <svg className="hw-svg" viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice">
+        {ARCS.map((a, i) => {
+          const circ = 2 * Math.PI * a.r;
+          const len = (a.d / 360) * circ;
+          return (
+            <g className="hw-arc" key={i} style={{ opacity: 0 }}>
+              <circle r={a.r} fill="none" stroke={a.c} strokeWidth={a.w} strokeLinecap="round" strokeDasharray={len + " " + (circ - len)} transform={"rotate(" + a.a + ")"} />
+            </g>
+          );
+        })}
+      </svg>
+      {STARS.map((st, i) => (
+        <div className="hw-orbit" key={i} style={{ opacity: 0 }}>
+          <span className="hw-star" style={{ top: (50 - st.r) + "%", fontSize: st.s / 16 + "rem", transform: "rotate(" + st.a + "deg)" }}>✦</span>
+        </div>
+      ))}
+    </div>
+    </>
  
   );
 };
