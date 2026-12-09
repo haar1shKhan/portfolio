@@ -1,19 +1,16 @@
+"use client";
 import { useEffect, useRef } from "react";
+import Doodles from "./Doodles";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "@studio-freight/lenis";
+import Link from "next/link";
 import "../styles/project.css";
+import { getFeaturedProjects } from "../data";
+
+const projects = getFeaturedProjects();
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = [
-  // { name: "Shabnam Abaya", img: "./project/img-1.png" },
-  { name: "Bluedart Express Dubai", text:"Business Website", img: "./project/blue-dart-express-dubai.png", link: "https://www.bluedartexpress.ae/" },
-  { name: "Atelier Vayu", text:"E-commerce Platform", img: "./project/atelier-vayu.png", link: "https://atelier-vayu.vercel.app/" },
-  { name: "Ansee Beauty", text:"Human Resources Management", img: "./project/ansee-beauty.png", link: null },
-  { name: "Nasar Al Masa", text:"Business Website", img: "./project/nasar-al-masa.png", link: "https://nasar-al-masa.vercel.app/" },
-  { name: "Velvet Pour", text:"Mocktail Bar Website", img: "./project/velvet-pour.png", link: "https://valvet-mojito.vercel.app/" },
-];
 
 const Spotlight = () => {
   const spotlightRef = useRef(null);
@@ -23,11 +20,6 @@ const Spotlight = () => {
   const scrollTriggerRef = useRef(null);
 
   useEffect(() => {
-    const lenis = new Lenis();
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-
     const setupScrollTrigger = () => {
       if (scrollTriggerRef.current) {
         scrollTriggerRef.current.kill();
@@ -126,16 +118,16 @@ const Spotlight = () => {
 
     return () => {
       window.removeEventListener("resize", setupScrollTrigger);
-      ScrollTrigger.getAll().forEach((st) => st.kill());
-      lenis.destroy();
+      scrollTriggerRef.current?.kill();
     };
   }, []);
 
   return (
     <div id="portfolio" className="spotlight-wrapper">
       <section className="spotlight" ref={spotlightRef}>
+      <Doodles items={[{"n":"cursor","b":"10%","r":"5%","s":54,"rot":-8},{"n":"sparkle","t":"12%","l":"46%","s":36},{"n":"flower","t":"60%","l":"2%","s":58}]} />
         <div className="project-index">
-          <h1 ref={projectIndexRef}>01/04</h1>
+          <h1 ref={projectIndexRef}>{`01/${String(projects.length).padStart(2, "0")}`}</h1>
         </div>
 
         <div className="project-images">
@@ -145,9 +137,9 @@ const Spotlight = () => {
               key={i}
               ref={(el) => (projectImagesRef.current[i] = el)}
             >
-              <a href={project.link} target="_blank" rel="noopener noreferrer">
-                <img src={project.img} alt={project.name} />
-              </a>
+              <Link href={`/projects/${project.slug}`}>
+                <img src={project.image} alt={project.title} />
+              </Link>
             </div>
           ))}
         </div>
@@ -159,7 +151,7 @@ const Spotlight = () => {
               key={i}
               ref={(el) => (projectNamesRef.current[i] = el)}
             >
-              <p>{project.name}</p>
+              <p>{project.title}</p>
               {/* <span className="project-text">{project.text}</span> */}
             </div>
           ))}

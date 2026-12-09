@@ -18,7 +18,7 @@
 
 .about-content .accent {
   color: #FF4D00;
-  font-style: italic;
+  font-style: normal;
 }
 
 .about-content p{
@@ -328,3 +328,18 @@
     font-size: 2rem;
   }
 }
+/* Instrument Serif is condensed: size the statement heading up so it keeps its original presence */
+.about-content h2 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.98; letter-spacing: -0.015em; max-width: 14ch; }
+@media (max-width: 700px) { .about-content h2 { font-size: clamp(2.75rem, 13vw, 3.5rem); max-width: none; } }
+
+/* ---- About revamp: portrait sticker + details on cream ---- */
+.about-image-box{width:min(416px,70vw,49.6vh);height:auto;aspect-ratio:4/5;border:0 solid #1A1A1A;border-radius:24px;box-shadow:0 0 0 #1A1A1A;background:#E8E0D0;will-change:transform,box-shadow}
+.about-image-box .desk{object-position:50% 20%}
+.about-scrim{display:none}
+.about-overlay{justify-content:center;align-items:flex-end;padding:4rem 5vw 4rem 52vw}
+.about-overlay .paragraph{width:100%;margin-left:0;text-align:left;color:#1A1A1A;font-size:clamp(1.1rem,1.6vw,1.5rem);line-height:1.5}
+.about-overlay .stats{width:100%;gap:1.5rem;margin-top:2.5rem;justify-content:flex-start}
+.about-overlay .stat{min-width:0;flex:1;text-align:left;color:#1A1A1A;background:#E8E0D0;border:3px solid #1A1A1A;border-radius:14px;box-shadow:4px 4px 0 #1A1A1A;padding:.8rem 1rem}
+.about-overlay .stat p{font-size:.95rem}
+.about-overlay .stats h3{font-size:clamp(2rem,3.4vw,3rem)}
+@media (max-width:800px){.about-overlay{padding:0 1.5rem 2rem;justify-content:flex-end}.about-overlay .stats{flex-direction:row;gap:.6rem}.about-overlay .stat{min-width:0;max-width:none;width:auto;padding:.5rem}.about-overlay .stats h3{font-size:1.6rem}.about-overlay .paragraph{font-size:.95rem;line-height:1.45}}

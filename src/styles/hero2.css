@@ -257,3 +257,28 @@ button {
 
  
 }
+
+/* Buttons are links now: keep the original button look */
+.buttons a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+.buttons a.btn { color: #FF4D00; }
+.buttons a.view-projects { color: #050505; }
+
+/* Instrument Serif is condensed: size the display type up to compensate */
+.hero-left h1 { font-size: clamp(3.75rem, 7.5vw, 6.25rem); line-height: 0.95; letter-spacing: -0.01em; }
+.hero-left h2 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.1; }
+@media (max-width: 850px) { .hero-left h1 { font-size: clamp(3rem, 12vw, 4rem); } }
+
+/* Interactive hero: canvas sits exactly over the placeholder image (same 1536x1002 box) */
+.hero-art { position: relative; width: 100%; line-height: 0; }
+.hero-art img { display: block; }
+.hero-art canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.4s ease; }
+.hero-art.is-live canvas { opacity: 1; }
+.hero-art.is-live img { visibility: hidden; }
+.hero-left h1 { font-weight: 700; letter-spacing: -0.03em; }

@@ -1,8 +1,11 @@
+"use client";
 import { useState, useRef, useLayoutEffect, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "../styles/navbar2.css";
-import { RibbonCursor } from "./RibbonCursor";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { site, whatsappLink, getCaseStudies } from "../data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +54,7 @@ const SplitLink = ({ href, children, onClick, addRef }) => {
   };
 
   return (
-    <a ref={(el) => {
+    <Link ref={(el) => {
         linkRef.current = el;
         if (addRef) addRef(el);
       }}
@@ -67,12 +70,33 @@ const SplitLink = ({ href, children, onClick, addRef }) => {
           <span className="char-bot">{char}</span>
         </span>
       ))}
-    </a>
+    </Link>
   );
 };
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const menuItems = site.nav.filter((n) => n.requires !== "caseStudies" || getCaseStudies().length > 0);
+
+// Remembered across page changes: each page mounts its own navbar, so a new one starts in the old bar state
+// and then eases to its real state, instead of the bar snapping off.
+let lastScrolled = false;
+// Set when a menu link is clicked: the menu stays open while the page changes, and the next page's navbar
+// starts with it open and plays the closing wipe, so the orange fill is never cut off mid-way.
+let reopenMenu = false;
+
+const Navbar = ({ solid = false }) => {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(() => reopenMenu);
+  const [startedOpen] = useState(isOpen);
+  const [scrolled, setScrolled] = useState(() => solid && lastScrolled);
+
+  // Inner pages only: once scrolled a little, give the bar a soft background so content doesn't run under the logo.
+  useEffect(() => {
+    if (!solid) return;
+    const onScroll = () => { lastScrolled = window.scrollY > 24; setScrolled(lastScrolled); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [solid]);
 
   const menuWrapperRef = useRef(null);
   const circleRef = useRef(null);
@@ -83,11 +107,78 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsOpen((prev) => !prev);
 
+  // A menu link was clicked. Same page (or just an anchor): close as usual. Another page: keep the menu open
+  // across the route change; it closes shortly after the new page has mounted (effect below).
+  const onNavClick = (href) => {
+    const target = href.split("#")[0] || "/";
+    if (target === pathname) { setIsOpen(false); return; }
+    reopenMenu = true;
+  };
+
+  // After arriving on a new page, let it render under the orange fill, then wipe the menu away.
+  useEffect(() => {
+    reopenMenu = false;
+    if (!isOpen) return;
+    const t = setTimeout(() => setIsOpen(false), 380);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
   const addToRefs = (el) => {
     if (el && !linksRef.current.includes(el)) {
       linksRef.current.push(el);
     }
   };
+
+  // Adaptive contrast: sample the first opaque background under the menu icon and under the logo, then
+  // switch the icon (light/dark) and the logo sticker (light/dark/orange variant) so neither blends into the section.
+  useEffect(() => {
+    const navbar = document.querySelector(".navbar");
+    const burger = hamburgerRef.current;
+    const logo = navbar?.querySelector(".logo");
+    if (!navbar || !burger) return;
+    let last = 0, tone = "", logoTone = "";
+    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    // returns "light" | "dark" | "orange" for the background under the centre of an element
+    const kindUnder = (target) => {
+      const r = target.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (const el of document.elementsFromPoint(cx, cy)) {
+        if (navbar.contains(el)) continue;
+        let css = getComputedStyle(el).backgroundColor;
+        // Process stage: the colour wipes are SVG paths painted over the stage, so ask which one is under the point.
+        const waves = el.classList.contains("pw-stage") && el.querySelector(".pw-waves");
+        if (waves) {
+          const sr = waves.getBoundingClientRect(), pt = new DOMPoint(((cx - sr.left) / sr.width) * 100, ((cy - sr.top) / sr.height) * 100);
+          const paths = waves.querySelectorAll("path");
+          for (let i = paths.length - 1; i >= 0; i--) {
+            if (paths[i].getAttribute("d") && paths[i].isPointInFill(pt)) { css = getComputedStyle(paths[i]).fill; break; }
+          }
+        }
+        const m = css.match(/[0-9.]+/g);
+        if (!m) continue;
+        const a = m.length > 3 ? parseFloat(m[3]) : 1;
+        if (a < 0.6) continue;
+        const [R, G, B] = m.slice(0, 3).map(Number);
+        if (R > 200 && G < 130 && B < 80) return "orange";
+        return lum([R, G, B]) > 0.18 ? "light" : "dark";
+      }
+      return "light";
+    };
+    const tick = (time) => {
+      if (time - last < 0.05) return;
+      last = time;
+      const k = kindUnder(burger);
+      const t = k === "orange" ? "light" : k; // dark icon on both light and orange backgrounds
+      if (t !== tone) { tone = t; navbar.dataset.tone = t; }
+      if (logo) {
+        const lk = kindUnder(logo);
+        if (lk !== logoTone) { logoTone = lk; navbar.dataset.logo = lk; }
+      }
+    };
+    gsap.ticker.add(tick);
+    return () => gsap.ticker.remove(tick);
+  }, []);
 
   // Watches actual page sections tagged data-navbar-theme="dark" and
   // toggles a class ON the navbar when one is scrolled under it.
@@ -163,6 +254,14 @@ const Navbar = () => {
     if (!tl.current) return;
     const wrapper = menuWrapperRef.current;
 
+    if (isOpen && startedOpen && !tl.current.jumped) {
+      // arrived with the menu already open (page change): jump to the fully open state, no re-animation
+      tl.current.jumped = true; // flag lives on the timeline, so a rebuilt timeline (dev StrictMode) jumps again
+      wrapper.style.pointerEvents = "all";
+      tl.current.progress(1);
+      document.body.classList.add("menu-open");
+      return;
+    }
     if (isOpen) {
       wrapper.style.pointerEvents = "all";
       tl.current.play();
@@ -178,15 +277,21 @@ const Navbar = () => {
     } else {
       document.body.classList.remove("menu-open");
     }
-  }, [isOpen]);
+  }, [isOpen, startedOpen]);
 
   return (
     <>
-      <RibbonCursor isActive={isOpen} />
-      <header className="navbar">
-        <h2 className="logo">HK</h2>
+      <header className={`navbar${solid ? " navbar-solid" : ""}${solid && scrolled && !isOpen ? " is-scrolled" : ""}`}>
+        <h2 className="logo">
+          <Link href="/" aria-label={`${site.name}, home`}>
+            {/* three sticker variants stacked; the one matching the background underneath fades in */}
+            <img className="logo-img logo-img--light" src="/logo/hk-sticker-light.png" alt="" width="760" height="620" />
+            <img className="logo-img logo-img--dark" src="/logo/hk-sticker-dark.png" alt="" width="760" height="620" />
+            <img className="logo-img logo-img--orange" src="/logo/hk-sticker-orange.png" alt="" width="760" height="620" />
+          </Link>
+        </h2>
         <div className="nav-actions">
-          <a  href="https://wa.me/971569021105"
+          <a  href={whatsappLink("")}
             className={`btn primary ${isOpen ? "menu-open" : ""}`}
           >
             Hire Me
@@ -207,11 +312,9 @@ const Navbar = () => {
         <div ref={circleRef} className="circle-bg"></div>
         <div ref={menuRef} className="fullscreen-menu">
           <nav>
-            <SplitLink href="#home" onClick={toggleMenu} addRef={addToRefs}>Home</SplitLink>
-            <SplitLink href="#portfolio" onClick={toggleMenu} addRef={addToRefs}>Portfolio</SplitLink>
-            <SplitLink href="#about" onClick={toggleMenu} addRef={addToRefs}>About</SplitLink>
-            <SplitLink href="#services" onClick={toggleMenu} addRef={addToRefs}>Services</SplitLink>
-            <SplitLink href="#contact" onClick={toggleMenu} addRef={addToRefs}>Contact</SplitLink>
+            {menuItems.map((n) => (
+              <SplitLink key={n.href} href={n.href} onClick={() => onNavClick(n.href)} addRef={addToRefs}>{n.label}</SplitLink>
+            ))}
           </nav>
         </div>
       </div>

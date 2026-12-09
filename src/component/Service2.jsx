@@ -1,42 +1,15 @@
+"use client";
 import { useEffect, useRef, useState } from "react";
+import Doodles from "./Doodles";
 import gsap from "gsap";
+import Link from "next/link";
+import { getServices, servicesSection } from "../data";
 import "../styles/service2.css";
 
 
-const services = [
-  {
-    title: "Web Design",
-    description:
-      "Modern, clean, and conversion-focused UI/UX designs that make brands stand out.",
-    img: "/webdesign.png",
-  },
-  {
-    title: "Web Development",
-    description:
-      "Fast, scalable, and maintainable websites built with modern technologies.",
-    img: "/webdev.png",
-  },
-  // {
-  //   title: "Meta Ads",
-  //   description:
-  //     "High-performing Facebook & Instagram ad campaigns driven by data.",
-  //   img: null,
-  // },
-  {
-    title: "SEO",
-    description:
-      "Search-optimized websites designed to rank, convert, and scale organically.",
-    img: "seo.jpg",
-  },
-  {
-    title: "Shopify Development",
-    description:
-      "Setup Shopify stores with apps, and payment gateways for e-commerce success.",
-    img: "shopify.png",
-  },
-];
 
 const Service2 = () => {
+  const services = getServices();
 
 const cardsRef = useRef([]);
   const lineRef = useRef(null);
@@ -103,11 +76,12 @@ const cardsRef = useRef([]);
 
   return (
        <section className="services-section" id="services">
+      <Doodles items={[{"n":"cloud","t":"2.5%","l":"5%","s":84},{"n":"cup","t":"26%","l":"64%","s":88,"rot":-6},{"n":"bolt","t":"16%","r":"3%","s":40,"rot":12},{"n":"sparkle","t":"31%","l":"4%","s":40},{"n":"spiral","t":"48%","r":"5%","s":60,"rot":20},{"n":"smiley","t":"66%","l":"3%","s":50,"rot":-8},{"n":"heart","t":"82%","r":"6%","s":42,"rot":10},{"n":"flower","b":"3%","l":"9%","s":58}]} />
       <div className="services-wrapper">
         <p className="services-subtitle">
-          <span>What I do</span>
+          <span>{servicesSection.eyebrow}</span>
         </p>
-        <h2 className="services-heading">Capabilities that <span>move</span> things.</h2>
+        <h2 className="services-heading">{servicesSection.headingLead} <span>{servicesSection.headingAccent}</span> {servicesSection.headingTail}</h2>
 
         {/* SVG line injected inline */}
         {svgContent && (
@@ -122,14 +96,15 @@ const cardsRef = useRef([]);
           {services.map((service, index) => (
             <div
               className={`service-card ${index % 2 === 0 ? "left" : "right"}`}
-              key={index}
+              key={service.slug}
               ref={(el) => (cardsRef.current[index] = el)}
             >
               <div className="service-content">
-                <img src={service.img || "/demo.png"} alt="" />
+                <img src={service.image || "/demo.png"} alt="" />
                 <div className="card-text">
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
+                    <Link className="service-link" href={`/services/${service.slug}`}>{servicesSection.linkLabel} →</Link>
                 </div>
               </div>
             </div>

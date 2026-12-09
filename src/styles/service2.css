@@ -9,7 +9,7 @@
 
 .services-section span{
   color: #FF4D00;
-  font-style: italic
+  font-style: normal;
 }
 
 .services-wrapper {
@@ -153,4 +153,22 @@
   .service-content p {
     font-size: 0.95rem;
   }
+}
+
+.service-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: #F5F0E8;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid #FF4D00;
+  padding-bottom: 2px;
+}
+
+/* The decorative line used to be cut off by the section edge; let it dissolve instead */
+.services-line {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 2150px, transparent 2480px);
+  mask-image: linear-gradient(to bottom, #000 0, #000 2150px, transparent 2480px);
 }

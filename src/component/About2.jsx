@@ -1,21 +1,18 @@
+"use client";
 import React, { useEffect, useRef } from 'react'
+import Doodles from "./Doodles";
 import '../styles/about2.css'
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { about } from '../data';
+
+const CERTS = about.certifications;
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-// Put the images in /public/certs/
-const CERTS = [
-  { src: '/certs/cert-cpd.jpg',          w: 1075, h: 1520, title: 'CPD Certified – Complete Digital Marketing' },
-  { src: '/certs/cert-khda.jpg', w: 1075, h: 1520, title: 'Learners Point – Course Certificate' },
-  { src: '/certs/cert-learnerspoint.jpg',          w: 1521, h: 1075, title: 'KHDA Attested Training Certificate' },
-];
-
 const About = () => {
   const boxRef = useRef(null);
-  const scrimRef = useRef(null);
   const horizontalRef = useRef(null);
   const certsRef = useRef(null);
 
@@ -32,13 +29,11 @@ const About = () => {
         ease: "power3.out",
         scrollTrigger: { trigger: ".split", start: "top center" },
       });
-
-      gsap.set(scrimRef.current, { opacity: 0 });
       gsap.set(splitp.lines, { autoAlpha: 0, y: 30 });
       gsap.set(".stat", { autoAlpha: 0, y: 20 });
 
       const panels = gsap.utils.toArray(horizontalRef.current.children);
-      const IMAGE_PHASE_PX = 1800;   // grow/reveal
+      const IMAGE_PHASE_PX = 1500;   // grow/reveal
       const READ_PAUSE_PX = 500;     // dead zone for reading
       const SPREAD_PX = 700;         // scroll budget for the certificate spread
       const horizontalDistance = () =>
@@ -62,28 +57,38 @@ const About = () => {
         },
       });
 
-      // --- Phase 1 ---
+      // --- Phase 1: photo slides left, sticker border pops, details reveal ---
       master
         .addLabel("aboutStart")
         .to(boxRef.current, {
-          width: "100vw",
-          height: "100vh",
-          borderRadius: 0,
-          ease: "none",
+          x: () => -window.innerWidth * (window.innerWidth < 800 ? 0 : 0.24),
+          y: () => (window.innerWidth < 800 ? -window.innerHeight * 0.13 : 0),
+          scale: () => (window.innerWidth < 800 ? 0.98 : 1.06),
+          rotation: -2,
+          ease: "power2.inOut",
+          duration: 1,
         })
-        .to(scrimRef.current, { opacity: 1, ease: "none" })
+        .addLabel("pop")
+        .to(boxRef.current, {
+          borderWidth: () => (window.innerWidth < 800 ? 3 : 4),
+          boxShadow: () => (window.innerWidth < 800 ? "6px 6px 0 #1A1A1A" : "12px 12px 0 #1A1A1A"),
+          ease: "back.out(5)",
+          duration: 0.6,
+        }, "pop")
+        .to(boxRef.current, { scale: () => (window.innerWidth < 800 ? 1.07 : 1.17), rotation: 2, ease: "power3.out", duration: 0.22 }, "pop")
+        .to(boxRef.current, { scale: () => (window.innerWidth < 800 ? 1 : 1.1), rotation: -2, ease: "elastic.out(1.1,0.35)", duration: 0.6 }, "pop+=0.22")
         .to(splitp.lines, {
           autoAlpha: 1,
           y: 0,
-          stagger: 0.04,
-          ease: "none",
-        }, "<")
+          stagger: 0.06,
+          ease: "power2.out",
+        }, ">-0.1")
         .to(".stat", {
           autoAlpha: 1,
           y: 0,
-          stagger: 0.08,
-          ease: "none",
-        }, "<0.1");
+          stagger: 0.1,
+          ease: "back.out(2)",
+        }, "<0.15");
 
       const timePerPx = master.duration() / IMAGE_PHASE_PX;
 
@@ -138,35 +143,30 @@ const About = () => {
 
   return (
     <section id="about" className="about">
+      <Doodles items={[{"n":"planet","t":"9%","r":"5%","s":78,"rot":-10},{"n":"sparkle","b":"12%","l":"4%","s":40},{"n":"smiley","t":"58%","r":"3%","s":46,"rot":10}]} />
       <div className="about-content">
-        <h2 className='split'>Anyone can launch a website in an afternoon.
-          Not everyone can make it <span className='accent'>stay</span> in someone's head.</h2>
+        <h2 className='split'>{about.heading} <span className='accent'>{about.headingAccent}</span> {about.headingTail}</h2>
       </div>
 
       <div className="horizontal-scroll-wrapper" ref={horizontalRef}>
         <div className="about-image-wrap h-panel">
           <div className="about-image-box" ref={boxRef}>
-            <img className="desk" src="/desk.png" alt="" />
+            <img className="desk" src={about.image} alt="Haarish Khan" />
           </div>
-
-          <div className="about-scrim" ref={scrimRef} />
 
           <div className="about-overlay">
-            <p className='paragraph'>
-              I'm <b>Haarish</b>, a creative developer who blends thoughtful design with clean code. I build websites that don't just work—they leave an impression.
-              Currently open to freelance projects.
-            </p>
+            <p className='paragraph'>{about.paragraph}</p>
 
             <div className="stats">
-              <div className="stat"><h3>2+</h3><p>Years Experience</p></div>
-              <div className="stat"><h3>20+</h3><p>Projects Completed</p></div>
-              <div className="stat"><h3>100%</h3><p>Client Satisfaction</p></div>
-            </div>
+              {about.stats.map((st) => (
+                <div className="stat" key={st.label}><h3>{st.value}</h3><p>{st.label}</p></div>
+              ))}
           </div>
+        </div>
         </div>
 
         <section id="certifications" className="about-certifications h-panel">
-          <h2>Certifications</h2>
+          <h2>{about.certificationsHeading}</h2>
 
           <div className="cert-row" ref={certsRef}>
             {CERTS.map((c) => (

@@ -1,0 +1,39 @@
+/* Sticker-style buttons: hard offset shadow that "presses in" on hover. Shadow colour adapts to the background. */
+:root { --btn-shadow: #1a1a1a; --btn-r: 12px; }
+.navbar[data-logo="dark"], .contact-wrapper, .footer-section, .navbar-on-orange { --btn-shadow: #F5F0E8; }
+
+body .navbar .btn.primary,
+body .buttons a.view-projects,
+body .contact-actions .btn.primary,
+body .footer-top-btn {
+  border-radius: var(--btn-r);
+  box-shadow: 3px 3px 0 var(--btn-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.3s ease, color 0.3s ease;
+}
+body .navbar .btn.primary:hover,
+body .buttons a.view-projects:hover,
+body .contact-actions .btn.primary:hover,
+body .footer-top-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--btn-shadow);
+  opacity: 1;
+}
+body .navbar .btn.primary:active,
+body .buttons a.view-projects:active,
+body .contact-actions .btn.primary:active,
+body .footer-top-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--btn-shadow); }
+
+/* outlined button: shadow appears on hover only */
+body .buttons a.btn {
+  border-radius: var(--btn-r);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+body .buttons a.btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--btn-shadow); }
+body .buttons a.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--btn-shadow); }
+
+/* contact CTA used to be a pill with a pulsing ring; match the sticker style instead */
+body .contact-actions .btn.primary::after { display: none; }
+body .footer-top-btn { border: 2px solid var(--btn-shadow); background: transparent; }
+
+body .navbar .btn.primary:focus-visible, body .buttons a:focus-visible, body .contact-actions .btn.primary:focus-visible { outline: 3px solid var(--btn-shadow); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { body .navbar .btn.primary, body .buttons a, body .contact-actions .btn.primary, body .footer-top-btn { transition: none; } }
