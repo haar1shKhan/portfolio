@@ -1,8 +1,6 @@
 /* Wide screens: backgrounds stay full-bleed, content is held to a 1400px column. */
 @media (min-width: 1401px) {
   :root { --gx: calc((100vw - 1400px) / 2); }
-  html body .navbar { padding-inline: calc(var(--gx) + 70px); }
-  html body .hero { padding-inline: calc(var(--gx) + 4rem); }
   html body .about { padding-inline: calc(var(--gx) + 5rem); }
   html body .services-section { padding-inline: calc(var(--gx) + 2rem); }
   html body .pw-grid,
