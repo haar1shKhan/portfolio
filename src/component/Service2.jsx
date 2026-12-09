@@ -67,9 +67,10 @@ const cardsRef = useRef([]);
     const outline = line.cloneNode();
     outline.setAttribute("class", "svc-outline");
     outline.setAttribute("stroke", "#1A1A1A");
-    outline.setAttribute("stroke-width", "13");
+    outline.setAttribute("stroke-width", "10");
+    outline.setAttribute("transform", "translate(7 7)"); // ink only on one side, like the sticker buttons
     line.setAttribute("stroke", "#FF4D00");
-    line.setAttribute("stroke-width", "7");
+    line.setAttribute("stroke-width", "10");
     line.parentNode.insertBefore(outline, line);
 
     gsap.to([line, outline], {
