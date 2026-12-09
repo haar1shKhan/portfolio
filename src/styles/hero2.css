@@ -3,7 +3,7 @@
 .hero {
   width: 100%;
   /* max-height: 800px; */
-  max-width: 1400px;
+  max-width: none;
   min-height: 100%;
   /* background: #050505; */
   background: #F5F0E8 ;

@@ -19,7 +19,6 @@ body {
   overflow-x: clip;
   font-family: var(--font-sans);
   color: var(--ink);
-  max-width: 1400px;
   margin: auto;
 }
 
