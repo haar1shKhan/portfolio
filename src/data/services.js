@@ -15,7 +15,7 @@ export const services = [
     approach: "",
     process: [],
     faqs: [],
-    projects: ["atelier-vayu", "nasar-al-masa", "velvet-pour"],
+    projects: ["atelier-vayu", "nasar-al-masa", "solene-bodycare", "lumen-skin", "velvet-pour"],
     seo: { title: "Web Design", description: "" },
   },
   {
@@ -33,7 +33,7 @@ export const services = [
     approach: "",
     process: [],
     faqs: [],
-    projects: ["bluedart-express-dubai", "ansee-beauty", "nasar-al-masa"],
+    projects: ["bluedart-express-dubai", "ansee-beauty", "nasar-al-masa", "lumen-skin"],
     seo: { title: "Web Development", description: "" },
   },
   {
@@ -69,7 +69,7 @@ export const services = [
     approach: "",
     process: [],
     faqs: [],
-    projects: ["atelier-vayu"],
+    projects: ["atelier-vayu", "solene-bodycare"],
     seo: { title: "Shopify Development", description: "" },
   },
 ];

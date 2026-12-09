@@ -12,7 +12,7 @@ const SHOW_CAPTION = false; // bottom title + prev/next bar
 
 // Composition (px at a 760px-tall stage). Project 1 is the centre of the canvas; the rest ring around it.
 // cx/cy = offset of the card's CENTRE from project 1's centre; w = width. Height always follows the image's own
-// aspect ratio, so nothing is cropped. More than 5 projects continue outward in wider rings.
+// aspect ratio, so nothing is cropped. More than 7 projects continue outward in wider rings.
 // Background doodles drift at a different speed than the cards, which gives the canvas some depth.
 const BG_DOODLES = [
   { n: "sparkle", t: "8%", l: "6%", s: 54 }, { n: "cloud", t: "12%", l: "40%", s: 96 }, { n: "planet", t: "6%", l: "72%", s: 86, rot: -10 },
@@ -27,10 +27,12 @@ const LAYOUT = [
   { cx: -580, cy: -150, w: 440 },
   { cx: 540, cy: -250, w: 420 },
   { cx: -520, cy: 230, w: 460 },
+  { cx: 0, cy: 430, w: 440 },
+  { cx: 0, cy: -440, w: 400 },
 ];
 // Each card sits at its own "depth": far cards are small and soft, near ones large. Dragging a card toward the
 // middle of the screen scales it up as if it were moving closer in 3D space.
-const DEPTH = [0.9, 0.7, 0.84, 0.66, 0.78];
+const DEPTH = [0.9, 0.7, 0.84, 0.66, 0.78, 0.74, 0.68];
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
 export default function ProjectsExplorer({ projects }) {
