@@ -172,3 +172,6 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 134.375rem, transparent 155rem);
   mask-image: linear-gradient(to bottom, #000 0, #000 134.375rem, transparent 155rem);
 }
+
+/* a little more air between the wave bridge and the heading */
+html body .services-section { padding-top: 4.5rem; }
