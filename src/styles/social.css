@@ -25,3 +25,12 @@
 .hero-socials .label { font-size: clamp(0.7rem, 0.9vw, 0.85rem); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26, 26, 26, 0.6); white-space: nowrap; }
 .hero-socials .rule { width: clamp(1.5rem, 3vw, 3rem); height: 2px; background: #1A1A1A; opacity: 0.3; border-radius: 2px; }
 .hero-socials .social-btn { width: clamp(2.3rem, 3vw, 2.9rem); height: clamp(2.3rem, 3vw, 2.9rem); }
+
+/* Phones: one tidy row, no label, so the tiles never wrap over the artwork */
+@media (max-width: 800px) {
+  .hero-socials { gap: 0; }
+  .hero-socials .label, .hero-socials .rule { display: none; }
+  .hero-socials .social-row { flex-wrap: nowrap; gap: 0.6rem; }
+  .hero-socials .social-btn { width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; }
+  .hero-socials .social-btn svg { width: 1.1rem; height: 1.1rem; }
+}

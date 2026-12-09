@@ -88,7 +88,9 @@ export default function ProcessSection() {
         roll += t;
         if (t >= 0.45) idx = i;
         if (t > 0.001 && t < 0.999) { // content hides while a wave sweeps over it, then returns on the new colour
-          veil = Math.min(veil, t < 0.1 ? 1 : t < 0.28 ? 1 - (t - 0.1) / 0.18 : t < 0.5 ? 0 : t < 0.72 ? (t - 0.5) / 0.22 : 1);
+          veil = Math.min(veil, window.innerWidth <= 860
+            ? (t < 0.15 ? 1 : t < 0.3 ? 1 - (t - 0.15) / 0.15 : t < 0.4 ? 0 : t < 0.55 ? (t - 0.4) / 0.15 : 1) // phones: shorter blank beat
+            : (t < 0.1 ? 1 : t < 0.28 ? 1 - (t - 0.1) / 0.18 : t < 0.5 ? 0 : t < 0.72 ? (t - 0.5) / 0.22 : 1));
         }
         const el = pathRefs.current[i - 1];
         if (el) el.setAttribute("d", blobPath(t, s * 2.4 + i * 1.3 + clock * 0.9, i * 0.9));

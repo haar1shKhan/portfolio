@@ -49,14 +49,16 @@ const Spotlight = () => {
         spotlightHeight - paddingTop * 2 - indexHeight;
       const moveDistanceName =
         spotlightHeight - paddingTop * 2 - namesHeight;
-      const moveDistanceImages = window.innerHeight - imagesHeight;
+      const phone = window.innerWidth <= 800;
+      // phones: stop the stack a little lower so the last project is not followed by an empty screen
+      const moveDistanceImages = window.innerHeight - imagesHeight + (phone ? window.innerHeight * 0.3 : 0);
 
       const imgActivationThreshold = window.innerHeight / 2;
 
       scrollTriggerRef.current = ScrollTrigger.create({
         trigger: spotlightSection,
         start: "top top",
-        end: `+=${window.innerHeight * 5}`,
+        end: `+=${window.innerHeight * (window.innerWidth <= 800 ? 3.6 : 5)}`,
         pin: true,
         scrub: 1,
         invalidateOnRefresh: true,
