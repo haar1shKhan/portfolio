@@ -49,7 +49,7 @@ export default function ProjectsExplorer({ projects }) {
   const n = projects.length;
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 900px) and (pointer: fine)");
+    const mq = window.matchMedia("(min-width: 0px)") // every device gets the draggable canvas (touch drags it with a finger);
     const set = () => setDesktop(mq.matches);
     set();
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

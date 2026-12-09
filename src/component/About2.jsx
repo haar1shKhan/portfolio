@@ -48,9 +48,10 @@ const About = () => {
       const panels = gsap.utils.toArray(horizontalRef.current.children).filter((c) => c.classList.contains("h-panel"));
       const IMAGE_PHASE_PX = 1500;   // grow/reveal
       const READ_PAUSE_PX = 500;     // dead zone for reading
+      const PAN_STRETCH = 1.5;       // longer scroll for the whoosh pan
       const SPREAD_PX = 700;         // scroll budget for the certificate spread
       const horizontalDistance = () =>
-        horizontalRef.current.offsetWidth * (panels.length - 1);
+        horizontalRef.current.offsetWidth * (panels.length - 1) * PAN_STRETCH;
 
       const master = gsap.timeline({
         scrollTrigger: {
@@ -60,6 +61,7 @@ const About = () => {
             "+=" + (IMAGE_PHASE_PX + READ_PAUSE_PX + horizontalDistance() + SPREAD_PX),
           scrub: 0.9,
           pin: true,
+          refreshPriority: 4,
           pinSpacing: true,
           invalidateOnRefresh: true,
           snap: {

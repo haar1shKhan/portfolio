@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "@studio-freight/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: the URL bar hiding/showing resizes the viewport; don't re-measure every pin when only the height changed.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // Back/forward navigations should keep the browser's restored position; every other navigation starts at the top.
 let navigatedByHistory = false;

@@ -1,0 +1,36 @@
+/* Sticker social buttons: same language as the site buttons (rounded, ink outline, hard shadow, press-in) */
+.social-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.social-btn {
+  --bg: #FF4D00; --fg: #1A1A1A; --edge: #1A1A1A; --shadow: #1A1A1A;
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border-radius: 0.85rem; border: 2px solid var(--edge); background: var(--bg); color: var(--fg);
+  box-shadow: 0.2rem 0.2rem 0 var(--shadow); text-decoration: none;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+.social-btn:hover { transform: rotate(0deg) translateY(-0.2rem) scale(1.08); box-shadow: 0.3rem 0.35rem 0 var(--shadow); }
+.social-btn:active { transform: translate(0.15rem, 0.15rem); box-shadow: 0.05rem 0.05rem 0 var(--shadow); }
+.social-btn svg { display: block; }
+
+/* on the cream hero: cream tiles, orange on hover */
+.social-row--light .social-btn { --bg: #F5F0E8; --fg: #1A1A1A; }
+.social-row--light .social-btn:hover { --bg: #FF4D00; }
+
+/* on the dark footer: orange tiles, cream shadow */
+.social-row--dark .social-btn { --bg: #FF4D00; --fg: #1A1A1A; --edge: #1F1409; --shadow: #F5F0E8; }
+.social-row--dark .social-btn:hover { --bg: #F5F0E8; }
+
+/* hero row: label + tiles under the buttons */
+.hero-socials { display: flex; align-items: center; gap: 1rem; margin-top: clamp(1rem, 2vw, 2rem); }
+.hero-socials .label { font-size: clamp(0.7rem, 0.9vw, 0.85rem); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26, 26, 26, 0.6); white-space: nowrap; }
+.hero-socials .rule { width: clamp(1.5rem, 3vw, 3rem); height: 2px; background: #1A1A1A; opacity: 0.3; border-radius: 2px; }
+.hero-socials .social-btn { width: clamp(2.3rem, 3vw, 2.9rem); height: clamp(2.3rem, 3vw, 2.9rem); }
+
+/* Phones: one tidy row, no label, so the tiles never wrap over the artwork */
+@media (max-width: 800px) {
+  .hero-socials { gap: 0; }
+  .hero-socials .label, .hero-socials .rule { display: none; }
+  .hero-socials .social-row { flex-wrap: nowrap; gap: 0.6rem; }
+  .hero-socials .social-btn { width: 2.3rem; height: 2.3rem; border-radius: 0.7rem; }
+  .hero-socials .social-btn svg { width: 1.1rem; height: 1.1rem; }
+}

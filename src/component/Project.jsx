@@ -49,15 +49,18 @@ const Spotlight = () => {
         spotlightHeight - paddingTop * 2 - indexHeight;
       const moveDistanceName =
         spotlightHeight - paddingTop * 2 - namesHeight;
-      const moveDistanceImages = window.innerHeight - imagesHeight;
+      const phone = window.innerWidth <= 800;
+      // phones: stop the stack a little lower so the last project is not followed by an empty screen
+      const moveDistanceImages = window.innerHeight - imagesHeight + (phone ? window.innerHeight * 0.3 : 0);
 
       const imgActivationThreshold = window.innerHeight / 2;
 
       scrollTriggerRef.current = ScrollTrigger.create({
         trigger: spotlightSection,
         start: "top top",
-        end: `+=${window.innerHeight * 5}`,
+        end: `+=${window.innerHeight * (window.innerWidth <= 800 ? 3.6 : 5)}`,
         pin: true,
+        refreshPriority: 3, // pins refresh in page order (hero > about > projects > process) so spacers stack correctly
         scrub: 1,
         invalidateOnRefresh: true,
 
@@ -114,10 +117,14 @@ const Spotlight = () => {
 
     setupScrollTrigger();
 
-    window.addEventListener("resize", setupScrollTrigger);
+    // Rebuild only when the width changes: on phones the URL bar resizes the height mid-scroll, and
+    // re-creating the pin then re-orders it after the Process pin (Process overlaps Projects, then a blank gap).
+    let lastW = window.innerWidth;
+    const onResize = () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; setupScrollTrigger(); };
+    window.addEventListener("resize", onResize);
 
     return () => {
-      window.removeEventListener("resize", setupScrollTrigger);
+      window.removeEventListener("resize", onResize);
       scrollTriggerRef.current?.kill();
     };
   }, []);

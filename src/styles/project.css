@@ -138,3 +138,9 @@ section{
 
     }
 }
+
+/* Phones: keep the title list clear of the navbar */
+@media (max-width: 600px) {
+  .project-names { right: 1rem; bottom: 1rem; }
+  .project-names p { font-size: 0.95rem; }
+}

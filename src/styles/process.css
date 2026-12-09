@@ -94,3 +94,12 @@
 .pw-frame--art { width: min(100%, 32vw); max-height: 42vh; }
 .pw-frame--art, .pw-art { overflow: hidden; }
 .pw-grid { will-change: opacity; }
+
+/* Phones: the stage must fill the *largest* viewport (browser bar hidden) so no blank strip shows under the pin,
+   while the content keeps laying out in the smallest one. Desktop: lvh = svh = vh, so nothing changes. */
+@media (max-width: 860px) {
+  .process, .pw-stage { height: 100lvh; }
+  .pw-grid { inset: 0 0 calc(100lvh - 100svh) 0; padding-top: clamp(10.75rem, 24vh, 12rem); }
+  .pw-head h2 { font-size: 1.3rem; }
+  .pw-num { font-size: min(20vh, 32vw); }
+}

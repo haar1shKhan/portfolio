@@ -1,6 +1,7 @@
 "use client";
 import gsap from "gsap";
 import Doodles from "./Doodles";
+import SocialIcons from "./SocialIcons";
 import "../styles/hero2.css";
 import "../styles/whoosh.css";
 import { useEffect, useRef, useState } from "react";
@@ -73,14 +74,14 @@ const Hero = () => {
     const orbits = gsap.utils.toArray(".hero-whoosh .hw-orbit");
     gsap.timeline({ scrollTrigger: { trigger: ".hero-stage", start: "top top", end: "60% top", scrub: 0.6, invalidateOnRefresh: true } })
       .fromTo(arcs, { rotation: 0, scale: 0.8, opacity: 0, svgOrigin: "0 0" },
-        { rotation: (i) => -(200 + i * 40), scale: 1.12, ease: "none", duration: 1, svgOrigin: "0 0" }, 0)
+        { rotation: (i) => -((innerWidth <= 800 ? 90 : 200) + i * 40), scale: 1.12, ease: "none", duration: 1, svgOrigin: "0 0" }, 0)
       .fromTo(orbits, { rotation: 0, opacity: 0 }, { rotation: (i) => -(220 + i * 45), ease: "none", duration: 1 }, 0)
       .to([...arcs, ...orbits], { opacity: 0.55, ease: "power2.out", duration: 0.3 }, 0.1)
       .to([...arcs, ...orbits], { opacity: 0, ease: "power2.in", duration: 0.3 }, 0.7);
 
     gsap.to(".hero", {
-        scale: 0.5,
-        rotation: -30,
+        scale: () => (innerWidth <= 800 ? 0.62 : 0.5),
+        rotation: () => (innerWidth <= 800 ? -10 : -30),
         duration: 1,
         borderRadius: "20px",
         ease: "sine",
@@ -89,6 +90,8 @@ const Hero = () => {
           start: "top top", // when stats enter viewport
           end: "60% top",
           pin: ".hero-stage",
+          refreshPriority: 5,
+          invalidateOnRefresh: true,
           scrub: true,
           toggleActions: "play none none reverse",
         },
@@ -136,6 +139,12 @@ const Hero = () => {
           <div className="buttons">
             <Link href={hero.primaryCta.href} className="view-projects">{hero.primaryCta.label}</Link>
             <Link href={hero.secondaryCta.href} className="btn">{hero.secondaryCta.label}</Link>
+          </div>
+
+          <div className="hero-socials">
+            <span className="label">Find me</span>
+            <span className="rule" />
+            <SocialIcons tone="light" />
           </div>
         </div>
         <div className="hero-right">
