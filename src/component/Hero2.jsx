@@ -9,12 +9,11 @@ import { hero } from "../data";
 
 // Swirl: curved arcs orbit the hero counter-clockwise while it spins away (r in viewBox units; dash = arc length in degrees)
 const ARCS = [
-  { r: 20, d: 70, w: 0.9, c: "#FF4D00", a: 10 }, { r: 25, d: 110, w: 0.5, c: "#1A1A1A", a: 120 },
-  { r: 30, d: 80, w: 1.1, c: "#FF9A6B", a: 250 }, { r: 35, d: 130, w: 0.6, c: "#FF4D00", a: 40 },
-  { r: 40, d: 90, w: 0.9, c: "#1A1A1A", a: 190 }, { r: 45, d: 120, w: 0.7, c: "#FF4D00", a: 300 },
-  { r: 28, d: 50, w: 0.5, c: "#FF4D00", a: 330 }, { r: 38, d: 60, w: 0.5, c: "#FF9A6B", a: 85 },
+  { r: 26, d: 90, w: 0.45, c: "#FF4D00", a: 20 },
+  { r: 34, d: 110, w: 0.3, c: "#1A1A1A", a: 160 },
+  { r: 42, d: 80, w: 0.4, c: "#FF9A6B", a: 280 },
 ];
-const STARS = [{ r: 22, a: 30, s: 30 }, { r: 31, a: 150, s: 22 }, { r: 40, a: 230, s: 38 }, { r: 27, a: 300, s: 24 }, { r: 44, a: 80, s: 30 }];
+const STARS = [{ r: 30, a: 60, s: 22 }, { r: 40, a: 230, s: 26 }];
 
 const Hero = () => {
 
@@ -76,7 +75,7 @@ const Hero = () => {
       .fromTo(arcs, { rotation: 0, scale: 0.8, opacity: 0, svgOrigin: "0 0" },
         { rotation: (i) => -(200 + i * 40), scale: 1.12, ease: "none", duration: 1, svgOrigin: "0 0" }, 0)
       .fromTo(orbits, { rotation: 0, opacity: 0 }, { rotation: (i) => -(220 + i * 45), ease: "none", duration: 1 }, 0)
-      .to([...arcs, ...orbits], { opacity: 0.9, ease: "power2.out", duration: 0.3 }, 0.1)
+      .to([...arcs, ...orbits], { opacity: 0.55, ease: "power2.out", duration: 0.3 }, 0.1)
       .to([...arcs, ...orbits], { opacity: 0, ease: "power2.in", duration: 0.3 }, 0.7);
 
     gsap.to(".hero", {
