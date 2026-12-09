@@ -311,3 +311,8 @@ button {
 @media (max-width: 1400px) {
   html body .hero-right { scale: 1.24; transform-origin: 50% 100%; }
 }
+
+/* Very tall viewports (big monitors, zoomed-out browsers): centre the copy in the full-height hero instead of leaving a void under it */
+@media (min-height: 1100px) and (min-aspect-ratio: 1/1) {
+  html body .hero-left { justify-content: center; }
+}
