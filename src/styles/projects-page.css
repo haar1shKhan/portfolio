@@ -56,3 +56,6 @@
    Selection is shown with the orange outline only. */
 .px-card { opacity: 1; filter: none; transition: box-shadow 0.4s; will-change: transform, opacity; transform-origin: 50% 50%; }
 .px-card.is-active { z-index: auto; }
+
+/* Touch: the canvas is dragged in both directions with a finger */
+.px-stage { touch-action: none; }
