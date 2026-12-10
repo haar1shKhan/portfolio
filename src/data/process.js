@@ -11,6 +11,6 @@ export const processSteps = [
   { n: "02", title: "Define", text: "Establishing the direction, structure and functionality.", art: "define", theme: "cream" },
   { n: "03", title: "Design", text: "Creating the visual identity and user experience.", art: "design", theme: "orange" },
   { n: "04", title: "Develop", text: "Turning the design into a functional digital product.", art: "develop", theme: "ink" },
-  { n: "05", title: "Refine", text: "Testing, optimizing and improving the experience.", art: "refine", theme: "sand" },
+  { n: "05", title: "Refine", text: "Testing, optimising and improving the experience.", art: "refine", theme: "sand" },
   { n: "06", title: "Deliver", text: "Launching the finished product.", art: "deliver", theme: "orange" },
 ];

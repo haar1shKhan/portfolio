@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Doodles from "./Doodles";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ChillGnome, CHILL } from "./Gnomes";
 import "../styles/contact2.css";
 import { contact, whatsappLink } from "../data";
 
@@ -36,6 +37,45 @@ const Contact = () => {
   const headingRef = useRef(null);
   const sublineRef = useRef(null);
   const btnRef = useRef(null);
+  const gnomeRef = useRef(null);
+  const gnomePose = useRef(0);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1025px)");
+    const on = () => setIsDesktop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  // Desktop: after all that work the fire-hose gnome sits on the card's top edge, legs dangling, with an ice cream.
+  // He sits outside the card (it clips its content) and is placed by its untransformed layout box.
+  useEffect(() => {
+    if (!isDesktop) return;
+    const g = gnomeRef.current, card = wrapperRef.current;
+    if (!g || !card) return;
+    const S = 0.9;
+    const place = () => {
+      g.style.left = `${card.offsetLeft + card.offsetWidth - CHILL.w * S - 72}px`;
+      g.style.top = `${card.offsetTop - CHILL.edge * S}px`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    const ctx = gsap.context(() => {
+      // he hops on once the card has landed
+      gsap.fromTo(g, { autoAlpha: 0, y: -40 }, {
+        autoAlpha: 1, y: 0, ease: "power2.out",
+        scrollTrigger: { trigger: card, start: "top 70%", end: "top 55%", scrub: 0.6 },
+      });
+      // phew, then ice cream
+      ScrollTrigger.create({
+        trigger: card, start: "top 55%", end: "top 35%",
+        onUpdate: (st) => { gnomePose.current = st.progress; },
+      });
+    }, sectionRef);
+    return () => { window.removeEventListener("resize", place); ctx.revert(); };
+  }, [isDesktop]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -123,6 +163,12 @@ const Contact = () => {
       <h2 ref={eyebrowRef} className="contact-eyebrow">
         {contact.eyebrow}
       </h2>
+
+      {isDesktop && (
+        <div ref={gnomeRef} className="contact-gnome">
+          <ChillGnome poseRef={gnomePose} />
+        </div>
+      )}
 
       {/* Card tilts in on scroll */}
       <div ref={wrapperRef} className="contact-wrapper">
