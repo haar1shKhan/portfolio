@@ -22,7 +22,10 @@ export async function generateMetadata({ params }) {
 export default async function ServicePage({ params }) {
   const service = getService((await params).slug);
   if (!service) notFound();
-  const projects = getProjects().filter((p) => service.projects?.includes(p.slug));
+  // A project shows here if the service lists it or the project is tagged with the service.
+  const projects = getProjects().filter(
+    (p) => service.projects?.includes(p.slug) || p.services?.includes(service.slug)
+  );
   const studies = getCaseStudies().filter((c) => c.serviceSlugs?.includes(service.slug));
 
   return (
@@ -49,9 +52,11 @@ export default async function ServicePage({ params }) {
         {service.approach && <section className="pg-block"><h2 className="pg-h2">Our approach</h2><Prose text={service.approach} /></section>}
         {service.process?.length > 0 && (
           <section className="pg-block"><h2 className="pg-h2">Process</h2>
-            <ol className="pg-steps">{service.process.map((st) => (
-              <li key={st.title}><div><strong>{st.title}</strong>{st.text && <p>{st.text}</p>}</div></li>
-            ))}</ol></section>
+            <ol className="pg-steps">{service.process.map((st) => {
+              // A step is a plain string ("Research & Discovery") or { title, text }.
+              const { title, text } = typeof st === "string" ? { title: st } : st;
+              return <li key={title}><div><strong>{title}</strong>{text && <p>{text}</p>}</div></li>;
+            })}</ol></section>
         )}
 
         <RelatedProjects projects={projects} />
@@ -69,7 +74,7 @@ export default async function ServicePage({ params }) {
         {service.faqs?.length > 0 && (
           <section className="pg-block pg-faq"><h2 className="pg-h2">Questions</h2>
             <div>{service.faqs.map((f) => (
-              <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+              <details key={f.question}><summary>{f.question}</summary><p>{f.answer}</p></details>
             ))}</div></section>
         )}
       </div>

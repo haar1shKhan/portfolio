@@ -1,0 +1,91 @@
+/* Desktop projects section: the hose gnome's stroke weaves past the cards (ProjectsStroke.jsx). Phones keep Project.jsx. */
+.ps-wrap { position: relative; background: #F5F0E8; }
+
+.ps-pin {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #F5F0E8;
+  color: #1A1A1A;
+}
+
+/* The stage is laid out in 1440 × 860 design px and scaled/moved from JS. */
+.ps-stage { position: absolute; top: 0; left: 0; height: 860px; will-change: transform; }
+.ps-svg { position: absolute; inset: 0; overflow: visible; }
+.ps-line, .ps-ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ps-line { stroke: #FF4D00; }
+.ps-ink { stroke: #1A1A1A; }
+.ps-gnome { position: absolute; display: block; }
+
+.ps-card {
+  position: absolute;
+  width: 520px;
+  height: 330px;
+  box-sizing: border-box;
+  display: block;
+  border: 2px solid #1A1A1A;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 6px 6px 0 #1A1A1A;
+  transition: box-shadow 0.3s ease;
+  will-change: transform, opacity;
+}
+.ps-card.is-active { box-shadow: 6px 6px 0 #FF4D00; }
+.ps-card:focus-visible { outline: 3px solid #FF4D00; outline-offset: 4px; }
+.ps-wrap .ps-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+.ps-card.ps-end {
+  display: flex;
+  align-items: flex-end;
+  padding: 36px;
+  background: #FF4D00;
+  color: #1A1A1A;
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ps-card.ps-end.is-active { box-shadow: 6px 6px 0 #1A1A1A; }
+
+.ps-label { position: absolute; width: 520px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.ps-label-row { display: flex; align-items: baseline; gap: 12px; }
+.ps-num { font-family: var(--font-serif); font-weight: 600; font-size: 48px; line-height: 1; color: #FF4D00; }
+.ps-wrap .ps-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  white-space: nowrap;
+}
+.ps-meta { font-size: 14px; font-weight: 600; color: #5C5346; }
+
+/* in design px too: JS scales it with the stage and parks it in the top-right corner, below the navbar */
+.ps-head {
+  position: absolute;
+  top: 92px;
+  right: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.ps-eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #B83700; }
+.ps-wrap .ps-heading { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 42px; line-height: 1; letter-spacing: -0.025em; }
+.ps-heading span { color: #FF4D00; }
+
+.ps-progress { position: absolute; left: 6rem; right: 6rem; bottom: 1.25rem; height: 4px; border-radius: 4px; background: #E8E0D0; }
+.ps-progress div { height: 100%; border-radius: 4px; background: #1A1A1A; transform: scaleX(0); transform-origin: 0 50%; }

@@ -182,3 +182,18 @@ html body .services-line { top: calc(8% + 9rem); padding: 1rem 1rem 0; box-sizin
 .services-heading, .services-subtitle { position: relative; z-index: 2; }
 
 .services-heading .svc-dot { color: #FF4D00; }
+
+/* Desktop: the bucket gnome replaces the full stop (Service2.jsx places him so his bucket's mouth sits on the dot) */
+.svc-gnome { position: absolute; z-index: 3; width: 15.5rem; aspect-ratio: 240 / 200; pointer-events: none; }
+.svc-gnome svg { display: block; width: 100%; height: 100%; }
+.services-section.has-gnome .services-heading .svc-dot { visibility: hidden; }
+
+/* Desktop: the line ends in a fire-hose stub at the left edge (Service2.jsx sets its top), so it no longer fades out */
+.services-section.has-gnome .services-line { -webkit-mask-image: none; mask-image: none; }
+.svc-hose { position: absolute; left: 0; z-index: 3; width: 90px; height: 40px; pointer-events: none; }
+.svc-hose svg { display: block; width: 100%; height: 100%; }
+.services-section.has-gnome { overflow-x: clip; }
+/* once the paint arrives, a blob of it travels down the hose and off the edge */
+.svc-hose .hose-blob { animation: hose-blob 0.9s ease-in forwards; }
+@keyframes hose-blob { from { transform: translateX(0); } to { transform: translateX(-110px); } }
+@media (prefers-reduced-motion: reduce) { .svc-hose .hose-blob { animation: none; opacity: 0; } }

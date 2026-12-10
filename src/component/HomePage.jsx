@@ -6,7 +6,7 @@ import Navbar from "./Navbar2";
 import Hero from "./Hero2";
 import About from "./About2";
 import Service from "./Service2";
-import Project from "./Project";
+import ProjectsSection from "./ProjectsSection";
 import ProcessSection from "./ProcessSection";
 import CaseStudiesSection from "./CaseStudiesSection";
 import TestimonialsSection from "./TestimonialsSection";
@@ -23,11 +23,7 @@ const registry = {
   ),
   about: About,
   services: Service,
-  projects: () => (
-    <div style={{ position: "relative" }}>
-      <Project />
-    </div>
-  ),
+  projects: ProjectsSection,
   process: ProcessSection,
   caseStudies: CaseStudiesSection,
   testimonials: TestimonialsSection,
