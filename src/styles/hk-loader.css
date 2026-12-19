@@ -57,3 +57,5 @@
 /* skipped on later visits this session (set by the inline script in layout) */
 .hk-skip .hk-loader{display:none}
 .hk-sticker { font-stretch: 78%; }
+/* own GPU layers, so the wobble and twinkle keep running even while the page's scripts are busy */
+.hk-slap,.hk-wob,.hk-shadow,.hk-spark{will-change:transform}

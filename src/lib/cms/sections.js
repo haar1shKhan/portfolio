@@ -73,9 +73,9 @@ export const SECTION_TYPES = {
     defaults: { eyebrow: "Case studies", heading: "How the work gets made", linkLabel: "Explore all case studies" },
   },
   testimonials: {
-    label: "Testimonials", group: "Home", description: "Quote carousel. Hidden while there are no published testimonials.",
-    fields: [text("eyebrow", "Eyebrow")],
-    defaults: { eyebrow: "Kind words" },
+    label: "Testimonials", group: "Home", description: "Letters in an envelope: it opens as you scroll to it, then they shuffle one by one. Hidden while there are no published testimonials.",
+    fields: [text("eyebrow", "Eyebrow"), heading("heading", "Heading")],
+    defaults: { eyebrow: "Kind words", heading: "Letters from *happy clients*." },
   },
 
   pageHeader: {

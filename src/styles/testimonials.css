@@ -1,0 +1,94 @@
+/* Testimonials: letters in an envelope. The section keeps the orange band (.testi); the envelope is sand with
+   ink outlines and the letters are cream sticker-paper, both with the site's hard ink shadow. */
+.tl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); grid-template-areas: "head stage" "nav stage";
+  column-gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.tl-head { grid-area: head; align-self: end; }
+/* a single letter has no controls: the heading sits level with the envelope */
+.tl:not(:has(.tl-nav)) { grid-template-areas: "head stage"; }
+.tl:not(:has(.tl-nav)) .tl-head { align-self: center; }
+.tl-heading { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.01em; max-width: 12ch; color: #F5F0E8; }
+.tl-heading em { font-style: normal; color: #1A1A1A; }
+
+/* ---------- the stage: envelope back, flap, the letters, envelope front (pocket), in that stacking order ---------- */
+.tl-box { grid-area: stage; width: 100%; max-width: 36rem; justify-self: center; container-type: inline-size; margin-top: 3.5rem; }
+/* the envelope is 2:1, so its height is half the box width: 50cqw */
+.tl-stage { position: relative; isolation: isolate; --eh: 50cqw; padding-bottom: calc(var(--eh) * 0.46); }
+.tl-env-back, .tl-pocket, .tl-flap { position: absolute; left: 0; right: 0; }
+.tl-env-back { bottom: 0; aspect-ratio: 2 / 1; z-index: 1; background: #CFC2AA; border: 2px solid #1A1A1A; border-radius: 0.35rem;
+  box-shadow: 0.4rem 0.4rem 0 #1A1A1A; }
+.tl-pocket { bottom: 0; aspect-ratio: 2 / 1; z-index: 5; pointer-events: none; }
+.tl-pocket svg, .tl-flap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tl-pocket-body { fill: #E8E0D0; stroke: #1A1A1A; stroke-width: 2px; stroke-linejoin: round; }
+.tl-pocket-fold { fill: none; stroke: #1A1A1A; stroke-width: 1.5px; stroke-opacity: 0.35; stroke-linecap: round; }
+
+/* the flap hangs from the envelope's top edge; it is above the pocket while closed and swings up behind the
+   letters as it opens (z-index flips half way through the turn, when it is edge-on) */
+.tl-flap { top: calc(100% - var(--eh)); height: calc(var(--eh) * 0.56); z-index: 6; transform-origin: 50% 0;
+  transform: perspective(60rem) rotateX(0deg);
+  transition: transform 0.62s cubic-bezier(0.45, 0, 0.2, 1), z-index 0s linear 0.31s; }
+.tl-flap path { fill: #F1EBDF; stroke: #1A1A1A; stroke-width: 2px; stroke-linejoin: round; }
+.tl-seal { position: absolute; left: 50%; bottom: 0; width: 3.1rem; height: 3.1rem; margin: 0 0 -1.55rem -1.55rem; border-radius: 50%;
+  background: #FF4D00; border: 2px solid #1A1A1A; box-shadow: 0.15rem 0.15rem 0 #1A1A1A; display: grid; place-items: center;
+  font-family: var(--font-display), system-ui, sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: -0.04em; color: #1A1A1A;
+  font-stretch: 78%; transition: opacity 0.2s 0.2s; }
+.tl-stage:not([data-phase="closed"]) .tl-flap { transform: perspective(60rem) rotateX(180deg); z-index: 2; }
+.tl-stage:not([data-phase="closed"]) .tl-seal { opacity: 0; }
+
+/* ---------- the letters ---------- */
+/* every letter shares one grid cell, so the stack is as tall as the longest letter and they all match */
+.tl-stack { position: relative; z-index: 3; display: grid; width: 88%; margin: 0 auto; transform-origin: 50% 0; }
+.tl-stage:not([data-ready]) .tl-stack { visibility: hidden; }
+.tl-stage[data-phase="closed"] .tl-stack,
+.tl-stage[data-phase="open"] .tl-stack { transform: translateY(var(--in-y)) scale(var(--in-s)); }
+.tl-stage[data-phase="rising"] .tl-stack { transform: translateY(var(--rise-y)) scale(var(--rise-s));
+  transition: transform 0.78s cubic-bezier(0.3, 0.75, 0.3, 1); }
+.tl-stage[data-phase="out"] .tl-stack { z-index: 7; transform: none; transition: transform 0.72s cubic-bezier(0.3, 1.25, 0.45, 1); }
+
+.tl-letter { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1.1rem; min-height: 17rem;
+  padding: clamp(1.25rem, 3vw, 2rem); background: #F5F0E8; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 0.6rem;
+  box-shadow: 0.35rem 0.35rem 0 #1A1A1A; transform: translateY(calc(var(--p) * -0.3rem)); backface-visibility: hidden; }
+.tl-stage[data-phase="out"] .tl-letter { transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform 0.6s cubic-bezier(0.3, 1.1, 0.4, 1) calc(0.12s + var(--p) * 0.07s), opacity 0.4s 0.3s; }
+.tl-letter.is-moving { transition: none !important; }
+
+.tl-letter-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.tl-no { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.65; padding-top: 0.2rem; }
+/* a little postage stamp: perforated edge from a dotted outline, a quote mark for the picture */
+.tl-stamp { flex: none; width: 2.9rem; height: 3.3rem; display: grid; place-items: center; background: #FF4D00; color: #F5F0E8;
+  outline: 2px dotted #F5F0E8; outline-offset: -5px; border: 2px solid #1A1A1A; transform: rotate(5deg);
+  font-family: var(--font-serif), serif; font-size: 3.4rem; line-height: 1; padding-top: 1.05rem; }
+.tl-quote { flex: 1; margin: 0; }
+.tl-quote p { font-family: var(--font-serif), serif; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.32; letter-spacing: -0.005em; text-wrap: pretty; }
+.tl-sign { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+.tl-sign strong { font-family: var(--font-serif), serif; font-size: 1.1rem; font-weight: 700; }
+.tl-sign span { opacity: 0.75; }
+.tl-sign a { color: inherit; text-underline-offset: 0.2em; }
+.tl-sign a:hover, .tl-sign a:focus-visible { color: #FF4D00; }
+
+/* ---------- controls ---------- */
+.tl-nav { grid-area: nav; align-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; }
+.tl-btn { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid #1A1A1A; background: #F5F0E8; color: #1A1A1A;
+  box-shadow: 0.1875rem 0.1875rem 0 #1A1A1A; font-size: 1rem; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s; }
+.tl-btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1A1A1A; background: #fff; }
+.tl-btn:active { transform: translate(0.1875rem, 0.1875rem); box-shadow: none; }
+.tl-btn:focus-visible { outline: 2px solid #F5F0E8; outline-offset: 3px; }
+.tl-play { font-size: 0.7rem; letter-spacing: -0.1em; }
+.tl-count { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; letter-spacing: 0.14em; color: #1A1A1A; min-width: 4.5rem; text-align: center; }
+.tl-timer { flex-basis: 100%; max-width: 13.5rem; height: 0.2rem; border-radius: 1rem; background: rgba(26, 26, 26, 0.2); overflow: hidden; }
+.tl-timer-fill { display: block; height: 100%; background: #1A1A1A; transform-origin: 0 50%; animation: tl-read linear forwards; }
+.tl-nav[data-paused] .tl-timer-fill { animation-play-state: paused; }
+@keyframes tl-read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .tl, .tl:not(:has(.tl-nav)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stage" "nav"; }
+  .tl-box { margin-top: 3rem; }
+  .tl-nav { justify-content: center; }
+  .tl-timer { max-width: 12rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-flap, .tl-stack, .tl-letter, .tl-seal { transition: none !important; }
+  .tl-timer { display: none; }
+}
