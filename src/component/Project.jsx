@@ -5,14 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import "../styles/project.css";
-import { getFeaturedProjects } from "../data";
-
-const projects = getFeaturedProjects();
 
 gsap.registerPlugin(ScrollTrigger);
 
 
-const Spotlight = () => {
+const Spotlight = ({ projects = [] }) => {
   const spotlightRef = useRef(null);
   const projectIndexRef = useRef(null);
   const projectImagesRef = useRef([]);

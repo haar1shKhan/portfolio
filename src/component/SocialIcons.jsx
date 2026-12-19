@@ -1,18 +1,20 @@
 "use client";
 import { LuFacebook, LuInstagram, LuLinkedin } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa";
-import { site, whatsappLink } from "../data";
+import { useSiteContent } from "./SiteContent";
+import { whatsappLink } from "../lib/cms/links";
 import "../styles/social.css";
 
-const href = (label) => site.socials.find((s) => s.label === label)?.href;
 
 // Sticker-style social buttons that match the site's buttons. `tone` picks the colours for the surface they sit on.
 export default function SocialIcons({ tone = "light", className = "" }) {
+  const { site } = useSiteContent();
+  const href = (label) => site.socials.find((s) => s.label === label)?.href;
   const items = [
     { label: "Instagram", href: href("Instagram"), icon: (p) => <LuInstagram {...p} /> },
     { label: "LinkedIn", href: href("LinkedIn"), icon: (p) => <LuLinkedin {...p} /> },
     { label: "Facebook", href: href("Facebook"), icon: (p) => <LuFacebook {...p} /> },
-    { label: "WhatsApp", href: whatsappLink(""), icon: (p) => <FaWhatsapp {...p} /> },
+    { label: "WhatsApp", href: whatsappLink(site, ""), icon: (p) => <FaWhatsapp {...p} /> },
   ].filter((i) => i.href);
   return (
     <div className={`social-row social-row--${tone} ${className}`}>

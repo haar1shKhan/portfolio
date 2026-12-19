@@ -3,14 +3,11 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
-import { getFeaturedProjects, getProjects, projectsSection } from "../data";
 import { HoseGnome, HOSE_NOZZLE } from "./Gnomes";
 import "../styles/projects-stroke.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projects = getFeaturedProjects();
-const moreCount = getProjects().length - projects.length;
 
 // Everything on the stage is laid out in design units (a 1440 × 860 screen) and the stage is scaled to the viewport.
 // The wave crests over even cards and troughs under odd ones; with A 200 it stays clear of every card's corners.
@@ -30,7 +27,7 @@ const clamp01 = (v) => Math.max(0, Math.min(1, v));
 // Desktop projects section: the fire hose gnome strains at his nozzle's tap until it bursts open, then the
 // orange stroke weaves sideways over and under the cards while the section is pinned. Each card grows as the
 // stroke's tip reaches it. Phones keep Project.jsx (see ProjectsSection).
-export default function ProjectsStroke() {
+export default function ProjectsStroke({ data: projectsSection, projects = [], moreCount = 0 }) {
   const pinRef = useRef(null);
   const stageRef = useRef(null);
   const svgRef = useRef(null);

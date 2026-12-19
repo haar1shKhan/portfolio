@@ -4,19 +4,16 @@ import ProcessArt from "./ProcessArt";
 import Doodles from "./Doodles";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { processSection, processSteps } from "../data";
 import "../styles/process.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const N = processSteps.length;
 const THEMES = {
   ink: { bg: "#1A1A1A", fg: "#F5F0E8", accent: "#FF4D00" },
   cream: { bg: "#F5F0E8", fg: "#1A1A1A", accent: "#FF4D00" },
   sand: { bg: "#E8E0D0", fg: "#1A1A1A", accent: "#FF4D00" },
   orange: { bg: "#FF4D00", fg: "#1A1A1A", accent: "#F5F0E8" },
 };
-const themeOf = (i) => THEMES[processSteps[i].theme] || THEMES.ink;
 
 const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 const smooth = (t) => t * t * (3 - 2 * t);
@@ -58,7 +55,10 @@ const subscribeReduce = (cb) => {
 const getReduce = () => window.matchMedia(reduceQuery).matches;
 const getReduceServer = () => false;
 
-export default function ProcessSection() {
+export default function ProcessSection({ data: processSection }) {
+  const processSteps = processSection.steps || [];
+  const N = processSteps.length;
+  const themeOf = (i) => THEMES[processSteps[i]?.theme] || THEMES.ink;
   const rootRef = useRef(null);
   const stripRef = useRef(null);
   const pathRefs = useRef([]);

@@ -6,7 +6,7 @@ import "../styles/hero2.css";
 import "../styles/whoosh.css";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { hero } from "../data";
+import { splitAccent } from "../lib/cms/accent";
 
 // Swirl: curved arcs orbit the hero counter-clockwise while it spins away (r in viewBox units; dash = arc length in degrees)
 const ARCS = [
@@ -16,7 +16,8 @@ const ARCS = [
 ];
 const STARS = [{ r: 30, a: 60, s: 22 }, { r: 40, a: 230, s: 26 }];
 
-const Hero = () => {
+const Hero = ({ data: hero }) => {
+  const title = splitAccent(hero.heading);
 
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
@@ -46,7 +47,7 @@ const Hero = () => {
     const nav = navigator;
     const slow = nav.connection && (nav.connection.saveData || /(^|-)2g$/.test(nav.connection.effectiveType || ""));
     const weak = (nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2);
-    if (slow || weak || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!hero.interactiveImage || slow || weak || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let instance, cancelled = false;
     const start = async () => {
       const { HeroCharacter } = await import("../lib/hero-character.js");
@@ -130,15 +131,15 @@ const Hero = () => {
       
 
         <div className="hero-left">
-          <h1><span>{hero.titleLead}</span> {hero.titleRest}</h1>
+          <h1>{title.lead && `${title.lead} `}<span>{title.accent}</span> {title.tail}</h1>
 
           <h2>{hero.subtitle}</h2>
 
           <p>{hero.description}</p>
 
           <div className="buttons">
-            <Link href={hero.primaryCta.href} className="view-projects">{hero.primaryCta.label}</Link>
-            <Link href={hero.secondaryCta.href} className="btn">{hero.secondaryCta.label}</Link>
+            {hero.primaryCta?.label && <Link href={hero.primaryCta.href} className="view-projects">{hero.primaryCta.label}</Link>}
+            {hero.secondaryCta?.label && <Link href={hero.secondaryCta.href} className="btn">{hero.secondaryCta.label}</Link>}
           </div>
 
           <div className="hero-socials">

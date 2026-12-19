@@ -5,9 +5,8 @@ import '../styles/about2.css'
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { about } from '../data';
+import { splitAccent } from '../lib/cms/accent';
 
-const CERTS = about.certifications;
 
 // Speed streaks + sparkles that rip across during the pan to Certifications
 const WHOOSH = [
@@ -24,7 +23,9 @@ const WHOOSH_STARS = [
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const About = () => {
+const About = ({ data: about }) => {
+  const CERTS = about.certifications || [];
+  const h = splitAccent(about.heading);
   const boxRef = useRef(null);
   const horizontalRef = useRef(null);
   const certsRef = useRef(null);
@@ -185,7 +186,7 @@ const About = () => {
     <section id="about" className="about">
       <Doodles items={[{"n":"planet","t":"9%","r":"5%","s":78,"rot":-10},{"n":"sparkle","b":"12%","l":"4%","s":40},{"n":"smiley","t":"58%","r":"3%","s":46,"rot":10}]} />
       <div className="about-content">
-        <h2 className='split'>{about.heading} <span className='accent'>{about.headingAccent}</span> {about.headingTail}</h2>
+        <h2 className='split'>{h.lead} <span className='accent'>{h.accent}</span> {h.tail}</h2>
       </div>
 
       <div className="horizontal-scroll-wrapper" ref={horizontalRef}>
@@ -195,14 +196,14 @@ const About = () => {
         </div>
         <div className="about-image-wrap h-panel">
           <div className="about-image-box" ref={boxRef}>
-            <img className="desk" src={about.image} alt="Haarish Khan" />
+            <img className="desk" src={about.image} alt={about.imageAlt || ""} />
           </div>
 
           <div className="about-overlay">
             <p className='paragraph'>{about.paragraph}</p>
 
             <div className="stats">
-              {about.stats.map((st) => (
+              {(about.stats || []).map((st) => (
                 <div className="stat" key={st.label}><h3>{st.value}</h3><p>{st.label}</p></div>
               ))}
           </div>

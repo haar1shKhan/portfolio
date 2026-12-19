@@ -5,13 +5,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { BucketGnome, BUCKET_MOUTH, HoseStub } from "./Gnomes";
-import { getServices, servicesSection } from "../data";
+import { splitAccent } from "../lib/cms/accent";
 import "../styles/service2.css";
 
 
 
-const Service2 = () => {
-  const services = getServices();
+const Service2 = ({ data: servicesSection, services = [] }) => {
+  const h = splitAccent(servicesSection.heading);
 
 const cardsRef = useRef([]);
   const lineRef = useRef(null);
@@ -220,7 +220,7 @@ const cardsRef = useRef([]);
         <p className="services-subtitle">
           <span>{servicesSection.eyebrow}</span>
         </p>
-        <h2 className="services-heading">{servicesSection.headingLead} <span>{servicesSection.headingAccent}</span> {servicesSection.headingTail.endsWith(".") ? <>{servicesSection.headingTail.slice(0, -1)}<span className="svc-dot">.</span></> : servicesSection.headingTail}</h2>
+        <h2 className="services-heading">{h.lead} <span>{h.accent}</span> {h.tail.endsWith(".") ? <>{h.tail.slice(0, -1)}<span className="svc-dot">.</span></> : h.tail}</h2>
 
         {/* SVG line injected inline */}
         {svgContent && (

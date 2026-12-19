@@ -1,8 +1,6 @@
-import { site } from "../data";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { getContent } from "../lib/cms/content";
 import "./globals.css";
-import LoaderGate from "../component/LoaderGate";
-import CustomCursor from "../component/CustomCursor";
 import "../styles/buttons.css";
 import "../styles/gutter.css";
 
@@ -19,12 +17,19 @@ const body = Manrope({
   display: "swap",
 });
 
-export const metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: "Haarish — Creative Developer", template: "%s — Haarish" },
-  description:
-    "Web design & development for brands that want to be remembered.",
-};
+// Default title, description and share image come from the admin (Settings → SEO).
+export async function generateMetadata() {
+  const { settings } = await getContent();
+  const { seo, site } = settings;
+  let metadataBase;
+  try { metadataBase = new URL(site.url); } catch { metadataBase = undefined; }
+  return {
+    metadataBase,
+    title: { default: seo.defaultTitle, template: seo.titleTemplate || "%s" },
+    description: seo.description,
+    ...(seo.image ? { openGraph: { images: [seo.image] } } : {}),
+  };
+}
 
 export default function RootLayout({ children }) {
   return (
@@ -32,11 +37,7 @@ export default function RootLayout({ children }) {
       <head>
         <noscript><style>{".hk-loader{display:none!important}"}</style></noscript>
       </head>
-      <body>
-        <LoaderGate />
-        <CustomCursor />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

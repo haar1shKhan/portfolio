@@ -23,3 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 .next
+
+# Secrets
+.env
+.env*.local
+
+.vercel
+.env*
+!.env.example

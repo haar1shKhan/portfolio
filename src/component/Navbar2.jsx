@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "../styles/navbar2.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site, whatsappLink, getCaseStudies } from "../data";
+import { useSiteContent } from "./SiteContent";
+import { whatsappLink } from "../lib/cms/links";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,7 +75,6 @@ const SplitLink = ({ href, children, onClick, addRef }) => {
   );
 };
 
-const menuItems = site.nav.filter((n) => n.requires !== "caseStudies" || getCaseStudies().length > 0);
 
 // Remembered across page changes: each page mounts its own navbar, so a new one starts in the old bar state
 // and then eases to its real state, instead of the bar snapping off.
@@ -84,6 +84,8 @@ let lastScrolled = false;
 let reopenMenu = false;
 
 const Navbar = ({ solid = false }) => {
+  const { site, hasCaseStudies } = useSiteContent();
+  const menuItems = site.nav.filter((n) => n.requires !== "caseStudies" || hasCaseStudies);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(() => reopenMenu);
   const [startedOpen] = useState(isOpen);
@@ -291,10 +293,10 @@ const Navbar = ({ solid = false }) => {
           </Link>
         </h2>
         <div className="nav-actions">
-          <a  href={whatsappLink("")}
+          <a  href={whatsappLink(site, "")}
             className={`btn primary ${isOpen ? "menu-open" : ""}`}
           >
-            Hire Me
+            {site.hireLabel || "Hire Me"}
           </a>
           <div
             ref={hamburgerRef}

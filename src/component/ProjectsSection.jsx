@@ -6,7 +6,7 @@ import ProjectsStroke from "./ProjectsStroke";
 // Desktop gets the horizontal stroke section; tablets and phones keep the vertical spotlight (Project.jsx).
 const DESKTOP = "(min-width: 1025px)";
 
-export default function ProjectsSection() {
+export default function ProjectsSection(props) {
   const [desktop, setDesktop] = useState(null);
 
   useEffect(() => {
@@ -19,5 +19,5 @@ export default function ProjectsSection() {
 
   // Until the screen size is known, hold the space so the sections below don't jump.
   if (desktop === null) return <div id="portfolio" style={{ height: "100vh", background: "#F5F0E8" }} />;
-  return <div style={{ position: "relative" }}>{desktop ? <ProjectsStroke /> : <Project />}</div>;
+  return <div style={{ position: "relative" }}>{desktop ? <ProjectsStroke {...props} /> : <Project projects={props.projects} />}</div>;
 }
