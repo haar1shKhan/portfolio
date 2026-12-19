@@ -20,6 +20,8 @@ Pages are stacks of sections drawn with the site's existing components, so editi
 - **Pages**: Home, Services and Case studies let you edit, reorder and hide sections. About, Projects and any page you create are fully customisable: add, duplicate, delete too. New pages start as drafts at `/<url>`; publish them from the editor.
 - **Projects / Services / Case studies / Testimonials**: drag rows to set their order on the site; click the status badge to publish or unpublish. Each service page is built from sections.
 - **Contact CTA** ("Got a project in mind?") is shared: edit it once, every page updates.
+- **Feedback links** (Testimonials screen): create a private link for a client. It opens a short form with a countdown; when they send it, it arrives as a **draft** testimonial for you to publish. Links stay open for 30 minutes by default (change the default there), work once, and can be given more time, closed early or deleted. Add the client's email to send it to them.
+- **Email**: your SMTP server, used to email feedback links and to notify you when feedback arrives. For Gmail, use an app password. The password is stored encrypted with `AUTH_SECRET` (if you change `AUTH_SECRET`, enter it again). **Send test email** checks the settings.
 - **Header & footer**: menu links, "Hire Me" label, WhatsApp number and message, social links, footer text.
 - **SEO**: default title, title pattern, description and share image, plus a checklist of every page. Each page/project/service has its own SEO card with a Google preview. `/sitemap.xml` and `/robots.txt` are generated automatically.
 - **Headings**: wrap the highlighted word in `*stars*`, e.g. `Let's make it *unforgettable.*`
@@ -30,6 +32,7 @@ Pages are stacks of sections drawn with the site's existing components, so editi
 
 - `src/data/*.js` is now only the starting content. After seeding, edit in `/admin`. Without `DATABASE_URL` the site falls back to `src/data`, and the admin opens read-only.
 - `npm run cms:seed -- --force` **deletes everything in the database** and refills it from `src/data`. Only use it to start over. After changing the database outside the admin (like this), press **Refresh live site** on the dashboard; otherwise the site picks it up within an hour.
+  It keeps feedback links and email settings.
 - In local development without a Blob token, uploads are saved to `public/uploads/` (commit them if you want them on the live site). On Vercel, uploads need Blob.
 - Changing a service's URL removes it from the projects tagged with it; re-tag them in the project editor.
 - The preloader, sticker logo, fonts, colours and animations are not editable by design.
@@ -45,4 +48,6 @@ Pages are stacks of sections drawn with the site's existing components, so editi
 | Reading content for the site (cached, tag `cms`) | `src/lib/cms/content.js` |
 | Save / create / delete (server actions) | `src/app/admin/actions.js` |
 | Login (scrypt hash + signed cookie) | `src/lib/cms/auth.js` |
+| Feedback links and the public form | `src/lib/cms/feedback.js`, `src/app/feedback/`, `src/app/admin/feedback-actions.js` |
+| Email (SMTP, templates) | `src/lib/cms/mail.js` |
 | Admin screens and styles | `src/app/admin/`, `src/component/admin/`, `src/styles/admin.css` |

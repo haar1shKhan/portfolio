@@ -68,6 +68,7 @@ export const DOC_SCHEMAS = {
       { key: "name", label: "Name", type: "text" },
       { key: "role", label: "Role", type: "text" },
       { key: "company", label: "Company", type: "text" },
+      { key: "companyUrl", label: "Company link", type: "text", placeholder: "https://", help: "The company name on the site links here. Leave empty for no link." },
       { key: "projectSlug", label: "Project", type: "select", options: "@projectsOptional" },
       status,
     ],
