@@ -132,7 +132,7 @@ const blank = {
     ],
   }),
   caseStudy: (title, slug) => ({ slug, title, status: "draft", order: 99, intro: "", client: "", industry: "", coverImage: "", projectSlug: "", externalUrl: "", serviceSlugs: [], blocks: [], relatedProjects: [], seo: { title: "", description: "", image: "" } }),
-  testimonial: () => ({ quote: "", name: "", role: "", company: "", projectSlug: "", status: "draft", order: 99 }),
+  testimonial: () => ({ quote: "", name: "", role: "", company: "", companyUrl: "", projectSlug: "", status: "draft", order: 99 }),
 };
 
 const slugify = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);

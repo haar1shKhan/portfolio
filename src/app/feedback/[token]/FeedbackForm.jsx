@@ -3,13 +3,13 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { submitFeedback } from "../actions";
 import { formatLeft } from "../../../lib/cms/time";
 
-const LIMITS = { name: 80, role: 80, company: 80, quote: 1500 };
+const LIMITS = { name: 80, role: 80, company: 80, companyUrl: 200, quote: 1500 };
 
 export default function FeedbackForm({ token, expiresAt, serverNow, defaults, intro }) {
   const end = new Date(expiresAt).getTime();
   const [left, setLeft] = useState(end - serverNow);
   const skew = useRef(0);
-  const [v, setV] = useState({ name: defaults.name, role: "", company: "", quote: "" });
+  const [v, setV] = useState({ name: defaults.name, role: "", company: "", companyUrl: "", quote: "" });
   const [state, action, pending] = useActionState(submitFeedback.bind(null, token), null);
 
   // Count down with the server's clock, so a wrong clock on the visitor's device doesn't change the time left.
@@ -67,6 +67,10 @@ export default function FeedbackForm({ token, expiresAt, serverNow, defaults, in
             <label htmlFor="fb-company">Company <span className="fb-opt">optional</span></label>
             <input id="fb-company" name="company" value={v.company} onChange={set("company")} autoComplete="organization" />
           </div>
+        </div>
+        <div className="fb-field">
+          <label htmlFor="fb-url">Company website <span className="fb-opt">optional</span></label>
+          <input id="fb-url" name="companyUrl" type="url" inputMode="url" value={v.companyUrl} onChange={set("companyUrl")} autoComplete="url" placeholder="yourcompany.com" />
         </div>
         <div className="fb-hp" aria-hidden="true"><label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {state?.error && <p className="fb-error" role="alert">{state.error}</p>}

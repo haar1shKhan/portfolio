@@ -24,6 +24,7 @@ export async function submitFeedback(token, _prev, formData) {
       name: field(formData, "name", 80),
       role: field(formData, "role", 80),
       company: field(formData, "company", 80),
+      companyUrl: field(formData, "companyUrl", 200), // checked by cleanDoc (only http(s) and plain addresses get through)
       quote: field(formData, "quote", 1500),
     };
     if (formData.get("website")) return { done: true }; // filled by bots only

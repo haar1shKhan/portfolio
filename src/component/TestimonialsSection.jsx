@@ -20,7 +20,12 @@ export default function TestimonialsSection({ data: testimonialsSection, items =
         <p>{t.quote}</p>
         <footer>
           <strong>{t.name}</strong>
-          {(t.role || t.company) && <span>{[t.role, t.company].filter(Boolean).join(", ")}</span>}
+          {(t.role || t.company) && (
+            <span>
+              {t.role}{t.role && t.company ? ", " : ""}
+              {t.company && (t.companyUrl ? <a href={/^[a-z][a-z0-9+.-]*:|^\//i.test(t.companyUrl) ? t.companyUrl : `https://${t.companyUrl}`} target="_blank" rel="noopener noreferrer">{t.company} ↗</a> : t.company)}
+            </span>
+          )}
           {project && <Link href={`/projects/${project.slug}`}>On {project.title} →</Link>}
         </footer>
       </blockquote>
