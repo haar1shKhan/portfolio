@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { getCaseStudies, caseStudiesSection } from "../data";
+
 import "../styles/home-sections.css";
 
 // Renders nothing until at least one published case study exists.
-export default function CaseStudiesSection() {
-  const items = getCaseStudies().slice(0, 3);
+export default function CaseStudiesSection({ data: caseStudiesSection, items = [] }) {
   if (!items.length) return null;
   return (
     <section className="cs-home" id="case-studies">

@@ -7,15 +7,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "cms:seed": "node --env-file-if-exists=.env.local scripts/cms-seed.mjs",
+    "admin:password": "node scripts/admin-password.mjs"
   },
   "dependencies": {
     "@studio-freight/lenis": "^1.0.42",
+    "@vercel/blob": "^3.0.0",
     "gsap": "^3.14.2",
+    "mysql2": "^3.27.0",
     "next": "^16.5.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-icons": "^5.5.0"
+    "react-icons": "^5.5.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

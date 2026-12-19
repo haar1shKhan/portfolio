@@ -31,4 +31,14 @@ export default defineConfig([
     files: ['src/app/**/*.{js,jsx}'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
+  {
+    // Server code (CMS, database, auth, route handlers, scripts) runs in Node.
+    files: ['src/lib/**/*.{js,jsx}', 'src/app/**/route.js', 'src/app/**/actions.js', 'src/app/**/*.js', 'scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
+    // Server-rendered CMS helpers and admin modules export helpers next to components; they don't rely on fast refresh.
+    files: ['src/lib/**/*.{js,jsx}', 'src/component/cms/**', 'src/component/admin/**', 'src/component/SiteContent.jsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

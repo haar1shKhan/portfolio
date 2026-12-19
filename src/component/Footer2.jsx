@@ -5,13 +5,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SocialIcons from "./SocialIcons";
 import "../styles/footer2.css";
 import Link from "next/link";
-import { site, footer } from "../data";
+import { useSiteContent } from "./SiteContent";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const footerNav = site.nav.filter((n) => !n.requires);
 
 const Footer = () => {
+  const { site, footer } = useSiteContent();
+  const footerNav = site.nav.filter((n) => !n.requires);
   const footerRef = useRef(null);
   const bigNameRef = useRef(null);
 

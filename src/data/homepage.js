@@ -38,8 +38,8 @@ export const about = {
   certificationsHeading: "Certifications",
   certifications: [
     { src: "/certs/cert-cpd.jpg", w: 1075, h: 1520, title: "CPD Certified – Complete Digital Marketing" },
-    { src: "/certs/cert-khda.jpg", w: 1075, h: 1520, title: "Learners Point – Course Certificate" },
-    { src: "/certs/cert-learnerspoint.jpg", w: 1521, h: 1075, title: "KHDA Attested Training Certificate" },
+    { src: "/certs/cert-khda.jpg", w: 1521, h: 1075, title: "KHDA Attested Training Certificate" },
+    { src: "/certs/cert-learnerspoint.jpg", w: 1075, h: 1520, title: "Learners Point – Course Certificate" },
   ],
 };
 

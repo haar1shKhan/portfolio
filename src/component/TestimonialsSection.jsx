@@ -1,16 +1,15 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { getTestimonials, getProject, testimonialsSection } from "../data";
+
 import "../styles/home-sections.css";
 
 // Renders nothing until at least one published testimonial exists.
-export default function TestimonialsSection() {
-  const items = getTestimonials();
+export default function TestimonialsSection({ data: testimonialsSection, items = [], projects = [] }) {
   const [i, setI] = useState(0);
   if (!items.length) return null;
   const t = items[i];
-  const project = t.projectSlug ? getProject(t.projectSlug) : null;
+  const project = t.projectSlug ? projects.find((p) => p.slug === t.projectSlug) : null;
   const go = (d) => setI((i + d + items.length) % items.length);
 
   return (
