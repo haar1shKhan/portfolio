@@ -55,7 +55,7 @@ function Field({ f, value, all, set, ctx }) {
         </Wrap>
       );
     case "textarea":
-      return <Wrap f={f} id={id} count={(value || "").length}><textarea id={id} className="adm-textarea" rows={f.rows || 3} value={value ?? ""} placeholder={f.placeholder} onChange={(e) => put(e.target.value)} /></Wrap>;
+      return <Wrap f={f} id={id} count={(value || "").length}><textarea id={id} className="adm-textarea" rows={f.rows || 3} value={value ?? ""} placeholder={f.placeholder} maxLength={f.max} onChange={(e) => put(e.target.value)} /></Wrap>;
     case "heading":
       return (
         <Wrap f={{ ...f, help: f.help || "Wrap the highlighted word in *stars*, like Let's make it *unforgettable.*" }} id={id}>

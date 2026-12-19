@@ -2,6 +2,8 @@
 // Field types are the same ones sections use (see sections.js); "options" naming a list ("@services")
 // is filled in by the editor with the current items.
 
+import { QUOTE_MAX } from "./limits";
+
 const status = { key: "status", label: "Status", type: "select", options: [{ value: "published", label: "Published" }, { value: "draft", label: "Draft (hidden)" }] };
 
 export const DOC_SCHEMAS = {
@@ -64,7 +66,7 @@ export const DOC_SCHEMAS = {
   testimonial: {
     label: "Testimonial", plural: "Testimonials", list: "testimonials",
     fields: [
-      { key: "quote", label: "Quote", type: "textarea", rows: 4 },
+      { key: "quote", label: "Quote", type: "textarea", rows: 4, counter: QUOTE_MAX, max: QUOTE_MAX, help: `Up to ${QUOTE_MAX} characters (about ${Math.round(QUOTE_MAX / 6)} words). It's shown in very large type on the home page.` },
       { key: "name", label: "Name", type: "text" },
       { key: "role", label: "Role", type: "text" },
       { key: "company", label: "Company", type: "text" },
