@@ -8,6 +8,7 @@ import { seedDocs } from "../../lib/cms/seed";
 import { cleanDoc, checkSlug, isLocalPath } from "../../lib/cms/validate";
 import { newSectionId } from "../../lib/cms/sections";
 import { CMS_TAG } from "../../lib/cms/content";
+import { QUOTE_MAX } from "../../lib/cms/limits";
 
 // ---------- sign in ----------
 
@@ -97,6 +98,9 @@ export async function saveDoc(kind, id, data, baseUpdatedAt) {
         const after = next.sections.map((s) => s.id).sort().join();
         if (before !== after) return { error: "Sections can't be added or removed on this page, only edited, reordered or hidden." };
       }
+    }
+    if (kind === "testimonial" && (next.quote || "").length > QUOTE_MAX) {
+      return { error: `The quote is ${next.quote.length} characters. Keep it to ${QUOTE_MAX} so it fits on the home page.` };
     }
     if (kind === "settings") {
       const nav = next.site?.nav || [];

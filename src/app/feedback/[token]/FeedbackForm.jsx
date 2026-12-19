@@ -2,8 +2,9 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitFeedback } from "../actions";
 import { formatLeft } from "../../../lib/cms/time";
+import { QUOTE_MAX } from "../../../lib/cms/limits";
 
-const LIMITS = { name: 80, role: 80, company: 80, companyUrl: 200, quote: 1500 };
+const LIMITS = { name: 80, role: 80, company: 80, companyUrl: 200, quote: QUOTE_MAX };
 
 export default function FeedbackForm({ token, expiresAt, serverNow, defaults, intro }) {
   const end = new Date(expiresAt).getTime();
@@ -50,7 +51,7 @@ export default function FeedbackForm({ token, expiresAt, serverNow, defaults, in
         <div className="fb-field">
           <label htmlFor="fb-quote">Your feedback <span className="fb-count">{v.quote.length}/{LIMITS.quote}</span></label>
           <textarea id="fb-quote" name="quote" rows={6} value={v.quote} onChange={set("quote")} required aria-invalid={Boolean(err.quote)} aria-describedby={err.quote ? "fb-quote-err" : undefined}
-            placeholder="What was it like working together? How did the result turn out?" />
+            maxLength={LIMITS.quote} placeholder="A sentence or two: what was it like working together?" />
           {err.quote && <span className="fb-error" id="fb-quote-err">{err.quote}</span>}
         </div>
         <div className="fb-field">

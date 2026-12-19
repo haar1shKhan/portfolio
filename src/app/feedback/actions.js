@@ -7,6 +7,7 @@ import { getContent } from "../../lib/cms/content";
 import { cleanDoc } from "../../lib/cms/validate";
 import { newSectionId } from "../../lib/cms/sections";
 import { linkStatus } from "../../lib/cms/time";
+import { QUOTE_MAX } from "../../lib/cms/limits";
 
 // Public: a client sends feedback through their link. It becomes a draft testimonial and the link is used up.
 
@@ -25,12 +26,13 @@ export async function submitFeedback(token, _prev, formData) {
       role: field(formData, "role", 80),
       company: field(formData, "company", 80),
       companyUrl: field(formData, "companyUrl", 200), // checked by cleanDoc (only http(s) and plain addresses get through)
-      quote: field(formData, "quote", 1500),
+      quote: field(formData, "quote", 5000),
     };
     if (formData.get("website")) return { done: true }; // filled by bots only
     const errors = {};
     if (!values.name) errors.name = "Add your name.";
     if (values.quote.length < 10) errors.quote = "Write a sentence or two.";
+    else if (values.quote.length > QUOTE_MAX) errors.quote = `Keep it to ${QUOTE_MAX} characters, please (it's ${values.quote.length} now).`;
     if (Object.keys(errors).length) return { errors, values };
 
     const now = new Date().toISOString();
