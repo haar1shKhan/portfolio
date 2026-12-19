@@ -2,7 +2,10 @@
 // No "server-only" import here so the seed script can use it from plain Node.
 import mysql from "mysql2/promise";
 
-export const KINDS = ["settings", "page", "project", "service", "caseStudy", "testimonial"];
+// Content the website shows. The other kinds are admin-only: feedback request links and private
+// settings (SMTP), which never go into the public content cache.
+export const CONTENT_KINDS = ["settings", "page", "project", "service", "caseStudy", "testimonial"];
+export const KINDS = [...CONTENT_KINDS, "feedbackLink", "private"];
 export const hasDb = () => Boolean(process.env.DATABASE_URL);
 
 function config() {
@@ -49,9 +52,9 @@ export function ensureSchema() {
 
 const parse = (v) => (typeof v === "string" ? JSON.parse(v) : v);
 
-export async function readAllDocs() {
+export async function readAllDocs(kinds = CONTENT_KINDS) {
   await ensureSchema();
-  const [rows] = await pool().query("SELECT kind, id, data, updated_at FROM cms_docs");
+  const [rows] = await pool().query("SELECT kind, id, data, updated_at FROM cms_docs WHERE kind IN (?)", [kinds]);
   return rows.map((r) => ({ kind: r.kind, id: r.id, data: parse(r.data), updatedAt: new Date(r.updated_at).toISOString() }));
 }
 
@@ -70,6 +73,16 @@ export async function writeDoc(kind, id, data) {
   );
 }
 
+// Marks a feedback link as used, once: of two submissions at the same moment only one gets `true`.
+export async function claimFeedbackLink(token, usedAt) {
+  await ensureSchema();
+  const [res] = await pool().query(
+    "UPDATE cms_docs SET data = JSON_SET(data, '$.usedAt', ?) WHERE kind = 'feedbackLink' AND id = ? AND JSON_EXTRACT(data, '$.usedAt') IS NULL",
+    [usedAt, token],
+  );
+  return res.affectedRows === 1;
+}
+
 export async function deleteDoc(kind, id) {
   await ensureSchema();
   await pool().query("DELETE FROM cms_docs WHERE kind = ? AND id = ?", [kind, id]);
@@ -77,12 +90,12 @@ export async function deleteDoc(kind, id) {
 
 export async function clearDocs() {
   await ensureSchema();
-  await pool().query("DELETE FROM cms_docs");
+  await pool().query("DELETE FROM cms_docs WHERE kind IN (?)", [CONTENT_KINDS]); // keeps feedback links and SMTP settings
 }
 
 export async function countDocs() {
   await ensureSchema();
-  const [rows] = await pool().query("SELECT COUNT(*) AS n FROM cms_docs");
+  const [rows] = await pool().query("SELECT COUNT(*) AS n FROM cms_docs WHERE kind IN (?)", [CONTENT_KINDS]);
   return Number(rows[0].n);
 }
 

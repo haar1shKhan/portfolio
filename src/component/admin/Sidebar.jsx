@@ -7,7 +7,7 @@ import { logout } from "../../app/admin/actions";
 const NAV = [
   [null, [["/admin", "Dashboard", "home"]]],
   ["Content", [["/admin/pages", "Pages", "pages"], ["/admin/projects", "Projects", "projects"], ["/admin/services", "Services", "services"], ["/admin/case-studies", "Case studies", "cases"], ["/admin/testimonials", "Testimonials", "quote"]]],
-  ["Site", [["/admin/contact", "Contact CTA", "contact"], ["/admin/settings", "Header & footer", "settings"], ["/admin/seo", "SEO", "seo"]]],
+  ["Site", [["/admin/contact", "Contact CTA", "contact"], ["/admin/settings", "Header & footer", "settings"], ["/admin/seo", "SEO", "seo"], ["/admin/email", "Email", "mail"]]],
 ];
 
 export default function Sidebar() {

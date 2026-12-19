@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { headers } from "next/headers";
 import { checkPassword, startSession, endSession, requireAdmin, authConfigured } from "../../lib/cms/auth";
-import { hasDb, readAllDocs, readDoc, writeDoc, deleteDoc, countDocs } from "../../lib/cms/db";
+import { hasDb, readAllDocs, readDoc, writeDoc, deleteDoc, countDocs, CONTENT_KINDS } from "../../lib/cms/db";
 import { seedDocs } from "../../lib/cms/seed";
 import { cleanDoc, checkSlug, isLocalPath } from "../../lib/cms/validate";
 import { newSectionId } from "../../lib/cms/sections";
@@ -46,10 +46,12 @@ function needDb() {
   if (!hasDb()) throw new Error("No database is connected, so changes can't be saved. Add DATABASE_URL (see ADMIN.md).");
 }
 
-async function guard(fn) {
+// `kind` is the content type an action works on; these actions never touch feedback links or private settings.
+async function guard(fn, kind) {
   try {
     await requireAdmin();
     needDb();
+    if (kind !== undefined && !CONTENT_KINDS.includes(kind)) return { error: "Unknown type." };
     return await fn();
   } catch (e) {
     if (e?.digest?.startsWith?.("NEXT_REDIRECT")) throw e;
@@ -104,7 +106,7 @@ export async function saveDoc(kind, id, data, baseUpdatedAt) {
     refreshSite();
     const saved = await readDoc(kind, id);
     return { ok: true, updatedAt: saved.updatedAt };
-  });
+  }, kind);
 }
 
 // ---------- create / duplicate / delete ----------
@@ -176,7 +178,7 @@ export async function duplicateDoc(kind, id) {
     await writeDoc(kind, newId, cleanDoc(data));
     refreshSite();
     return { id: newId };
-  });
+  }, kind);
   if (res.error) return res;
   redirect(`/admin/${KIND_LIST[kind]}/${encodeURIComponent(res.id)}`);
 }
@@ -190,7 +192,7 @@ export async function removeDoc(kind, id) {
     await deleteDoc(kind, id);
     refreshSite();
     return { ok: true };
-  });
+  }, kind);
   if (res.error) return res;
   redirect(`/admin/${KIND_LIST[kind]}`);
 }
@@ -203,7 +205,7 @@ export async function setStatus(kind, id, status) {
     await writeDoc(kind, id, { ...doc.data, status: status === "published" ? "published" : "draft" });
     refreshSite();
     return { ok: true };
-  });
+  }, kind);
 }
 
 // Sets `order` from the order of ids shown in a list.
@@ -216,7 +218,7 @@ export async function reorderDocs(kind, ids) {
     }
     refreshSite();
     return { ok: true };
-  });
+  }, kind);
 }
 
 // "Refresh live site": drops the cached content so the next visit reads the database again
