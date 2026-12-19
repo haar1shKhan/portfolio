@@ -2,7 +2,7 @@
 export const site = {
   name: "Haarish Khan",
   shortName: "HK",
-  url: "https://haarish-portfolio.vercel.app",
+  url: "https://haarishkhan.vercel.app",
   tagline: "Creative Developer based in UAE.",
   description: "Web design & development for brands that want to be remembered.",
   whatsapp: "971569021105",
