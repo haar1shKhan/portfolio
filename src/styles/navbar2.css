@@ -190,7 +190,7 @@
 .navbar .hamburger.active span:nth-child(1) { transform: translateY(0.45rem) rotate(45deg); }
 .navbar .hamburger.active span:nth-child(3) { transform: translateY(-0.45rem) rotate(-45deg); }
 
-/* Inner pages: once scrolled, the bar floats as a cream sticker */
+/* Once scrolled, the bar floats as a cream sticker */
 .navbar.navbar-solid { transition: padding 0.35s ease; }
 .navbar.navbar-solid::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;

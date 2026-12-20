@@ -84,22 +84,21 @@ let lastScrolled = false;
 // starts with it open and plays the closing wipe, so the orange fill is never cut off mid-way.
 let reopenMenu = false;
 
-const Navbar = ({ solid = false }) => {
+const Navbar = () => {
   const { site, hasCaseStudies } = useSiteContent();
   const menuItems = site.nav.filter((n) => n.requires !== "caseStudies" || hasCaseStudies);
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(() => reopenMenu);
   const [startedOpen] = useState(isOpen);
-  const [scrolled, setScrolled] = useState(() => solid && lastScrolled);
+  const [scrolled, setScrolled] = useState(() => lastScrolled);
 
-  // Inner pages only: once scrolled a little, give the bar a soft background so content doesn't run under the logo.
+  // Once scrolled a little, the bar gets its floating background so content doesn't run under the logo.
   useEffect(() => {
-    if (!solid) return;
     const onScroll = () => { lastScrolled = window.scrollY > 24; setScrolled(lastScrolled); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [solid]);
+  }, []);
 
   const menuWrapperRef = useRef(null);
   const circleRef = useRef(null);
@@ -278,7 +277,7 @@ const Navbar = ({ solid = false }) => {
 
   return (
     <>
-      <header className={`navbar${solid ? " navbar-solid" : ""}${solid && scrolled && !isOpen ? " is-scrolled" : ""}`}>
+      <header className={`navbar navbar-solid${scrolled && !isOpen ? " is-scrolled" : ""}`}>
         <h2 className="logo">
           <Link href="/" aria-label={`${site.name}, home`}>
             {/* three sticker variants stacked; the one matching the background underneath fades in */}
@@ -287,7 +286,7 @@ const Navbar = ({ solid = false }) => {
             <img className="logo-img logo-img--orange" src="/logo/hk-sticker-orange.png" alt="" width="760" height="620" />
           </Link>
         </h2>
-        {solid && <PeekGnome />}
+        <PeekGnome />
         <div className="nav-actions">
           <a  href={whatsappLink(site, "")}
             className={`btn primary ${isOpen ? "menu-open" : ""}`}

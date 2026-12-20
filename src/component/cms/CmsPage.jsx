@@ -34,7 +34,7 @@ export default async function CmsPage({ slug }) {
   const items = renderSections(page.sections, content);
   if (page.layout === "home") return <HomePage items={items} />;
   return (
-    <PageShell solidNav={page.solidNav !== false}>
+    <PageShell>
       <InnerSections items={items} />
     </PageShell>
   );
