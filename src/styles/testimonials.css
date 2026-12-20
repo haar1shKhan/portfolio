@@ -12,7 +12,7 @@
 /* ---------- the stage: envelope back, flap, the letters, envelope front (pocket), in that stacking order ---------- */
 .tl-box { grid-area: stage; width: 100%; max-width: 36rem; justify-self: center; container-type: inline-size; margin-top: 3.5rem; }
 /* the envelope is 2:1, so its height is half the box width: 50cqw */
-.tl-stage { position: relative; isolation: isolate; --eh: 50cqw; padding-bottom: calc(var(--eh) * 0.12); }
+.tl-stage { position: relative; isolation: isolate; --eh: 50cqw; padding-bottom: 0; }
 .tl-env-back, .tl-pocket, .tl-flap { position: absolute; left: 0; right: 0; }
 .tl-env-back { bottom: 0; aspect-ratio: 2 / 1; z-index: 1; background: #CFC2AA; border: 2px solid #1A1A1A; border-radius: 0.35rem;
   box-shadow: 0.4rem 0.4rem 0 #1A1A1A; }

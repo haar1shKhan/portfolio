@@ -13,9 +13,9 @@ const readTime = (q = "") => Math.min(13000, Math.max(5500, 2600 + q.length * 48
 
 // Where each letter sits in the fanned stack once they're out of the envelope; 3 and beyond hide behind 2.
 const POSES = [
-  { x: "0rem", y: "0rem", r: "-3deg" },
-  { x: "1.2rem", y: "-0.8rem", r: "2.6deg" },
-  { x: "-1.1rem", y: "-1.4rem", r: "-6.5deg" },
+  { x: "0rem", y: "0rem", r: "-5deg" },
+  { x: "1.2rem", y: "-0.8rem", r: "3.5deg" },
+  { x: "-1.1rem", y: "-1.4rem", r: "-9deg" },
 ];
 const pose = (p) => POSES[Math.min(p, POSES.length - 1)];
 const poseTransform = (p) => { const q = pose(p); return `translate(${q.x}, ${q.y}) rotate(${q.r})`; };
