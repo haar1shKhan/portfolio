@@ -1,0 +1,13 @@
+.cd { display: flex; flex-direction: column; gap: 1rem; position: relative; z-index: 1; font-family: var(--font-body); }
+.cd ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 0.7rem; margin: 0; padding: 0; }
+.cd li > a, .cd li > div { display: flex; align-items: center; gap: 0.7rem; height: 100%; padding: 0.7rem 0.85rem; border: 2px solid #1A1A1A; border-radius: 0.8rem; background: #F5F0E8; color: #1A1A1A; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+.cd li > a:hover, .cd li > a:focus-visible { transform: translate(-2px, -2px); box-shadow: 0.25rem 0.25rem 0 #FF4D00; }
+.cd li svg { flex: none; color: #FF4D00; } /* not the social buttons, which colour their own icons */
+.cd li span { display: flex; flex-direction: column; min-width: 0; }
+.cd small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5A5048; }
+.cd b { font-size: 0.9rem; overflow-wrap: anywhere; }
+.cd--dark li > a, .cd--dark li > div { background: rgba(245, 240, 232, 0.06); border-color: rgba(245, 240, 232, 0.2); color: #F5F0E8; }
+.cd--dark small { color: rgba(245, 240, 232, 0.6); }
+/* the contact page: one centred row */
+.cp > .cd { max-width: 68rem; margin: 2.5rem auto 0; align-items: center; }
+.cp > .cd ul { width: 100%; }

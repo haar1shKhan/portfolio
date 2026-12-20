@@ -1,0 +1,77 @@
+.pg.cp { padding-bottom: 6rem; } /* two classes: .pg's padding shorthand loads later and would win */
+.cp-head { text-align: center; max-width: 46rem; margin: 0 auto 2.5rem; }
+.cp-head h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.25rem, calc(5.5 * var(--vw)), 4.25rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0.5rem 0 1rem; }
+.cp-head h1 em { font-style: normal; color: #FF4D00; }
+.cp-head .pg-lead { margin-inline: auto; }
+/* ── the worksite: the form is a billboard on two posts, the crew works on it ── */
+.sc { position: relative; max-width: 74rem; margin: 0 auto; padding-top: 12rem; overflow: clip; } /* clipped, so Gemini’s ropes seem to hang from above */
+.sc::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 4px; background: #1A1A1A; } /* the ground */
+.sc-board { position: relative; width: min(100%, 34rem); margin: 0 auto; padding-bottom: 3.5rem; }
+.sc-board::before, .sc-board::after { content: ""; position: absolute; bottom: 0; width: 1rem; height: 4.5rem; background: #E6AE62; border: 3px solid #1A1A1A; border-bottom: 0; }
+.sc-board::before { left: 18%; }
+.sc-board::after { right: 18%; }
+.sc-board .enq { position: relative; z-index: 1; min-height: 25rem; justify-content: center; }
+.sc-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sc-actor { position: absolute; z-index: 2; pointer-events: none; }
+.sc-actor--claude { right: calc(100% - 1.9rem); bottom: 0; width: 12.5rem; }
+.sc-actor--gemini { left: calc(100% - 1.9rem); top: -1rem; width: 13.75rem; transform-origin: 50% -120px; animation: sc-swing 4.5s ease-in-out infinite; }
+/* the crane: the ropes start 8.5rem above the top of the form */
+.sc-crane i { position: absolute; display: block; background: #E6AE62; border: 3px solid #1A1A1A; border-radius: 4px; }
+.sc-post { left: calc(100% + 12.25rem); top: -9.25rem; bottom: 0; width: 1rem; }
+.sc-beam { left: calc(100% - 0.5rem); top: -9.5rem; width: 14.25rem; height: 1.1rem; z-index: 1; }
+.sc-brace { left: calc(100% + 8.9rem); top: -6.9rem; width: 4.6rem; height: 0.7rem; rotate: 45deg; }
+.sc-crane .sc-pulley { left: calc(100% + 0.8rem); top: -9rem; z-index: 1; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: radial-gradient(circle, #1A1A1A 25%, #C9CDD3 30%); }
+.sc-crane .sc-pulley:last-child { left: calc(100% + 9.55rem); }
+/* he sits on the top edge: the seat is 2.55rem above the bottom of his drawing */
+.sc-actor--chatgpt { left: 54%; bottom: calc(100% - 2.6rem); width: 10.5rem; }
+@keyframes sc-swing { 0%, 100% { transform: rotate(1.4deg); } 50% { transform: rotate(-0.6deg); } }
+.sc-spark { animation: sc-blink 1.2s steps(1) infinite; }
+@keyframes sc-blink { 0%, 45% { opacity: 0; } 46%, 75% { opacity: 1; } 76% { opacity: 0; } }
+.sc-leg { transform-origin: 100px 172px; animation: sc-kick 1.8s ease-in-out infinite; }
+.sc-leg--1 { animation-delay: -0.9s; }
+@keyframes sc-kick { 50% { transform: rotate(5deg); } }
+.sc-drip { animation: sc-fall 1.4s ease-in infinite; }
+.sc-drip--1 { animation-delay: -0.5s; }
+.sc-drip--2 { animation-delay: -0.9s; }
+@keyframes sc-fall { from { transform: translateY(0); opacity: 1; } to { transform: translateY(150px); opacity: 0; } }
+
+.sc-say {
+  position: absolute; z-index: 3; width: max-content; max-width: 11rem; margin: 0; padding: 0.55rem 0.8rem; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; line-height: 1.25; color: #1A1A1A;
+  background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 0.9rem; box-shadow: 0.2rem 0.2rem 0 #1A1A1A; animation: cp-pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.sc-actor--claude .sc-say { left: 0; top: 17%; }
+.sc-actor--gemini .sc-say { right: 0; top: 88%; }
+.sc-actor--chatgpt .sc-say { right: 88%; top: 0.25rem; }
+@keyframes cp-pop { from { transform: scale(0.6); } }
+
+.sc-prop { position: absolute; bottom: 2px; overflow: visible; }
+.sc-mail { left: 1%; width: 5.5rem; z-index: 1; }
+.sc-tools { left: calc(50% - 20rem); width: 4.75rem; z-index: 3; }
+.sc-spill { left: calc(50% + 17rem); width: 9rem; }
+.sc-flag { transform-origin: 76px 48px; transform: rotate(95deg); transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 1.1s; }
+.sc.is-sent .sc-flag { transform: none; }
+/* the letter leaves the form and drops into the mailbox */
+.sc-letter { position: absolute; left: 50%; top: 45%; z-index: 4; font-size: 3.5rem; line-height: 1; color: #FF4D00; -webkit-text-stroke: 1px #1A1A1A; animation: sc-post 1.2s cubic-bezier(0.5, -0.3, 0.6, 1) both; }
+@keyframes sc-post { from { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } to { transform: translate(calc(-50% - min(33rem, 40vw)), 9rem) scale(0.4) rotate(-25deg); opacity: 0; } }
+
+.cp-alt { text-align: center; margin: 1.25rem 0 0; }
+.cp-alt a { font-weight: 700; font-size: 0.92rem; color: #1A1A1A; }
+@media (max-width: 1100px) {
+  /* narrow screens: ChatGPT stays on top, the other two work side by side under the form */
+  .sc { padding-top: 10rem; }
+  .sc-board { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 0.5rem; padding-bottom: 0; }
+  .sc-board::before, .sc-board::after, .sc-prop { display: none; }
+  .sc-board .enq { grid-column: 1 / -1; }
+  .sc-actor--claude, .sc-actor--gemini { position: relative; inset: auto; width: 100%; margin-top: 1rem; }
+  .sc-actor--chatgpt { left: 48%; width: 9.5rem; bottom: auto; top: -8.6rem; }
+  .sc-say { font-size: 0.75rem; max-width: 8.5rem; }
+  .sc-actor--claude .sc-say { top: 8%; left: 0; }
+  .sc-actor--gemini .sc-say { top: auto; bottom: 0; right: 0; }
+  .sc-letter { display: none; }
+  .sc-actor--gemini .sc-svg { overflow: hidden; } /* no ropes across the form */
+  /* no room for the crane here: a beam of his own to hang from */
+  .sc-crane { display: none; }
+  .sc-actor--gemini { transform-origin: 50% 0; }
+  .sc-actor--gemini::before { content: ""; position: absolute; left: 14%; right: 4%; top: -0.4rem; z-index: 1; height: 0.9rem; background: #E6AE62; border: 3px solid #1A1A1A; border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .sc *, .sc-actor--gemini { animation: none !important; transition: none !important; } }

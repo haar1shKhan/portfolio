@@ -9,27 +9,10 @@ import "../styles/contact2.css";
 import { useSiteContent } from "./SiteContent";
 import { whatsappLink } from "../lib/cms/links";
 import { splitAccent } from "../lib/cms/accent";
+import EnquiryForm from "./EnquiryForm";
+import ContactDetails from "./ContactDetails";
 
 gsap.registerPlugin(ScrollTrigger);
-
-function ContactArt() {
-  // A friendly chat bubble with a smiley, sparkles and a heart that float beside the headline.
-  return (
-    <svg className="contact-art" viewBox="0 0 320 280" fill="none" aria-hidden="true" focusable="false">
-      <g className="ca-bubble">
-        <path d="M60 40h180c22 0 40 18 40 40v76c0 22-18 40-40 40h-92l-44 40v-40H60c-22 0-40-18-40-40V80c0-22 18-40 40-40z" fill="#FE6523" />
-        <circle cx="116" cy="108" r="9" fill="#1F1409" />
-        <circle cx="184" cy="108" r="9" fill="#1F1409" />
-        <path d="M112 138c14 22 62 22 76 0" stroke="#1F1409" strokeWidth="9" strokeLinecap="round" />
-        <circle cx="92" cy="134" r="9" fill="#fff" fillOpacity="0.28" />
-        <circle cx="208" cy="134" r="9" fill="#fff" fillOpacity="0.28" />
-      </g>
-      <path className="ca-star ca-s1" d="M286 30c2 16 6 20 22 22-16 2-20 6-22 22-2-16-6-20-22-22 16-2 20-6 22-22z" fill="#F5F0E8" />
-      <path className="ca-star ca-s2" d="M18 14c1.5 10 4 12 14 14-10 1.5-12.5 4-14 14-1.500-10-4-12.500-14-14 10-2 12.500-4 14-14z" fill="#FE6523" />
-      <path className="ca-heart" d="M262 214c-22-16-26-30-17-39 8-7 15-2 17 4 2-6 9-11 17-4 9 9 5 23-17 39z" fill="#F5F0E8" />
-    </svg>
-  );
-}
 
 const Contact = () => {
   const { site, contact } = useSiteContent();
@@ -177,7 +160,8 @@ const Contact = () => {
       {/* Card tilts in on scroll */}
       <div ref={wrapperRef} className="contact-wrapper">
 
-        <ContactArt />
+        <div className="contact-cols">
+        <div className="contact-text">
 
         {/* Ambient glow */}
         {/* <div className="contact-glow" /> */}
@@ -217,6 +201,10 @@ const Contact = () => {
         <ul className="contact-perks">
           {contact.perks?.map((p) => <li key={p}>{p}</li>)}
         </ul>
+        </div>
+        <EnquiryForm id="cta" />
+        </div>
+        <ContactDetails tone="dark" />
       </div>
     </section>
   );

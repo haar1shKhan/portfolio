@@ -4,7 +4,7 @@
   padding: 7.5rem 2rem 10rem;
   /* background: #050505; */
   background: #F5F0E8;
-  height: 57.5rem;
+  height: auto; /* the form makes it taller than a screen on phones */
   color: #fff;
   font-family: var(--font-sans);
   z-index: 1;
@@ -29,7 +29,7 @@
   border: 0.5px solid rgba(255, 255, 255, 0.07);
   border-radius: 1.5rem;
   padding: clamp(3rem, calc(8 * var(--vw)), 6rem) clamp(2rem, calc(6 * var(--vw)), 5rem);
-  max-width: 68.75rem;
+  max-width: 84rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -217,3 +217,9 @@
   .contact-eyebrow { margin-bottom: 2.5rem; }
   .contact-section { padding-top: 11rem; }
 }
+
+/* words and WhatsApp on the left, the enquiry form on the right */
+.contact-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, calc(5 * var(--vw)), 4rem); }
+.contact-text { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-cols .contact-heading { font-size: clamp(2.2rem, calc(4.2 * var(--vw)), 4rem); }
+@media (max-width: 900px) { .contact-cols { grid-template-columns: minmax(0, 1fr); } }

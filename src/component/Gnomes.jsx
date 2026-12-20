@@ -783,3 +783,132 @@ export function RopeGnome({ className }) {
     </>
   );
 }
+
+/* ------------------------------------------------------------------------------------------------
+   Contact page scene: the crew is building the form as a billboard. Claude is up a ladder tightening it,
+   ChatGPT sits on top taking notes, Gemini swings on ropes painting its edge. Moved by contact-page.css.
+------------------------------------------------------------------------------------------------ */
+// The scene's hands move from a still shoulder: the arm's path is animated and the tool moves in step with it.
+// (SMIL, because it can reshape a path in every browser; it's paused for people who prefer less motion.)
+const useStill = () => {
+  const ref = useRef(null);
+  useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) ref.current?.pauseAnimations(); }, []);
+  return ref;
+};
+const LOOP = { repeatCount: "indefinite", keyTimes: "0;0.5;1" };
+const MovingArm = ({ from, to, color, dur }) => {
+  const anim = <animate attributeName="d" values={`${from};${to};${from}`} dur={dur} {...LOOP} />;
+  const base = { d: from, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
+  return (
+    <>
+      <path {...base} stroke={INK} strokeWidth="15">{anim}</path>
+      <path {...base} stroke={CREAM} strokeWidth="9.5">{anim}</path>
+      <path {...base} stroke={color} strokeWidth="9.5" strokeLinecap="butt" strokeDasharray="4 6">{anim}</path>
+    </>
+  );
+};
+const SceneHead = ({ helper, fill, tilt }) => (
+  <>
+    <HeadBase />
+    <Eyes helper={helper} />
+    <Beard />
+    <Mouth helper={helper} />
+    <MoustacheNose />
+    {helper === "claude" && <><Glasses /><Tape /></>}
+    {helper === "gemini" && <Smudges />}
+    {helper === "chatgpt" && <Headphones />}
+    <g transform={tilt ? "rotate(11 100 84)" : undefined}>
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={fill} stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+      <rect x="60" y="72" width="80" height="18" rx="9" fill={fill} {...line(4)} />
+      <Badge helper={helper} fill={fill} />
+    </g>
+  </>
+);
+const Stick = ({ d, color, w = 7 }) => (
+  <>
+    <path d={d} fill="none" stroke={INK} strokeWidth={w + 5} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+  </>
+);
+const WOOD = "#E6AE62";
+const RUNGS = [380, 342, 304, 266, 228, 190, 152, 114, 76].map((y) => { const x = 30 + ((400 - y) * 80) / 340; return `M${x.toFixed(1)} ${y} h55`; }).join(" ");
+
+export function SceneClaude() {
+  const ref = useStill();
+  return (
+    <svg ref={ref} className="sc-svg" viewBox="0 0 200 400" aria-hidden="true">
+      <Stick d={RUNGS} color={WOOD} w={5} />
+      <Stick d="M30 400 L110 60 M85 400 L165 60" color={WOOD} />
+      <g transform="translate(4 111) scale(0.85)">
+        <Boots />
+        <path d={BODY} fill={CLAUDE} {...line()} />
+        <Arms d="M72 142 Q54 156 70 170" color={CLAUDE} />
+        <Hand x={72} y={171} />
+        <SceneHead helper="claude" fill={CLAUDE} />
+        <MovingArm from="M128 142 Q162 146 177 122" to="M128 142 Q160 138 172 112" color={CLAUDE} dur="1.2s" />
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 205 102;18 205 102;0 205 102" dur="1.2s" {...LOOP} />
+          <Stick d="M172 128 L196 106" color="#C9CDD3" w={8} />
+          <path d="M194 98 a12 12 0 1 0 12 13 l-8 -1 -3 -5 z" fill="#C9CDD3" {...line(3)} />
+          <Hand x={177} y={122} />
+        </g>
+      </g>
+      <circle cx="180" cy="197" r="7" fill="#C9CDD3" {...line(3)} />
+      <path className="sc-spark" d="M184 180 l5 -12 M192 188 l12 -7 M194 201 l13 2" fill="none" stroke={ORANGE} strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SceneChatgpt() {
+  const ref = useStill();
+  return (
+    <svg ref={ref} className="sc-svg" viewBox="10 -6 180 230" aria-hidden="true">
+      {[84, 116].map((x, i) => (
+        <g key={x} className={`sc-leg sc-leg--${i}`}>
+          <Stick d={`M${x} 172 L${x} 196`} color={CHATGPT} w={11} />
+          <ellipse cx={x} cy="202" rx="15" ry="8" fill={INK} {...line(3)} />
+        </g>
+      ))}
+      <path d={BODY} fill={CHATGPT} {...line()} />
+      <SceneHead helper="chatgpt" fill={CHATGPT} />
+      <Arms d="M72 142 Q48 160 68 168" color={CHATGPT} />
+      <g transform="rotate(-6 92 164)">
+        <rect x="66" y="146" width="52" height="40" rx="4" fill="#FFFFFF" {...line(3)} />
+        <path d="M74 156 h36 M74 165 h36 M74 174 h22" fill="none" {...line(2.2)} />
+      </g>
+      <Hand x={68} y={170} />
+      <MovingArm from="M128 142 Q148 166 122 172" to="M128 142 Q146 169 115 172" color={CHATGPT} dur="0.6s" />
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;-7 0;0 0" dur="0.6s" {...LOOP} />
+        <Stick d="M104 178 L140 146" color="#FFC940" w={6} />
+        <Hand x={121} y={171} />
+      </g>
+    </svg>
+  );
+}
+
+export function SceneGemini() {
+  const ref = useStill();
+  return (
+    <svg ref={ref} className="sc-svg" viewBox="0 0 220 300" aria-hidden="true">
+      <GemDefs id="gem-scene" />
+      <Stick d="M52 -120 L52 224 M192 -120 L192 224" color={WOOD} w={4} />
+      <g transform="translate(35 71) scale(0.85)">
+        <path d={BODY} fill="url(#gem-scene)" {...line()} />
+        <SceneHead helper="gemini" fill="url(#gem-scene)" tilt />
+        <Arms d="M128 142 Q160 156 182 128" color={GEMINI} />
+        <Hand x={184} y={126} />
+      </g>
+      <rect x="40" y="220" width="166" height="13" rx="6" fill={WOOD} {...line(3)} />
+      {[100, 140].map((x) => <ellipse key={x} cx={x} cy="243" rx="13" ry="7.5" fill={INK} {...line(3)} />)}
+      <g transform="translate(35 71) scale(0.85)"><MovingArm from="M72 142 Q34 150 14 112" to="M72 142 Q36 176 14 147" color={GEMINI} dur="1.8s" /></g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 -15;0 15;0 -15" dur="1.8s" {...LOOP} />
+        <Stick d="M47 180 L30 166 L30 150" color="#C9CDD3" w={4} />
+        <rect x="18" y="104" width="24" height="56" rx="9" fill={ORANGE} {...line(3.5)} />
+        <circle cx="47" cy="181" r="7" fill={SKIN} {...line(2.5)} />
+      </g>
+      {[0, 1, 2].map((i) => <circle key={i} className={`sc-drip sc-drip--${i}`} cx={26 + i * 7} cy="166" r={4 - i} fill={ORANGE} />)}
+    </svg>
+  );
+}

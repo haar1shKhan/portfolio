@@ -19,7 +19,7 @@ const SAYS = {
   "/about": "That's the boss.",
   "/services": "I can help!",
   "/case-studies": "Story time!",
-  "/#contact": "Say hello!",
+  "/contact": "Say hello!",
 };
 
 // Remembered across page changes: each page mounts its own navbar, so a new one starts in the old bar state
@@ -277,7 +277,8 @@ const Navbar = () => {
             <img className="logo-img logo-img--orange" src={img("/logo/hk-sticker-orange.png")} alt="" width="760" height="620" />
           </Link>
         </h2>
-        <PeekGnome />
+        {/* not on the contact page: ChatGPT is already busy in the scene there */}
+        {pathname !== "/contact" && <PeekGnome />}
         <div className="nav-actions">
           <a  href={whatsappLink(site, "")}
             className={`btn primary ${isOpen ? "menu-open" : ""}`}

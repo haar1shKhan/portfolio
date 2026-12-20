@@ -99,5 +99,7 @@ export const getContent = cache(async () => {
 // Values the client components (navbar, footer, contact card, social icons) need on every page.
 export function globalsFor(content) {
   const { site, footer, contact } = content.settings;
-  return { site, footer, contact, hasCaseStudies: content.caseStudies.length > 0 };
+  // the saved "Contact" link points at the old section; menu and footer now open the contact page
+  const nav = (site.nav || []).map((n) => (n.href === "/#contact" ? { ...n, href: "/contact" } : n));
+  return { site: { ...site, nav }, footer, contact, hasCaseStudies: content.caseStudies.length > 0 };
 }

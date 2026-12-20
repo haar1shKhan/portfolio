@@ -101,6 +101,30 @@ export function feedbackNoticeEmail({ name, role, company, quote, adminUrl }) {
   };
 }
 
+export function enquiryNoticeEmail({ name, email, message, adminUrl }) {
+  return {
+    subject: `New enquiry from ${name}`,
+    html: layout("New <span style=\"color:#FF4D00\">enquiry</span>", `
+<p style="font-size:15px;line-height:1.6;margin:0 0 6px;font-weight:700">${esc(name)} · ${esc(email)}</p>
+<blockquote style="margin:0 0 20px;padding:12px 16px;border-left:4px solid #FF4D00;background:#F5F0E8;font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(message)}</blockquote>
+<p style="margin:0">${button(adminUrl, "Open in the admin")}</p>`),
+    text: `New enquiry from ${name} <${email}>\n\n${message}\n\n${adminUrl}`,
+  };
+}
+
+// The automatic thank-you. It never repeats the visitor's message, so the form can't be used to mail text to strangers.
+export function enquiryReplyEmail({ name, ownerName }) {
+  const owner = ownerName || "Haarish";
+  return {
+    subject: `Thanks for reaching out to ${owner}`,
+    html: layout("Thanks for <span style=\"color:#FF4D00\">choosing us</span>.", `
+<p style="font-size:15px;line-height:1.6;margin:0 0 14px">Hi ${esc(name)},</p>
+<p style="font-size:15px;line-height:1.6;margin:0 0 14px">Your message has arrived. I'll get back to you shortly.</p>
+<p style="font-size:15px;line-height:1.6;margin:0">${esc(owner)}</p>`),
+    text: `Hi ${name},\n\nThanks for choosing us. Your message has arrived and I'll get back to you shortly.\n\n${owner}`,
+  };
+}
+
 export function testEmail() {
   return {
     subject: "Test email from your portfolio admin",
