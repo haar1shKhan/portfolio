@@ -158,6 +158,14 @@ export const SECTION_TYPES = {
     fields: [text("emptyText", "Text when there are no projects")],
     defaults: { emptyText: "Projects are coming soon." },
   },
+  aiCrew: {
+    label: "AI crew (gnomes)", group: "Content", flow: true, description: "Claude, ChatGPT and Gemini as gnomes, each with a job and a line to say.",
+    fields: [heading(), area("lead", "Intro"), repeater("members", "Helpers", [
+      select("helper", "Which gnome", [{ value: "claude", label: "Claude" }, { value: "chatgpt", label: "ChatGPT" }, { value: "gemini", label: "Gemini" }]),
+      text("role", "Job title"), text("says", "Speech bubble"),
+    ])],
+    defaults: {"heading":"Meet my *AI crew*","lead":"I don't work alone. Three helpers, each with their own thing they're good at.","members":[{"helper":"claude","role":"The nerd","says":"“Actually, I read the docs. Twice.”"},{"helper":"chatgpt","role":"The quiet copywriter","says":"“Um… I wrote it down for you.”"},{"helper":"gemini","role":"The clumsy creative","says":"“Ooh, what if it bounced?! …oops.”"}]},
+  },
   contact: {
     label: "Contact CTA", group: "Shared", shared: true, description: "“Got a project in mind?” Edited once in Contact CTA; every page updates.",
     fields: [],

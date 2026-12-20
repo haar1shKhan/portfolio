@@ -84,6 +84,8 @@ export const SETTINGS_SCHEMAS = {
       { key: "url", label: "Live address", type: "text", help: "Used for the sitemap and share links, such as https://haarishkhan.vercel.app" },
       { key: "tagline", label: "Tagline", type: "text", help: "Shown in the footer." },
       { key: "whatsapp", label: "WhatsApp number", type: "text", help: "International format without + or spaces, such as 971569021105." },
+      { key: "email", label: "Public email", type: "text", help: "Shown in the contact section and on the contact page. Left empty, haarishkhanwork@gmail.com is shown." },
+      { key: "location", label: "Location", type: "text", help: "Left empty, “Dubai, UAE” is shown." },
       { key: "whatsappMessage", label: "WhatsApp starter message", type: "textarea", rows: 2 },
       { key: "hireLabel", label: "Header button label", type: "text" },
       { key: "nav", label: "Menu links", type: "repeater", itemLabel: "label", fields: [

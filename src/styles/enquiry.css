@@ -1,0 +1,17 @@
+/* the form: a cream sticker that reads well on the dark contact card and on the contact page */
+.enq {
+  display: flex; flex-direction: column; gap: 0.85rem; width: 100%; padding: 1.4rem; text-align: left; font-family: var(--font-body); color: #1A1A1A;
+  background: #F5F0E8; border: 2px solid #1A1A1A; border-radius: 1.25rem; box-shadow: 0.35rem 0.35rem 0 #FF4D00;
+}
+.enq label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 700; }
+.enq input, .enq textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 500; color: #1A1A1A; background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 0.65rem; padding: 0.65rem 0.75rem; cursor: text; }
+.enq textarea { resize: vertical; min-height: 5.5rem; }
+.enq input:focus, .enq textarea:focus { outline: none; box-shadow: 0.1875rem 0.1875rem 0 #FF4D00; }
+.enq [aria-invalid="true"] { border-color: #C0341D; }
+.enq em, .enq-error { font-style: normal; font-weight: 700; font-size: 0.8rem; color: #C0341D; margin: 0; }
+.enq button { font: inherit; font-weight: 800; padding: 0.85rem 1.25rem; color: #1A1A1A; background: #FF4D00; border: 2px solid #1A1A1A; border-radius: 0.8rem; box-shadow: 0.2rem 0.2rem 0 #1A1A1A; transition: transform 0.15s, box-shadow 0.15s; }
+.enq button:hover:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1A1A1A; }
+.enq button:disabled { opacity: 0.6; }
+.enq-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enq-done strong { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.15; }
+.enq-done p { margin: 0; line-height: 1.6; }

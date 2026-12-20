@@ -5,7 +5,7 @@ import mysql from "mysql2/promise";
 // Content the website shows. The other kinds are admin-only: feedback request links and private
 // settings (SMTP), which never go into the public content cache.
 export const CONTENT_KINDS = ["settings", "page", "project", "service", "caseStudy", "testimonial"];
-export const KINDS = [...CONTENT_KINDS, "feedbackLink", "private"];
+export const KINDS = [...CONTENT_KINDS, "feedbackLink", "enquiry", "private"];
 export const hasDb = () => Boolean(process.env.DATABASE_URL);
 
 function config() {

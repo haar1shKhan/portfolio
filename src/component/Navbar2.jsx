@@ -7,76 +7,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSiteContent } from "./SiteContent";
 import { whatsappLink } from "../lib/cms/links";
-import { PeekGnome } from "./Gnomes";
+import { PeekGnome, MenuGnome } from "./Gnomes";
 import { img } from "../lib/img";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SplitLink = ({ href, children, onClick, addRef }) => {
-  const linkRef = useRef(null);
-
-  const handleMove = (e) => {
-    const chars = linkRef.current.querySelectorAll(".char-wrap");
-    
-    chars.forEach((wrap) => {
-      const rect = wrap.getBoundingClientRect();
-      const charCenterX = rect.left + rect.width / 2;
-      const charCenterY = rect.top + rect.height / 2;
-
-      const dist = Math.sqrt(
-        (e.clientX - charCenterX) ** 2 + 
-        (e.clientY - charCenterY) ** 2
-      );
-
-      const radius = 120;
-      const maxSplit = 55;
-
-      const strength = Math.max(0, 1 - dist / radius);
-      const splitY = strength * maxSplit;
-      const fade = 1 - strength * 0.75;
-
-      const top = wrap.querySelector(".char-top");
-      const bot = wrap.querySelector(".char-bot");
-
-      gsap.to(top, { y: `-${splitY}%`, opacity: fade, duration: 0.25, ease: "power2.out", overwrite: true });
-      gsap.to(bot, { y: `${splitY}%`, opacity: fade, duration: 0.25, ease: "power2.out", overwrite: true });
-    });
-  };
-
-  const handleLeave = () => {
-    const tops = linkRef.current.querySelectorAll(".char-top");
-    const bots = linkRef.current.querySelectorAll(".char-bot");
-    gsap.to([...tops, ...bots], {
-      y: "0%",
-      opacity: 1,
-      stagger: 0.02,
-      duration: 0.5,
-      ease: "power3.out",
-      overwrite: true,
-    });
-  };
-
-  return (
-    <Link ref={(el) => {
-        linkRef.current = el;
-        if (addRef) addRef(el);
-      }}
-      href={href}
-      onClick={onClick}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      {[...children].map((char, i) => (
-        <span key={i} className="char-wrap">
-          <span className="char-ghost">{char}</span>
-          <span className="char-top">{char}</span>
-          <span className="char-bot">{char}</span>
-        </span>
-      ))}
-    </Link>
-  );
+// What the menu gnome says once he has painted a link.
+const SAYS = {
+  "/": "Back to the start!",
+  "/projects": "Haarish's work!",
+  "/about": "That's the boss.",
+  "/services": "I can help!",
+  "/case-studies": "Story time!",
+  "/contact": "Say hello!",
 };
-
 
 // Remembered across page changes: each page mounts its own navbar, so a new one starts in the old bar state
 // and then eases to its real state, instead of the bar snapping off.
@@ -92,6 +36,28 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(() => reopenMenu);
   const [startedOpen] = useState(isOpen);
   const [scrolled, setScrolled] = useState(() => lastScrolled);
+  const [hovered, setHovered] = useState(null);
+  // The link the gnome is painting: the last one hovered, or else the page you're on.
+  const painted = isOpen ? hovered ?? pathname : null;
+  const navRef = useRef(null);
+  const [painter, setPainter] = useState(null);
+
+  // Stand the gnome on the painted link: where his run starts and ends, measured from the link itself.
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const word = painted && nav?.querySelector(`[data-href="${painted}"] .menu-word`);
+    if (!word) return setPainter(null);
+    const link = word.parentElement;
+    const height = word.offsetHeight * 1.45, width = height * (200 / 198);
+    const left = link.offsetLeft + word.offsetLeft, roller = width * 0.12;
+    const room = window.innerWidth - nav.getBoundingClientRect().left - width - 4;
+    setPainter({
+      href: painted, width, height,
+      top: link.offsetTop + word.offsetTop + word.offsetHeight - height * 0.96,
+      from: left - word.offsetWidth * 0.05 - roller,
+      to: Math.min(left + word.offsetWidth * 1.1 - roller, room),
+    });
+  }, [painted]);
 
   // Once scrolled a little, the bar gets its floating background so content doesn't run under the logo.
   useEffect(() => {
@@ -108,7 +74,7 @@ const Navbar = () => {
   const hamburgerRef = useRef(null);
   const tl = useRef(null);
 
-  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const toggleMenu = () => { setHovered(null); setIsOpen((prev) => !prev); };
 
   // A menu link was clicked. Same page (or just an anchor): close as usual. Another page: keep the menu open
   // across the route change; it closes shortly after the new page has mounted (effect below).
@@ -302,7 +268,7 @@ const Navbar = () => {
 
   return (
     <>
-      <header className={`navbar navbar-solid${scrolled && !isOpen ? " is-scrolled" : ""}`}>
+      <header className={`navbar navbar-solid${scrolled && !isOpen ? " is-scrolled" : ""}${isOpen ? " is-menu" : ""}`}>
         <h2 className="logo">
           <Link href="/" aria-label={`${site.name}, home`}>
             {/* three sticker variants stacked; the one matching the background underneath fades in */}
@@ -311,7 +277,8 @@ const Navbar = () => {
             <img className="logo-img logo-img--orange" src={img("/logo/hk-sticker-orange.png")} alt="" width="760" height="620" />
           </Link>
         </h2>
-        <PeekGnome />
+        {/* not on the contact page: ChatGPT is already busy in the scene there */}
+        {pathname !== "/contact" && <PeekGnome />}
         <div className="nav-actions">
           <a  href={whatsappLink(site, "")}
             className={`btn primary ${isOpen ? "menu-open" : ""}`}
@@ -336,11 +303,34 @@ const Navbar = () => {
       <div ref={menuWrapperRef} className="menu-wrapper">
         <div ref={circleRef} className="circle-bg"></div>
         <div ref={menuRef} className="fullscreen-menu">
-          <nav>
-            {menuItems.map((n) => (
-              <SplitLink key={n.href} href={n.href} onClick={() => onNavClick(n.href)} addRef={addToRefs}>{n.label}</SplitLink>
-            ))}
-          </nav>
+          <div className="menu-body" style={{ "--items": menuItems.length, "--delay": hovered ? "0s" : "0.9s" }}>
+            <nav ref={navRef}>
+              {menuItems.map((n, i) => {
+                const word = <><small>{String(i + 1).padStart(2, "0")}</small>{n.label}</>;
+                return (
+                  <Link key={n.href} href={n.href} data-href={n.href} ref={addToRefs} className="menu-link" aria-current={n.href === pathname ? "page" : undefined}
+                    onClick={() => onNavClick(n.href)} onMouseEnter={() => setHovered(n.href)} onFocus={() => setHovered(n.href)}>
+                    <span className="menu-word" data-painted={painted === n.href ? "" : undefined}>
+                      <span className="menu-text">{word}</span>
+                      {/* the painted copy, wiped on behind the roller */}
+                      <span className="menu-paint" aria-hidden="true">{word}</span>
+                    </span>
+                  </Link>
+                );
+              })}
+              {painter && (
+                <div key={painter.href} className="menu-painter" aria-hidden="true"
+                  style={{ top: painter.top, width: painter.width, height: painter.height, "--from": `${painter.from}px`, "--to": `${painter.to}px` }}>
+                  <MenuGnome />
+                  <p className="menu-say">{SAYS[painter.href]}</p>
+                </div>
+              )}
+            </nav>
+          </div>
+          <div ref={addToRefs} className="menu-foot">
+            <a href={whatsappLink(site, "")} target="_blank" rel="noreferrer">WhatsApp</a>
+            {(site.socials || []).map((l) => <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}
+          </div>
         </div>
       </div>
     </>

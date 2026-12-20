@@ -1,0 +1,32 @@
+.ai-crew { padding-block: clamp(2.5rem, calc(6 * var(--vw)), 5rem); border-top: 1px solid rgba(26, 26, 26, 0.15); }
+.ai-crew .pg-h2 { margin-bottom: 0.75rem; }
+.ai-lead { max-width: 36rem; margin-bottom: 2.5rem; font-size: 1.05rem; color: #5A5048; }
+.ai-crew ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; list-style: none; padding: 0; }
+.ai-card {
+  --brand: #D97757;
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.5rem 1.25rem 1.75rem;
+  background: #F5F0E8; border: 2px solid #1A1A1A; border-radius: 1.25rem; box-shadow: 0.35rem 0.35rem 0 var(--brand);
+}
+.ai-card--chatgpt { --brand: #5F9683; }
+.ai-card--gemini { --brand: #8D8DB8; }
+/* the speech bubble: each one's personality */
+.ai-says {
+  position: relative; display: flex; align-items: center; justify-content: center; min-height: 4.4rem; margin: 0 0 1.25rem; padding: 0.6rem 0.9rem;
+  font-family: var(--font-display); font-weight: 800; font-size: 0.98rem; line-height: 1.25; color: #1A1A1A;
+  background: #FFFFFF; border: 2px solid #1A1A1A; border-radius: 0.9rem;
+}
+.ai-says::after { content: ""; position: absolute; left: 50%; bottom: -0.45rem; width: 0.7rem; height: 0.7rem; margin-left: -0.35rem; background: inherit; border-right: 2px solid #1A1A1A; border-bottom: 2px solid #1A1A1A; transform: rotate(45deg); }
+.ai-gnome { width: min(100%, 12rem); height: auto; overflow: visible; margin-bottom: 1rem; transition: transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.ai-card:hover .ai-gnome { transform: translateY(-0.5rem) rotate(-2deg); }
+.ai-card h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin: 0 0 0.5rem; }
+.ai-role { padding: 0.2rem 0.75rem; margin-bottom: 0.75rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1A1A1A; border: 2px solid var(--brand); border-radius: 999px; }
+/* Gemini trips every few seconds */
+.ai-gnome--gemini { transform-origin: 50% 95%; animation: ai-stumble 4s ease-in-out infinite; }
+@keyframes ai-stumble { 0%, 72%, 100% { rotate: 0deg; } 77% { rotate: 9deg; } 83% { rotate: -5deg; } 89% { rotate: 2deg; } }
+/* each gnome keeps busy */
+.ai-type { animation: ai-type 0.5s ease-in-out infinite; }
+.ai-type--2 { animation-delay: 0.25s; }
+@keyframes ai-type { 50% { transform: translateY(-5px); } }
+.ai-tool { transform-origin: 130px 142px; animation: ai-work 1.8s ease-in-out infinite; }
+@keyframes ai-work { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-9deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .ai-type, .ai-tool, .ai-gnome--gemini { animation: none; } .ai-gnome { transition: none; } }

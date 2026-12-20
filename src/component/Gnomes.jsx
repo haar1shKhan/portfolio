@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { LOGOS } from "../lib/ai-logos";
 
 // The two scroll mascots: the bucket gnome (Services) and the fire hose gnome (Projects).
 // The parent owns the scroll maths and writes a 0–1 pose into `poseRef`; each gnome re-renders on its
@@ -106,12 +107,102 @@ const Boots = ({ l = 82, r = 118 }) => (
     <ellipse cx={r} cy="182" rx="15" ry="8" fill={INK} {...line(3)} />
   </>
 );
+// ---- which AI helper each gnome is: Gemini paints, Claude runs the machinery, ChatGPT handles words ----
+const CLAUDE = "#D97757";
+const CHATGPT = "#5F9683";
+const GEMINI = "#8D8DB8"; // for strokes; fills use the blue → rose gradient below
+const GemDefs = ({ id }) => (
+  <defs>
+    <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stopColor="#7F96C4" /><stop offset="0.55" stopColor="#9A8AB5" /><stop offset="1" stopColor="#BF8B91" />
+    </linearGradient>
+  </defs>
+);
+// The helper's logo on a cream badge; flip undoes the mirroring of gnomes that are drawn facing the other way.
+const Badge = ({ helper, fill, x = 101, y = 51, flip }) => (
+  <>
+    <circle cx={x} cy={y} r="18" fill={CREAM} {...line(3)} />
+    <path d={LOGOS[helper]} fill={fill} transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1) translate(-12 -12)`} />
+  </>
+);
+const Glasses = () => <path d="M86 87 a13 13 0 1 0 0.1 0 M114 87 a13 13 0 1 0 0.1 0 M99 99 h2 M73 99 L65 96 M127 99 L135 96" fill="none" {...line(2.8)} />;
+// Claude is the nerd (tape on the glasses), ChatGPT the introvert (headphones), Gemini the creative (paint).
+const Tape = () => <rect x="94.5" y="94" width="11" height="10" rx="2" fill="#FFFFFF" {...line(2)} />;
+const Headphones = () => (
+  <>
+    <path d="M60 104 Q56 58 100 54 Q144 58 140 104" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+    {[62, 138].map((x) => (
+      <g key={x}>
+        <rect x={x - 10} y="90" width="20" height="30" rx="9" fill="#2B2B2B" {...line(3)} />
+        <rect x={x - 3} y="97" width="6" height="16" rx="3" fill={CHATGPT} />
+      </g>
+    ))}
+  </>
+);
+const Smudges = () => (
+  <>
+    <path d="M73 112 q9 -6 15 1 q-4 3 -8 1 q-1 6 -5 4 q1 -4 -2 -6z" fill="#7F96C4" />
+    <circle cx="121" cy="150" r="5" fill="#BF8B91" /><circle cx="128" cy="143" r="2.4" fill="#BF8B91" />
+    <circle cx="82" cy="156" r="3.5" fill="#FFC940" />
+    <circle cx="67" cy="134" r="3" fill="#8D8DB8" /><circle cx="134" cy="126" r="4" fill="#FFC940" /><circle cx="97" cy="163" r="2.6" fill="#7F96C4" />
+    <path d="M62 140 l-10 4 M66 156 l-9 8 M136 146 l11 3 M128 162 l8 9" fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round" />
+  </>
+);
+// ---- resting faces: eager nerd (Claude), shy introvert (ChatGPT), excitable creative (Gemini) ----
+const Eye = ({ x, px = x, py = 101, r = 5.2, size = 9 }) => (
+  <>
+    <ellipse cx={x} cy="100" rx={size} ry={size + 1.5} fill="#FFFFFF" {...line(3)} />
+    <circle cx={px} cy={py} r={r} fill={INK} />
+    <circle cx={px + 2} cy={py - 2.5} r="1.9" fill="#FFFFFF" />
+  </>
+);
+const Eyes = ({ helper }) => {
+  if (helper === "claude") return (
+    <>
+      <path d="M77 83 Q85 74 94 81 M106 84 Q114 81 123 85" fill="none" {...line(3)} />
+      <Eye x={86} py={99} r={5.6} />
+      <Eye x={114} py={99} r={5.6} />
+    </>
+  );
+  if (helper === "chatgpt") return (
+    <>
+      <path d="M78 90 Q86 89 93 83 M107 83 Q114 89 122 90" fill="none" {...line(3)} />
+      <Eye x={86} px={84} py={105} r={4.8} />
+      <Eye x={114} px={112} py={105} r={4.8} />
+      {/* heavy lids: he'd rather not make eye contact */}
+      <path d="M77.5 98 Q86 85 94.5 98 Z M105.5 98 Q114 85 122.5 98 Z" fill={SKIN} {...line(2.8)} />
+      <path d="M71 115 l4 6 M77 114 l4 6 M119 114 l4 6 M125 115 l4 6" fill="none" stroke={ORANGE} strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  );
+  return (
+    <>
+      <path d="M76 82 Q85 71 95 80 M107 90 Q115 85 123 88" fill="none" {...line(3)} />
+      <Eye x={86} size={10.5} r={6} />
+      <path d="M106 103 Q114 92 122 103" fill="none" {...line(3.4)} />
+    </>
+  );
+};
+const Mouth = ({ helper }) => {
+  if (helper === "claude") return (
+    <>
+      <path d="M87 129 Q100 150 113 129 Z" fill={INK} {...line(2.5)} />
+      <path d="M94 130 h12 v7 h-12 z M100 130 v7" fill="#FFFFFF" {...line(1.8)} />
+    </>
+  );
+  if (helper === "chatgpt") return <path d="M91 136 q4.5 -4 9 0 t9 0" fill="none" {...line(2.6)} />;
+  return (
+    <>
+      <path d="M87 130 Q100 147 113 130 Z" fill={INK} {...line(2.5)} />
+      <path d="M100 137 Q101 150 108 148 Q114 144 110 135 Z" fill="#FF8A6B" {...line(2.2)} />
+    </>
+  );
+};
 const BODY = "M70 152 Q68 184 86 180 L114 180 Q132 184 130 152 Q130 128 100 128 Q70 128 70 152 Z";
-const Arms = ({ d }) => (
+const Arms = ({ d, color = ORANGE }) => (
   <>
     <path d={d} fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
     <path d={d} fill="none" stroke={CREAM} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d={d} fill="none" stroke={ORANGE} strokeWidth="9.5" strokeLinecap="butt" strokeLinejoin="round" strokeDasharray="4 6" />
+    <path d={d} fill="none" stroke={color} strokeWidth="9.5" strokeLinecap="butt" strokeLinejoin="round" strokeDasharray="4 6" />
   </>
 );
 const Hand = ({ x, y }) => <circle cx={x} cy={y} r="8" fill={SKIN} {...line(3)} />;
@@ -158,28 +249,31 @@ export function BucketGnome({ poseRef, className, style }) {
 
   return (
     <svg ref={rootRef} className={className} style={{ overflow: "visible", ...style }} viewBox="0 0 240 200" aria-hidden="true">
+      <GemDefs id="gem-bucket" />
       <g transform="translate(240 0) scale(-1 1)">
         <ellipse cx="104" cy="190" rx="56" ry="6" fill={INK} opacity="0.12" />
         <g transform={`translate(0 ${bob.toFixed(2)}) rotate(${bodyRot.toFixed(2)} 100 188)`}>
           <Boots />
-          <path d={BODY} fill="#2B2B2B" {...line()} />
-          <Arms d={arms.d} />
+          <path d={BODY} fill="url(#gem-bucket)" {...line()} />
+          <Arms d={arms.d} color={GEMINI} />
           <Hand x={arms.h[0][0]} y={arms.h[0][1]} />
           <Hand x={arms.h[1][0]} y={arms.h[1][1]} />
           {arms.waving && (
             <path d={`M${f1(WH[0] - 16)} ${f1(WH[1] - 6)} q-6 -8 -2 -16 M${f1(WH[0] + 6)} ${f1(WH[1] - 18)} q8 -4 14 0`} fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" opacity="0.55" />
           )}
           <HeadBase />
-          {happy ? <HappyEyes /> : <ShockEyes />}
+          {happy ? <Eyes helper="gemini" /> : <ShockEyes />}
           <Beard />
-          {happy ? <SmileMouth /> : <OMouth />}
+          {happy ? <Mouth helper="gemini" /> : <OMouth />}
           <MoustacheNose />
+          <Smudges />
           <g transform={hatT}>
             <path d={HAT} transform="translate(4 4)" fill={INK} />
-            <path d={HAT} fill={ORANGE} {...line()} />
+            <path d={HAT} fill="url(#gem-bucket)" {...line()} />
             <path d="M82 78 Q80 52 94 28 M100 78 Q100 50 108 24 M118 78 Q120 54 118 36" fill="none" {...line(2.4)} opacity="0.35" />
             <rect x="60" y="72" width="80" height="20" rx="10" transform="translate(4 4)" fill={INK} />
-            <rect x="60" y="72" width="80" height="20" rx="10" fill={ORANGE} {...line()} />
+            <rect x="60" y="72" width="80" height="20" rx="10" fill="url(#gem-bucket)" {...line()} />
+            <Badge helper="gemini" fill="url(#gem-bucket)" />
             <path d="M72 74 L72 90 M82 73 L82 91 M92 73 L92 91 M102 73 L102 91 M112 73 L112 91 M122 74 L122 90" fill="none" {...line(2)} opacity="0.3" />
             <circle cx="128" cy="82" r="6" fill={CREAM} {...line(2.5)} />
             <circle cx="126.5" cy="81" r="1" fill={INK} />
@@ -251,9 +345,9 @@ export function HoseGnome({ poseRef, className, style }) {
       <g transform={`translate(${shake.toFixed(2)} ${lift.toFixed(2)}) rotate(${tilt.toFixed(2)} 172 234)`}>
         <g transform="translate(72 46)">
           <Boots l={82 - kick} r={118 + kick} />
-          <path d={BODY} fill={SAND} {...line()} />
+          <path d={BODY} fill={CLAUDE} {...line()} />
           <path d={BANDS} fill="none" stroke={INK} strokeWidth="9" />
-          <path d={BANDS} fill="none" stroke={ORANGE} strokeWidth="5.5" />
+          <path d={BANDS} fill="none" stroke={SAND} strokeWidth="5.5" />
           <path d={BANDS} fill="none" stroke={CREAM} strokeWidth="1.6" />
           <path d="M84 140 L84 147 M116 140 L116 147" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />
           <HeadBase />
@@ -261,13 +355,15 @@ export function HoseGnome({ poseRef, className, style }) {
           <Beard />
           {open ? <OMouth /> : <GritMouth />}
           <MoustacheNose />
+          <Glasses />
+          <Tape />
           <g transform={open ? `translate(0 ${f1(-14 + Math.sin(t * 14) * 2)}) rotate(-8 100 90)` : undefined}>
             <path d={HELMET} transform="translate(4 4)" fill={INK} />
-            <path d={HELMET} fill={ORANGE} {...line()} />
+            <path d={HELMET} fill={CLAUDE} {...line()} />
             <path d="M100 37 L100 82" fill="none" {...line(2.6)} opacity="0.4" />
-            <path d="M134 84 Q152 88 158 98 Q154 104 146 100 Q140 94 132 92 Z" fill={ORANGE} {...line()} />
-            <path d="M56 88 Q100 74 144 88 Q148 96 138 96 Q100 84 62 96 Q52 94 56 88 Z" fill={ORANGE} {...line()} />
-            <path d="M88 46 L112 46 L110 66 Q100 74 90 66 Z" fill={CREAM} {...line(3)} />
+            <path d="M134 84 Q152 88 158 98 Q154 104 146 100 Q140 94 132 92 Z" fill={CLAUDE} {...line()} />
+            <path d="M56 88 Q100 74 144 88 Q148 96 138 96 Q100 84 62 96 Q52 94 56 88 Z" fill={CLAUDE} {...line()} />
+            <Badge helper="claude" fill={CLAUDE} x={100} y={60} />
           </g>
         </g>
       </g>
@@ -304,10 +400,10 @@ export function HoseGnome({ poseRef, className, style }) {
       )}
 
       <path d={armsD} fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={armsD} fill="none" stroke={SAND} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={armsD} fill="none" stroke={CLAUDE} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
       {[h1, h2].map(([x, y], i) => (
         <g key={i}>
-          <circle cx={f1(x)} cy={f1(y)} r="10.5" fill={ORANGE} stroke={INK} strokeWidth="3" />
+          <circle cx={f1(x)} cy={f1(y)} r="10.5" fill={CLAUDE} stroke={INK} strokeWidth="3" />
           <circle cx={f1(x)} cy={f1(y)} r="7.5" fill={INK} />
         </g>
       ))}
@@ -349,26 +445,26 @@ export function ChillGnome({ poseRef, className, style }) {
   const armsD = `M128 142 Q${f1((128 + H[0]) / 2 + 8)} ${f1((142 + H[1]) / 2 + 10)} ${f1(H[0])} ${f1(H[1])} M70 146 Q56 162 54 178`;
   const heartT = (t * 0.7) % 1;
   const hx = 176 + Math.sin(heartT * 7) * 4, hy = 70 - heartT * 40;
-  const HELMET = "M62 92 Q60 40 100 36 Q140 40 138 92 Q100 80 62 92 Z";
+  const HAT_PATH = "M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z";
   const BAND = "M68 158 Q100 167 132 158";
-  const glove = (x, y) => (<><circle cx={x} cy={y} r="10" fill={ORANGE} stroke={INK} strokeWidth="3" /><circle cx={x} cy={y} r="7" fill={INK} /></>);
+  const glove = (x, y) => (<><circle cx={x} cy={y} r="10" fill={CHATGPT} stroke={INK} strokeWidth="3" /><circle cx={x} cy={y} r="7" fill={INK} /></>);
   const brow = "M78 86 Q86 81 94 85 M106 85 Q114 81 122 86";
 
   return (
     <svg ref={rootRef} className={className} style={{ overflow: "visible", ...style }} viewBox="0 0 260 250" aria-hidden="true">
       <g transform={`translate(30 ${phew ? 0 : f1(Math.sin(t * 2) * 0.8)})`}>
         <path d={legs} fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={legs} fill="none" stroke={SAND} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={cuffs} fill="none" stroke={ORANGE} strokeWidth="9.5" />
-        <ellipse cx={f1(F1[0] - 4)} cy={f1(F1[1])} rx="14" ry="8" transform={`rotate(${f1(sw * 1.2)} ${f1(F1[0] - 4)} ${f1(F1[1])})`} fill={INK} stroke={ORANGE} strokeWidth="2.5" />
-        <ellipse cx={f1(F2[0] + 4)} cy={f1(F2[1])} rx="14" ry="8" transform={`rotate(${f1(-sw * 1.2)} ${f1(F2[0] + 4)} ${f1(F2[1])})`} fill={INK} stroke={ORANGE} strokeWidth="2.5" />
+        <path d={legs} fill="none" stroke={CHATGPT} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={cuffs} fill="none" stroke={CREAM} strokeWidth="9.5" />
+        <ellipse cx={f1(F1[0] - 4)} cy={f1(F1[1])} rx="14" ry="8" transform={`rotate(${f1(sw * 1.2)} ${f1(F1[0] - 4)} ${f1(F1[1])})`} fill={INK} stroke={CHATGPT} strokeWidth="2.5" />
+        <ellipse cx={f1(F2[0] + 4)} cy={f1(F2[1])} rx="14" ry="8" transform={`rotate(${f1(-sw * 1.2)} ${f1(F2[0] + 4)} ${f1(F2[1])})`} fill={INK} stroke={CHATGPT} strokeWidth="2.5" />
 
-        <path d="M66 152 Q62 182 84 182 L116 182 Q138 182 134 152 Q132 128 100 128 Q68 128 66 152 Z" fill={SAND} {...line()} />
+        <path d="M66 152 Q62 182 84 182 L116 182 Q138 182 134 152 Q132 128 100 128 Q68 128 66 152 Z" fill={CHATGPT} {...line()} />
         <path d={BAND} fill="none" stroke={INK} strokeWidth="9" />
-        <path d={BAND} fill="none" stroke={ORANGE} strokeWidth="5.5" />
+        <path d={BAND} fill="none" stroke={SAND} strokeWidth="5.5" />
         <path d={BAND} fill="none" stroke={CREAM} strokeWidth="1.6" />
-        <ellipse cx="82" cy="184" rx="15" ry="12" fill={SAND} {...line()} />
-        <ellipse cx="118" cy="184" rx="15" ry="12" fill={SAND} {...line()} />
+        <ellipse cx="82" cy="184" rx="15" ry="12" fill={CHATGPT} {...line()} />
+        <ellipse cx="118" cy="184" rx="15" ry="12" fill={CHATGPT} {...line()} />
         <path d="M74 181 Q82 176 90 181 M110 181 Q118 176 126 181" fill="none" {...line(2)} opacity="0.35" />
 
         <ellipse cx="64" cy="104" rx="8" ry="11" fill={SKIN} {...line()} />
@@ -388,13 +484,7 @@ export function ChillGnome({ poseRef, className, style }) {
           </>
         ) : (
           <>
-            <path d={brow} fill="none" {...line(3)} />
-            <ellipse cx="86" cy="100" rx="8.5" ry="10" fill="#FFFFFF" {...line(3)} />
-            <ellipse cx="114" cy="100" rx="8.5" ry="10" fill="#FFFFFF" {...line(3)} />
-            <circle cx="90" cy="100" r="5.5" fill={INK} />
-            <circle cx="118" cy="100" r="5.5" fill={INK} />
-            <circle cx="91.5" cy="97.5" r="2" fill="#FFFFFF" />
-            <circle cx="119.5" cy="97.5" r="2" fill="#FFFFFF" />
+            <Eyes helper="chatgpt" />
           </>
         )}
         <Beard />
@@ -403,15 +493,15 @@ export function ChillGnome({ poseRef, className, style }) {
             <path d="M90 131 Q100 142 110 131 Z" fill={INK} {...line(2.5)} />
             <path d="M104 134 Q126 126 136 132 Q130 142 106 140 Z" fill="#FF8A6B" {...line(2.4)} />
           </>
-        ) : <SmileMouth />}
+        ) : <Mouth helper="chatgpt" />}
         <MoustacheNose />
-        <g transform="translate(0 -10) rotate(-12 100 90)">
-          <path d={HELMET} transform="translate(4 4)" fill={INK} />
-          <path d={HELMET} fill={ORANGE} {...line()} />
-          <path d="M100 37 L100 82" fill="none" {...line(2.6)} opacity="0.4" />
-          <path d="M134 84 Q152 88 158 98 Q154 104 146 100 Q140 94 132 92 Z" fill={ORANGE} {...line()} />
-          <path d="M56 88 Q100 74 144 88 Q148 96 138 96 Q100 84 62 96 Q52 94 56 88 Z" fill={ORANGE} {...line()} />
-          <path d="M88 46 L112 46 L110 66 Q100 74 90 66 Z" fill={CREAM} {...line(3)} />
+        <Headphones />
+        <g transform="translate(0 -2) rotate(-7 100 90)">
+          <path d="M126 96 L156 60 L163 66 L133 102 Z" fill="#FFC940" {...line(3)} />
+          <path d={HAT_PATH} transform="translate(4 4)" fill={INK} />
+          <path d={HAT_PATH} fill={CHATGPT} {...line()} />
+          <rect x="60" y="72" width="80" height="20" rx="10" fill={CHATGPT} {...line()} />
+          <Badge helper="chatgpt" fill={CHATGPT} />
         </g>
 
         <g transform={`translate(${f1(-lk * 12)} ${f1(lk * 4)}) rotate(${f1(-lk * 10)} 158 154)`}>
@@ -428,7 +518,7 @@ export function ChillGnome({ poseRef, className, style }) {
         </g>
 
         <path d={armsD} fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
-        <path d={armsD} fill="none" stroke={SAND} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={armsD} fill="none" stroke={CHATGPT} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
         {glove(f1(H[0]), f1(H[1]))}
         {glove(54, 178)}
 
@@ -492,7 +582,7 @@ export function PeekGnome() {
       <div className="peek-window">
       <svg className="peek-head" viewBox="55 0 90 135">
         <HeadBase />
-        <path d="M76 87 Q85 82 93 87 M107 87 Q115 82 124 87" fill="none" {...line(3)} />
+        <path d="M76 89 Q85 88 93 82 M107 82 Q115 88 124 89" fill="none" {...line(3)} />
         <g className="peek-eyes">
           {[86, 114].map((x) => (
             <g key={x}>
@@ -505,15 +595,147 @@ export function PeekGnome() {
           ))}
         </g>
         <MoustacheNose />
-        <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
-        <rect x="60" y="72" width="80" height="18" rx="9" fill={ORANGE} {...line()} />
-        <path d="M74 74 L74 88 M87 73 L87 89 M100 73 L100 89 M113 73 L113 89 M126 74 L126 88" fill="none" {...line(2)} opacity="0.3" />
+        <Headphones />
+        <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={CHATGPT} {...line()} />
+        <rect x="60" y="72" width="80" height="18" rx="9" fill={CHATGPT} {...line()} />
+        <Badge helper="chatgpt" fill={CHATGPT} />
       </svg>
       </div>
       {/* mittens holding the rim */}
       <span className="peek-hand peek-hand--l" />
       <span className="peek-hand peek-hand--r" />
     </div>
+  );
+}
+
+/* Menu gnome: the painter. He walks backwards along a menu link, rolling the cream highlight on behind him.
+   The roller's middle is at x 24, which navbar2.css keeps on the edge of the paint. */
+export function MenuGnome() {
+  return (
+    <svg className="menu-gnome" viewBox="0 -6 200 198" aria-hidden="true">
+      <GemDefs id="gem-menu" />
+      <Boots />
+      <path d={BODY} fill="url(#gem-menu)" {...line()} />
+      <Arms d="M128 142 Q150 152 142 168" color={GEMINI} />
+      <Hand x={141} y={169} />
+      <HeadBase />
+      <Eyes helper="gemini" />
+      <Beard />
+      <Mouth helper="gemini" />
+      <MoustacheNose />
+      <Smudges />
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill="url(#gem-menu)" stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+      <rect x="60" y="72" width="80" height="20" rx="10" fill="url(#gem-menu)" {...line(4)} />
+      <Badge helper="gemini" fill="url(#gem-menu)" />
+      <g className="menu-gnome-roller">
+        <path d="M37 112 L48 112 L48 124 L66 152" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="11" y="76" width="27" height="72" rx="11" fill={CREAM} {...line(4)} />
+        <path d="M18 88 L18 134" fill="none" {...line(2.5)} opacity="0.25" />
+        <Arms d="M72 142 Q66 158 62 148" color={GEMINI} />
+        <Hand x={61} y={146} />
+      </g>
+    </svg>
+  );
+}
+
+/* AI helper gnomes: the same gnome, dressed in each helper's brand colour with its logo on the hat.
+   Claude has glasses and a laptop, ChatGPT a notepad and pencil, Gemini a palette and brush. */
+const DRESS = {
+  claude: { cloth: "#D97757", mark: "#D97757" },
+  chatgpt: { cloth: "#5F9683", mark: "#5F9683" },
+  gemini: { cloth: "url(#ai-gemini)", mark: "url(#ai-gemini)", sleeve: "#8D8DB8" },
+};
+const Sleeve = ({ d, color }) => (
+  <>
+    <path d={d} fill="none" stroke={INK} strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
+    <path d={d} fill="none" stroke={color} strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
+  </>
+);
+
+export function AiGnome({ helper }) {
+  const c = DRESS[helper] || DRESS.claude;
+  const sleeve = c.sleeve || c.cloth;
+  return (
+    <svg className={`ai-gnome ai-gnome--${helper}`} viewBox="10 -6 180 198" aria-hidden="true">
+      {helper === "gemini" && (
+        <defs>
+          <linearGradient id="ai-gemini" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#7F96C4" /><stop offset="0.55" stopColor="#9A8AB5" /><stop offset="1" stopColor="#BF8B91" />
+          </linearGradient>
+        </defs>
+      )}
+      <Boots />
+      <path d={BODY} fill={c.cloth} {...line()} />
+      <HeadBase />
+      <Eyes helper={helper} />
+      <Beard />
+      <Mouth helper={helper} />
+      <MoustacheNose />
+      {helper === "gemini" && <Smudges />}
+      {helper === "claude" && <><Glasses /><Tape /></>}
+      {helper === "chatgpt" && <Headphones />}
+      <g transform={helper === "gemini" ? "rotate(11 100 84)" : undefined}>
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={c.cloth} stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+      <rect x="60" y="72" width="80" height="18" rx="9" fill={c.cloth} {...line(4)} />
+      <circle cx="101" cy="51" r="18" fill={CREAM} {...line(3)} />
+      <path d={LOGOS[helper] || LOGOS.claude} fill={c.mark} transform="translate(89 39)" />
+      {helper === "gemini" && <path d="M113 64 q10 -5 13 3 q-3 2 -5 1 q1 9 -3 8 q-3 -1 -1 -7 q-5 0 -4 -5z" fill="#FFC940" />}
+      </g>
+
+      {helper === "claude" && (
+        <>
+          <Sleeve d="M72 142 Q50 156 66 168" color={sleeve} />
+          <Sleeve d="M128 142 Q150 156 134 168" color={sleeve} />
+          <rect x="68" y="146" width="64" height="38" rx="5" fill="#2B2B2B" {...line()} />
+          <path d="M90 158 L82 165 L90 172 M110 158 L118 165 L110 172 M104 156 L96 174" fill="none" stroke={CREAM} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="60" y="182" width="80" height="7" rx="3.5" fill={SAND} {...line(3)} />
+          <g className="ai-type"><Hand x={66} y={170} /></g>
+          <g className="ai-type ai-type--2"><Hand x={134} y={170} /></g>
+        </>
+      )}
+      {helper === "chatgpt" && (
+        <>
+          <Sleeve d="M72 142 Q50 154 52 160" color={sleeve} />
+          <g transform="rotate(-8 50 150)">
+            <rect x="26" y="126" width="44" height="54" rx="4" fill="#FFFFFF" {...line()} />
+            <path d="M34 140 H62 M34 150 H62 M34 160 H52" fill="none" {...line(2.5)} />
+          </g>
+          <Hand x={56} y={172} />
+          <g className="ai-tool">
+            <Sleeve d="M128 142 Q156 150 160 128" color={sleeve} />
+            <path d="M150 146 L176 96 L188 102 L162 152 L149 160 Z" fill="#FFC940" {...line(3)} />
+            <path d="M150 146 L149 160 L162 152 Z" fill={SKIN} {...line(3)} />
+            <path d="M176 96 L180 89 Q186 86 190 90 Q193 93 192 95 L188 102 Z" fill="#F2B094" {...line(3)} />
+            <Hand x={161} y={130} />
+          </g>
+        </>
+      )}
+      {helper === "gemini" && (
+        <>
+          <Sleeve d="M72 142 Q52 156 56 162" color={sleeve} />
+          <path d="M20 158 Q20 134 48 134 Q78 136 76 158 Q74 172 62 168 Q50 166 54 178 Q52 186 38 182 Q20 176 20 158 Z" fill={SAND} {...line()} />
+          {[[34, 150, "#7F96C4"], [48, 144, "#BF8B91"], [63, 150, "#9A8AB5"], [34, 168, "#FFC940"]].map(([x, y, fill]) => <circle key={fill} cx={x} cy={y} r="5.5" fill={fill} {...line(2)} />)}
+          <Hand x={60} y={167} />
+          <g className="ai-tool">
+            <Sleeve d="M128 142 Q156 150 160 128" color={sleeve} />
+            <path d="M154 144 L174 100" fill="none" stroke={INK} strokeWidth="9" strokeLinecap="round" />
+            <path d="M154 144 L174 100" fill="none" stroke="#C98A4B" strokeWidth="4.5" strokeLinecap="round" />
+            <path d="M170 101 Q168 84 186 74 Q188 92 179 105 Z" fill="url(#ai-gemini)" {...line(3)} />
+            <path d="M186 92 q6 9 0 12 q-6 -3 0 -12z" fill="#BF8B91" {...line(2)} />
+            <Hand x={161} y={130} />
+          </g>
+          {/* he's knocked the paint pot over, again */}
+          <path d="M150 190 q-16 2 -14 -6 q12 -6 24 -3 l12 9 q-10 4 -22 0z" fill="#BF8B91" {...line(2.5)} />
+          <g transform="rotate(72 170 178)">
+            <rect x="160" y="166" width="20" height="24" rx="3" fill={SAND} {...line(3)} />
+            <path d="M160 172 h20" fill="none" {...line(2)} />
+            <ellipse cx="170" cy="166" rx="10" ry="3.5" fill="#BF8B91" {...line(2.5)} />
+          </g>
+          <circle cx="46" cy="188" r="4" fill="#8D8DB8" /><circle cx="58" cy="190" r="2.5" fill="#8D8DB8" />
+          <path d="M28 108 l-9 -5 M32 96 l-5 -9" fill="none" {...line(3)} />
+        </>
+      )}
+    </svg>
   );
 }
 
@@ -536,19 +758,21 @@ export function RopeGnome({ className }) {
       {/* drawn facing right, then flipped: he hangs on the right of the rope */}
       <g transform="translate(160 0) scale(-1 1)">
         <g transform="translate(-20 -10)">
-          <path d={BODY} fill="#2B2B2B" {...line()} />
+          <path d={BODY} fill={CLAUDE} {...line()} />
           {/* short legs: both boots clamped on the rope */}
           <g transform="rotate(-24 128 170)"><ellipse cx="128" cy="170" rx="15" ry="8" fill={INK} {...line(3)} /></g>
           <g transform="rotate(-14 130 186)"><ellipse cx="128" cy="186" rx="15" ry="8" fill={INK} {...line(3)} /></g>
           <HeadBase />
-          <HappyEyes />
+          <Eyes helper="claude" />
           <Beard />
-          <SmileMouth />
+          <Mouth helper="claude" />
           <MoustacheNose />
-          <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
-          <rect x="60" y="72" width="80" height="20" rx="10" fill={ORANGE} {...line()} />
-          <path d="M72 74 L72 90 M82 73 L82 91 M92 73 L92 91 M102 73 L102 91 M112 73 L112 91 M122 74 L122 90" fill="none" {...line(2)} opacity="0.3" />
-          <Arms d="M126 140 Q158 126 136 100 M76 142 Q96 176 128 152" />
+          <Glasses />
+          <Tape />
+          <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={CLAUDE} {...line()} />
+          <rect x="60" y="72" width="80" height="20" rx="10" fill={CLAUDE} {...line()} />
+          <Badge helper="claude" fill={CLAUDE} flip />
+          <Arms d="M126 140 Q158 126 136 100 M76 142 Q96 176 128 152" color={CLAUDE} />
           <Hand x={133} y={97} />
           <Hand x={133} y={149} />
           {/* he's on the move */}
@@ -557,5 +781,134 @@ export function RopeGnome({ className }) {
       </g>
     </svg>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Contact page scene: the crew is building the form as a billboard. Claude is up a ladder tightening it,
+   ChatGPT sits on top taking notes, Gemini swings on ropes painting its edge. Moved by contact-page.css.
+------------------------------------------------------------------------------------------------ */
+// The scene's hands move from a still shoulder: the arm's path is animated and the tool moves in step with it.
+// (SMIL, because it can reshape a path in every browser; it's paused for people who prefer less motion.)
+const useStill = () => {
+  const ref = useRef(null);
+  useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) ref.current?.pauseAnimations(); }, []);
+  return ref;
+};
+const LOOP = { repeatCount: "indefinite", keyTimes: "0;0.5;1" };
+const MovingArm = ({ from, to, color, dur }) => {
+  const anim = <animate attributeName="d" values={`${from};${to};${from}`} dur={dur} {...LOOP} />;
+  const base = { d: from, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" };
+  return (
+    <>
+      <path {...base} stroke={INK} strokeWidth="15">{anim}</path>
+      <path {...base} stroke={CREAM} strokeWidth="9.5">{anim}</path>
+      <path {...base} stroke={color} strokeWidth="9.5" strokeLinecap="butt" strokeDasharray="4 6">{anim}</path>
+    </>
+  );
+};
+const SceneHead = ({ helper, fill, tilt }) => (
+  <>
+    <HeadBase />
+    <Eyes helper={helper} />
+    <Beard />
+    <Mouth helper={helper} />
+    <MoustacheNose />
+    {helper === "claude" && <><Glasses /><Tape /></>}
+    {helper === "gemini" && <Smudges />}
+    {helper === "chatgpt" && <Headphones />}
+    <g transform={tilt ? "rotate(11 100 84)" : undefined}>
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={fill} stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+      <rect x="60" y="72" width="80" height="18" rx="9" fill={fill} {...line(4)} />
+      <Badge helper={helper} fill={fill} />
+    </g>
+  </>
+);
+const Stick = ({ d, color, w = 7 }) => (
+  <>
+    <path d={d} fill="none" stroke={INK} strokeWidth={w + 5} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+  </>
+);
+const WOOD = "#E6AE62";
+const RUNGS = [380, 342, 304, 266, 228, 190, 152, 114, 76].map((y) => { const x = 30 + ((400 - y) * 80) / 340; return `M${x.toFixed(1)} ${y} h55`; }).join(" ");
+
+export function SceneClaude() {
+  const ref = useStill();
+  return (
+    <svg ref={ref} className="sc-svg" viewBox="0 0 200 400" aria-hidden="true">
+      <Stick d={RUNGS} color={WOOD} w={5} />
+      <Stick d="M30 400 L110 60 M85 400 L165 60" color={WOOD} />
+      <g transform="translate(4 111) scale(0.85)">
+        <Boots />
+        <path d={BODY} fill={CLAUDE} {...line()} />
+        <Arms d="M72 142 Q54 156 70 170" color={CLAUDE} />
+        <Hand x={72} y={171} />
+        <SceneHead helper="claude" fill={CLAUDE} />
+        <MovingArm from="M128 142 Q162 146 177 122" to="M128 142 Q160 138 172 112" color={CLAUDE} dur="1.2s" />
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0 205 102;18 205 102;0 205 102" dur="1.2s" {...LOOP} />
+          <Stick d="M172 128 L196 106" color="#C9CDD3" w={8} />
+          <path d="M194 98 a12 12 0 1 0 12 13 l-8 -1 -3 -5 z" fill="#C9CDD3" {...line(3)} />
+          <Hand x={177} y={122} />
+        </g>
+      </g>
+      <circle cx="180" cy="197" r="7" fill="#C9CDD3" {...line(3)} />
+      <path className="sc-spark" d="M184 180 l5 -12 M192 188 l12 -7 M194 201 l13 2" fill="none" stroke={ORANGE} strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SceneChatgpt() {
+  const ref = useStill();
+  return (
+    <svg ref={ref} className="sc-svg" viewBox="10 -6 180 230" aria-hidden="true">
+      {[84, 116].map((x, i) => (
+        <g key={x} className={`sc-leg sc-leg--${i}`}>
+          <Stick d={`M${x} 172 L${x} 196`} color={CHATGPT} w={11} />
+          <ellipse cx={x} cy="202" rx="15" ry="8" fill={INK} {...line(3)} />
+        </g>
+      ))}
+      <path d={BODY} fill={CHATGPT} {...line()} />
+      <SceneHead helper="chatgpt" fill={CHATGPT} />
+      <Arms d="M72 142 Q48 160 68 168" color={CHATGPT} />
+      <g transform="rotate(-6 92 164)">
+        <rect x="66" y="146" width="52" height="40" rx="4" fill="#FFFFFF" {...line(3)} />
+        <path d="M74 156 h36 M74 165 h36 M74 174 h22" fill="none" {...line(2.2)} />
+      </g>
+      <Hand x={68} y={170} />
+      <MovingArm from="M128 142 Q148 166 122 172" to="M128 142 Q146 169 115 172" color={CHATGPT} dur="0.6s" />
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;-7 0;0 0" dur="0.6s" {...LOOP} />
+        <Stick d="M104 178 L140 146" color="#FFC940" w={6} />
+        <Hand x={121} y={171} />
+      </g>
+    </svg>
+  );
+}
+
+export function SceneGemini() {
+  const ref = useStill();
+  return (
+    <svg ref={ref} className="sc-svg" viewBox="0 0 220 300" aria-hidden="true">
+      <GemDefs id="gem-scene" />
+      <Stick d="M52 -120 L52 224 M192 -120 L192 224" color={WOOD} w={4} />
+      <g transform="translate(35 71) scale(0.85)">
+        <path d={BODY} fill="url(#gem-scene)" {...line()} />
+        <SceneHead helper="gemini" fill="url(#gem-scene)" tilt />
+        <Arms d="M128 142 Q160 156 182 128" color={GEMINI} />
+        <Hand x={184} y={126} />
+      </g>
+      <rect x="40" y="220" width="166" height="13" rx="6" fill={WOOD} {...line(3)} />
+      {[100, 140].map((x) => <ellipse key={x} cx={x} cy="243" rx="13" ry="7.5" fill={INK} {...line(3)} />)}
+      <g transform="translate(35 71) scale(0.85)"><MovingArm from="M72 142 Q34 150 14 112" to="M72 142 Q36 176 14 147" color={GEMINI} dur="1.8s" /></g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 -15;0 15;0 -15" dur="1.8s" {...LOOP} />
+        <Stick d="M47 180 L30 166 L30 150" color="#C9CDD3" w={4} />
+        <rect x="18" y="104" width="24" height="56" rx="9" fill={ORANGE} {...line(3.5)} />
+        <circle cx="47" cy="181" r="7" fill={SKIN} {...line(2.5)} />
+      </g>
+      {[0, 1, 2].map((i) => <circle key={i} className={`sc-drip sc-drip--${i}`} cx={26 + i * 7} cy="166" r={4 - i} fill={ORANGE} />)}
+    </svg>
   );
 }
