@@ -540,6 +540,8 @@ export function RopeGnome({ className }) {
   const rope = "M116 -3000 L116 3000";
   return (
     <svg className={className} viewBox="0 0 160 230">
+      {/* drawn facing right, then flipped: he hangs on the right of the rope */}
+      <g transform="translate(160 0) scale(-1 1)">
       {/* far leg, behind the rope */}
       <Leg d="M78 166 Q126 146 136 168 L124 190" />
       <Boot x={121} y={196} r={14} />
@@ -570,6 +572,7 @@ export function RopeGnome({ className }) {
       <Hand x={116} y={119} />
       {/* he's on the move */}
       <path d="M26 146 Q22 158 28 168 M14 152 Q10 160 14 168" fill="none" {...line(3)} />
+      </g>
     </svg>
   );
 }
