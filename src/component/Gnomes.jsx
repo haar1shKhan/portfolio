@@ -517,22 +517,9 @@ export function PeekGnome() {
   );
 }
 
-/* Rope gnome for the page transition: a still drawing (no clock, no listeners), side-on, gripping the rope with
-   both hands and wrapping his legs round it. Rope and gnome are two layers with the same box, so PageTransition can
+/* Rope gnome for the page transition: a still drawing (no clock, no listeners), gripping the rope with both hands
+   and boots. Same head, body and boots as the other gnomes. Rope and gnome are two layers with the same box, so PageTransition can
    drop the rope first and send him down it afterwards. The rope's end sits at the top of the box. */
-const Leg = ({ d }) => (
-  <>
-    <path d={d} fill="none" stroke={INK} strokeWidth="25" strokeLinecap="round" strokeLinejoin="round" />
-    <path d={d} fill="none" stroke="#2B2B2B" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
-  </>
-);
-const Boot = ({ x, y, r }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r})`}>
-    <path d="M-10 -12 L8 -12 L9 0 Q24 1 23 10 Q22 15 14 15 L-10 15 Z" fill="#7A4A24" {...line(3.5)} />
-    <path d="M-10 -5 L8 -5" {...line(2.5)} />
-  </g>
-);
-
 // the twist: one short slanted stroke every few units, all in a single path
 const TWIST = Array.from({ length: 250 }, (_, i) => `M44 ${-i * 12}l8 -9`).join("");
 
@@ -548,33 +535,25 @@ export function RopeGnome({ className }) {
     <svg className={className} viewBox="0 0 160 230">
       {/* drawn facing right, then flipped: he hangs on the right of the rope */}
       <g transform="translate(160 0) scale(-1 1)">
-      {/* far leg */}
-      <Leg d="M78 166 Q126 146 136 168 L124 190" />
-      <Boot x={121} y={196} r={14} />
-      {/* reaching arm, behind the head */}
-      <Arms d="M84 126 Q140 104 118 48" />
-      {/* coat and belt */}
-      <path d="M58 112 Q36 144 40 180 Q66 198 104 178 Q116 142 96 114 Z" fill="#2B2B2B" {...line()} />
-      <path d="M43 160 Q74 170 108 154" fill="none" stroke={ORANGE} strokeWidth="9" />
-      <rect x="86" y="154" width="15" height="14" rx="3" transform="rotate(-14 93 161)" fill="#E6AE62" {...line(2.5)} />
-      {/* head, tipped toward the rope */}
-      <g transform="translate(70 76) rotate(12) scale(0.9) translate(-100 -104)">
-        <HeadBase />
-        <path d="M76 101 Q86 92 95 100 M105 100 Q114 92 124 101" fill="none" {...line(3.5)} />
-        <Beard />
-        <SmileMouth />
-        <MoustacheNose />
-        <path d="M66 80 Q58 46 72 28 Q82 14 52 10 Q92 -6 112 24 Q134 46 134 80 Z" fill={ORANGE} {...line()} />
-        <rect x="60" y="72" width="80" height="18" rx="9" fill={ORANGE} {...line()} />
-      </g>
-      <Hand x={117} y={46} />
-      {/* near leg and arm, wrapped round the rope */}
-      <Leg d="M62 176 Q104 176 122 190 L104 208" />
-      <Boot x={101} y={214} r={20} />
-      <Arms d="M62 130 Q66 162 112 122" />
-      <Hand x={116} y={119} />
-      {/* he's on the move */}
-      <path d="M26 146 Q22 158 28 168 M14 152 Q10 160 14 168" fill="none" {...line(3)} />
+        <g transform="translate(-20 -10)">
+          <path d={BODY} fill="#2B2B2B" {...line()} />
+          {/* short legs: both boots clamped on the rope */}
+          <g transform="rotate(-24 128 170)"><ellipse cx="128" cy="170" rx="15" ry="8" fill={INK} {...line(3)} /></g>
+          <g transform="rotate(-14 130 186)"><ellipse cx="128" cy="186" rx="15" ry="8" fill={INK} {...line(3)} /></g>
+          <HeadBase />
+          <HappyEyes />
+          <Beard />
+          <SmileMouth />
+          <MoustacheNose />
+          <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
+          <rect x="60" y="72" width="80" height="20" rx="10" fill={ORANGE} {...line()} />
+          <path d="M72 74 L72 90 M82 73 L82 91 M92 73 L92 91 M102 73 L102 91 M112 73 L112 91 M122 74 L122 90" fill="none" {...line(2)} opacity="0.3" />
+          <Arms d="M126 140 Q158 126 136 100 M76 142 Q96 176 128 152" />
+          <Hand x={133} y={97} />
+          <Hand x={133} y={149} />
+          {/* he's on the move */}
+          <path d="M54 146 Q50 158 56 168 M42 152 Q38 160 42 168" fill="none" {...line(3)} />
+        </g>
       </g>
     </svg>
     </>
