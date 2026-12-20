@@ -10,7 +10,7 @@ export default function FeedbackForm({ token, expiresAt, serverNow, defaults, in
   const end = new Date(expiresAt).getTime();
   const [left, setLeft] = useState(end - serverNow);
   const skew = useRef(0);
-  const [v, setV] = useState({ name: defaults.name, role: "", company: "", companyUrl: "", quote: "" });
+  const [v, setV] = useState({ name: defaults.name, role: defaults.role, company: defaults.company, companyUrl: "", quote: "" });
   const [state, action, pending] = useActionState(submitFeedback.bind(null, token), null);
 
   // Count down with the server's clock, so a wrong clock on the visitor's device doesn't change the time left.

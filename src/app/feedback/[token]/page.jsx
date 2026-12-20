@@ -24,18 +24,19 @@ export default async function FeedbackPage({ params }) {
   const status = linkStatus(link);
   const project = link.projectSlug ? projects.find((p) => p.slug === link.projectSlug) : null;
   const firstName = (link.clientName || "").split(" ")[0];
+  const prefilled = Boolean(link.clientName || link.clientRole || link.clientCompany);
 
   return (
     <main className="fb">
       <div className="fb-card">
         <img className="fb-logo" src="/logo/hk-sticker-light.png" alt={settings.site.name} width="760" height="620" />
         {status === "active" && (
-          <FeedbackForm token={token} expiresAt={link.expiresAt} serverNow={serverTime()} defaults={{ name: link.clientName || "" }}
+          <FeedbackForm token={token} expiresAt={link.expiresAt} serverNow={serverTime()} defaults={{ name: link.clientName || "", role: link.clientRole || "", company: link.clientCompany || "" }}
             intro={<>
               <span className="fb-eyebrow">Feedback</span>
               <h1>{firstName ? <>Hey {firstName}, how did it <em>go</em>?</> : <>How did it <em>go</em>?</>}</h1>
               <p className="fb-lead">
-                A few honest words about working together{project ? <> on <b>{project.title}</b></> : null}. I may share them on my website, so add your role and company if you&apos;re happy to.
+                A few honest words about working together{project ? <> on <b>{project.title}</b></> : null}. I may share them on my website, {prefilled ? <>so I&apos;ve filled in your details below. Please fix anything that&apos;s wrong.</> : <>so add your role and company if you&apos;re happy to.</>}
               </p>
             </>} />
         )}

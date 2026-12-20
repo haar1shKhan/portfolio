@@ -45,6 +45,8 @@ export async function createFeedbackLink(input) {
     if (clientEmail && !EMAIL_RE.test(clientEmail)) return { error: "That email address doesn't look right." };
     const link = {
       clientName: str(input?.clientName, 120),
+      clientRole: str(input?.clientRole, 80),
+      clientCompany: str(input?.clientCompany, 80),
       clientEmail,
       projectSlug: str(input?.projectSlug, 120),
       minutes,

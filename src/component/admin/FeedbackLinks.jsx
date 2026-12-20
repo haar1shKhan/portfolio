@@ -82,6 +82,7 @@ export default function FeedbackLinks({ initialLinks, defaultMinutes: initialDef
                 <tr key={l.token}>
                   <td>
                     <b>{l.clientName || "No name"}</b>
+                    {(l.clientRole || l.clientCompany) && <div>{[l.clientRole, l.clientCompany].filter(Boolean).join(", ")}</div>}
                     <div className="adm-mono">{l.clientEmail || "No email"}{l.emailedAt ? " · emailed" : ""}</div>
                   </td>
                   <td>
@@ -159,7 +160,7 @@ function Modal({ title, onClose, children }) {
 }
 
 function CreateLink({ defaultMinutes, smtpReady, projects, url, onClose, onCreated }) {
-  const [f, setF] = useState({ clientName: "", clientEmail: "", projectSlug: "", minutes: defaultMinutes, sendEmail: smtpReady });
+  const [f, setF] = useState({ clientName: "", clientRole: "", clientCompany: "", clientEmail: "", projectSlug: "", minutes: defaultMinutes, sendEmail: smtpReady });
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -205,6 +206,11 @@ function CreateLink({ defaultMinutes, smtpReady, projects, url, onClose, onCreat
           <div className="adm-field"><label htmlFor="fl-name">Client name</label><input id="fl-name" className="adm-input" value={f.clientName} onChange={set("clientName")} autoFocus /></div>
           <div className="adm-field"><label htmlFor="fl-email">Client email <span className="adm-count">optional</span></label><input id="fl-email" type="email" className="adm-input" value={f.clientEmail} onChange={set("clientEmail")} /></div>
         </div>
+        <div className="adm-row2">
+          <div className="adm-field"><label htmlFor="fl-role">Position <span className="adm-count">optional</span></label><input id="fl-role" className="adm-input" maxLength={80} value={f.clientRole} onChange={set("clientRole")} placeholder="Founder" /></div>
+          <div className="adm-field"><label htmlFor="fl-company">Company <span className="adm-count">optional</span></label><input id="fl-company" className="adm-input" maxLength={80} value={f.clientCompany} onChange={set("clientCompany")} /></div>
+        </div>
+        <span className="adm-help">Name, position and company appear on the link&apos;s preview picture and are filled into the form. The client can correct them.</span>
         <div className="adm-field">
           <label htmlFor="fl-project">Project <span className="adm-count">optional</span></label>
           <select id="fl-project" className="adm-select" value={f.projectSlug} onChange={set("projectSlug")}>

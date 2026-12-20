@@ -15,7 +15,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const p = (await getContent()).getProject((await params).slug);
   if (!p) return {};
-  return seoMetadata({ seo: p.seo, title: p.title, description: p.summary, image: p.image });
+  // The share picture comes from opengraph-image.jsx (it uses the SEO image when one is set), so none is given here.
+  return seoMetadata({ seo: { ...p.seo, image: "" }, title: p.title, description: p.summary });
 }
 
 export default async function ProjectPage({ params }) {

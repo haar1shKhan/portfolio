@@ -14,6 +14,7 @@ import TestimonialsSection from "../TestimonialsSection";
 import TestimonialWall from "../TestimonialWall";
 import { HOME_TESTIMONIALS, VIEW_ALL_AFTER } from "../../lib/cms/limits";
 import Contact from "../Contact2";
+import AiCrew from "../AiCrew";
 import ProjectsExplorer from "../ProjectsExplorer";
 import { Accent } from "../../lib/cms/accent";
 import { SECTION_TYPES } from "../../lib/cms/sections";
@@ -209,6 +210,7 @@ export function renderSection(section, content, ctx = {}) {
     case "steps": return <Steps key={key} d={d} />;
     case "timeline": return <Timeline key={key} d={d} />;
     case "faq": return <Faq key={key} d={d} />;
+    case "aiCrew": return <AiCrew key={key} d={d} />;
     case "image": return d.src ? <img key={key} className="pg-image" src={d.src} alt={d.alt || ""} /> : null;
     case "serviceIndex": return <ServiceIndex key={key} d={d} services={content.services} />;
     case "projectCards": return <RelatedProjects key={key} projects={pickProjects(d, content, ctx)} heading={d.heading} />;
