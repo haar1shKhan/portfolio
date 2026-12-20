@@ -239,7 +239,8 @@
 .peek-hand--l { left: -0.45rem; }
 .peek-hand--r { right: -0.45rem; }
 .peek-pupil { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 0.12s ease-out; }
-.peek-eyes { transform-origin: 100px 100px; animation: peek-blink 4.5s infinite; }
+.peek-eyes { transform-origin: 100px 100px; }
+.navbar.is-scrolled .peek-eyes { animation: peek-blink 4.5s infinite; }
 @keyframes peek-blink { 0%, 93%, 97%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.12); } }
 
 .navbar.is-scrolled .peek { visibility: visible; }
@@ -250,4 +251,4 @@
 .navbar.is-scrolled .peek[data-duck] .peek-head { transform: translateY(68%); transition-delay: 0s; transition-duration: 0.2s; }
 @media (max-width: 640px) { .peek { left: 37%; } }
 @media (max-width: 359px) { .peek { display: none; } }
-@media (prefers-reduced-motion: reduce) { .peek-head, .peek-hand, .peek-pupil { transition: none; } .peek-eyes { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .peek-head, .peek-hand, .peek-pupil { transition: none; } .navbar.is-scrolled .peek-eyes { animation: none; } }

@@ -469,17 +469,22 @@ export function HoseStub({ fed, className, style }) {
 export function PeekGnome() {
   const ref = useRef(null);
   useEffect(() => {
-    const el = ref.current;
-    const onMove = (e) => {
+    const el = ref.current, bar = el.closest(".navbar");
+    if (!matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    let raf = 0, x = 0, y = 0;
+    const look = () => {
+      raf = 0;
+      if (!bar.classList.contains("is-scrolled")) return;
       const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.7);
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.7);
       const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60);
       el.style.setProperty("--lx", `${f1((dx / d) * 4.5 * k)}px`);
       el.style.setProperty("--ly", `${f1((dy / d) * 4.5 * k)}px`);
       el.toggleAttribute("data-duck", d < 75);
     };
+    const onMove = (e) => { x = e.clientX; y = e.clientY; raf ||= requestAnimationFrame(look); };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    return () => { window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
   }, []);
 
   return (
@@ -509,5 +514,27 @@ export function PeekGnome() {
       <span className="peek-hand peek-hand--l" />
       <span className="peek-hand peek-hand--r" />
     </div>
+  );
+}
+
+/* Curtain gnome: a still drawing (no clock, no listeners). PageTransition only moves it. */
+export function PushGnome({ className }) {
+  return (
+    <svg className={className} viewBox="30 0 140 194">
+      <Boots l={74} r={126} />
+      <path d={BODY} fill="#2B2B2B" {...line()} />
+      <Arms d="M72 140 Q50 140 46 168 M128 140 Q150 140 154 168" />
+      <Hand x={46} y={171} />
+      <Hand x={154} y={171} />
+      <HeadBase />
+      <StrainEyes />
+      <Beard />
+      <GritMouth />
+      <MoustacheNose />
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" transform="translate(4 4)" fill={INK} />
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
+      <rect x="60" y="72" width="80" height="20" rx="10" transform="translate(4 4)" fill={INK} />
+      <rect x="60" y="72" width="80" height="20" rx="10" fill={CREAM} {...line()} />
+    </svg>
   );
 }
