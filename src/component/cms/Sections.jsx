@@ -11,6 +11,8 @@ import ProjectsSection from "../ProjectsSection";
 import ProcessSection from "../ProcessSection";
 import CaseStudiesSection from "../CaseStudiesSection";
 import TestimonialsSection from "../TestimonialsSection";
+import TestimonialWall from "../TestimonialWall";
+import { HOME_TESTIMONIALS, VIEW_ALL_AFTER } from "../../lib/cms/limits";
 import Contact from "../Contact2";
 import ProjectsExplorer from "../ProjectsExplorer";
 import { Accent } from "../../lib/cms/accent";
@@ -189,8 +191,13 @@ export function renderSection(section, content, ctx = {}) {
     }
     case "testimonials":
       return content.testimonials.length ? (
-        <TestimonialsSection key={key} data={d} items={content.testimonials} projects={content.projects.map(({ slug, title }) => ({ slug, title }))} />
+        <TestimonialsSection key={key} data={d} items={content.testimonials.slice(0, HOME_TESTIMONIALS)}
+          moreHref={content.testimonials.length > VIEW_ALL_AFTER && content.getPage("testimonials") ? "/testimonials" : null}
+          projects={content.projects.map(({ slug, title }) => ({ slug, title }))} />
       ) : null;
+    case "testimonialWall":
+      return <TestimonialWall key={key} items={content.testimonials} emptyText={d.emptyText}
+        projects={content.projects.map(({ slug, title }) => ({ slug, title }))} />;
     case "contact":
       return <Contact key={key} />;
     case "projectsExplorer":

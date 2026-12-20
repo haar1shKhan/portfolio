@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
+import { swapImages } from "../img";
 import { draftMode } from "next/headers";
 import { hasDb, readAllDocs } from "./db";
 import { seedDocs, seedSettings } from "./seed";
@@ -46,10 +47,17 @@ async function isPreview() {
 }
 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+let builtIns;
+const builtInPages = () => (builtIns ??= seedDocs().filter((d) => d.kind === "page" && d.data.system));
+
+// Development samples: items saved as drafts with `devSample: true` count as published while the site runs with
+// `next dev` on your computer, and stay hidden on every deployed site (preview and production share the database
+// with development, so a real "published" would go live).
+const DEV = process.env.NODE_ENV !== "production";
 
 function buildView(docs, preview) {
   const of = (kind) => docs.filter((d) => d.kind === kind).map((d) => ({ ...d.data, _id: d.id, _updatedAt: d.updatedAt }));
-  const visible = (x) => preview || x.status === "published";
+  const visible = (x) => preview || x.status === "published" || (DEV && x.devSample === true);
   const list = (kind) => of(kind).filter(visible).sort(byOrder);
 
   const saved = docs.find((d) => d.kind === "settings")?.data;
@@ -58,7 +66,9 @@ function buildView(docs, preview) {
     ? { site: { ...base.site, ...saved.site }, footer: { ...base.footer, ...saved.footer }, contact: { ...base.contact, ...saved.contact }, seo: { ...base.seo, ...saved.seo } }
     : base;
 
+  // Built-in pages the database doesn't have yet (added to the site after it was seeded) come from the defaults.
   const pages = of("page");
+  for (const d of builtInPages()) if (!pages.some((p) => p.slug === d.data.slug)) pages.push({ ...d.data, _id: d.id });
   const projects = list("project");
   const services = list("service");
   const caseStudies = list("caseStudy");
@@ -82,7 +92,8 @@ function buildView(docs, preview) {
 export const getContent = cache(async () => {
   const preview = await isPreview();
   const docs = preview ? await loadDocs() : await cachedDocs();
-  return buildView(docs, preview);
+  // serve the lighter WebP copies of large images (the saved addresses don't change)
+  return swapImages(buildView(docs, preview));
 });
 
 // Values the client components (navbar, footer, contact card, social icons) need on every page.

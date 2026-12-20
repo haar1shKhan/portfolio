@@ -1,4 +1,5 @@
 import LoaderGate from "../../component/LoaderGate";
+import PageTransition from "../../component/PageTransition";
 import CustomCursor from "../../component/CustomCursor";
 import PreviewBar from "../../component/cms/PreviewBar";
 import { SiteContentProvider } from "../../component/SiteContent";
@@ -10,6 +11,7 @@ export default async function SiteLayout({ children }) {
   return (
     <SiteContentProvider value={globalsFor(content)}>
       <LoaderGate />
+      <PageTransition />
       <CustomCursor />
       {children}
       {content.preview && <PreviewBar />}

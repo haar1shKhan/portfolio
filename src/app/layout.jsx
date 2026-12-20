@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { getContent } from "../lib/cms/content";
+import { original } from "../lib/img";
 import "./globals.css";
 import "../styles/buttons.css";
 import "../styles/gutter.css";
@@ -27,7 +28,7 @@ export async function generateMetadata() {
     metadataBase,
     title: { default: seo.defaultTitle, template: seo.titleTemplate || "%s" },
     description: seo.description,
-    ...(seo.image ? { openGraph: { images: [seo.image] } } : {}),
+    ...(seo.image ? { openGraph: { images: [original(seo.image)] } } : {}),
   };
 }
 

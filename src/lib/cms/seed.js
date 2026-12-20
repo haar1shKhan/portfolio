@@ -136,6 +136,18 @@ function caseStudiesPageDoc() {
   };
 }
 
+function testimonialsPageDoc() {
+  return {
+    id: "testimonials", slug: "testimonials", title: "Testimonials", status: "published", system: true, mode: "fixed", layout: "inner",
+    seo: { title: "Testimonials", description: "What clients say about working together.", image: "" },
+    sections: [
+      S("tm-header", "pageHeader", { eyebrow: "Testimonials", heading: "Kind words from *clients*.", lead: "", image: "", layout: "stack" }),
+      S("tm-wall", "testimonialWall", { emptyText: "Testimonials are on their way." }),
+      contactSection("tm"),
+    ],
+  };
+}
+
 // A service detail page is built from sections too; the original fields become those sections.
 export function serviceToDoc(s) {
   const k = s.slug;
@@ -162,7 +174,7 @@ export function serviceToDoc(s) {
 
 export function seedDocs() {
   const docs = [{ kind: "settings", id: "main", data: seedSettings() }];
-  for (const p of [homePage(), aboutPageDoc(), projectsPageDoc(), servicesPageDoc(), caseStudiesPageDoc()]) docs.push({ kind: "page", id: p.id, data: p });
+  for (const p of [homePage(), aboutPageDoc(), projectsPageDoc(), servicesPageDoc(), caseStudiesPageDoc(), testimonialsPageDoc()]) docs.push({ kind: "page", id: p.id, data: p });
   for (const p of projects) docs.push({ kind: "project", id: p.slug, data: { ...p, seo: p.seo || { title: "", description: "", image: "" } } });
   for (const s of services) docs.push({ kind: "service", id: s.slug, data: serviceToDoc(s) });
   for (const c of caseStudies) docs.push({ kind: "caseStudy", id: c.slug, data: c });

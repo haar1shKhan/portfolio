@@ -9,7 +9,7 @@ img{
 
 h1{
     text-transform: uppercase;
-    font-size: clamp(3rem,5vw,7rem);
+    font-size: clamp(3rem,calc(5 * var(--vw)),7rem);
     font-weight: 400;
     line-height: 1;
 }

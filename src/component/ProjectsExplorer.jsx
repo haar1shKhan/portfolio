@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Doodles from "./Doodles";
 import { useRouter } from "next/navigation";
+import { go } from "../lib/page-go";
 import gsap from "gsap";
 import "../styles/projects-page.css";
 
@@ -185,7 +186,7 @@ export default function ProjectsExplorer({ projects }) {
     drag.current = null;
     stageRef.current.classList.remove("is-dragging");
     if (!d || d.moved || d.idx < 0) return; // a drag never selects or opens anything
-    if (d.idx === active) router.push(`/projects/${projects[d.idx].slug}`);
+    if (d.idx === active) go(router, `/projects/${projects[d.idx].slug}`);
     else select(d.idx);
   };
 
@@ -253,7 +254,7 @@ export default function ProjectsExplorer({ projects }) {
                 tabIndex={0}
                 aria-label={`${p.title}${i === active ? " (selected) — press Enter to open" : ""}`}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") i === active ? router.push(`/projects/${p.slug}`) : select(i);
+                  if (e.key === "Enter") i === active ? go(router, `/projects/${p.slug}`) : select(i);
                 }}
               >
                 <img src={p.image} alt="" draggable={false} />

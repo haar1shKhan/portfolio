@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "cms:seed": "node --env-file-if-exists=.env.local scripts/cms-seed.mjs",
-    "admin:password": "node scripts/admin-password.mjs"
+    "admin:password": "node scripts/admin-password.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@studio-freight/lenis": "^1.0.42",

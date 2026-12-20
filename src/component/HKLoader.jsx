@@ -45,8 +45,15 @@ export default function HKLoader({ ready = true, minDuration = 1800, onDone }) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const len = path.getTotalLength();
     path.style.strokeDasharray = len;
-    const t0 = performance.now();
-    let raf, finishing = false, fStart = 0, pStart = 0, hideTimer, lift;
+    let raf, finishing = false, fStart = 0, pStart = 0, fDur = 300, hideTimer, lift;
+    // The counter runs on its own clock, `vt`, which moves at most one short frame per frame drawn. If the page
+    // keeps the main thread busy (hydration, effects), the counter pauses and carries on from the same spot
+    // instead of leaping ahead to catch up with wall-clock time.
+    let vt = 0, shown = 0, last = performance.now();
+    // The loader is in the server HTML, so its intro has been playing since the page first appeared. On a slow
+    // phone the scripts can take seconds to arrive; that time counts toward minDuration (the counter itself
+    // still starts from 0 and climbs smoothly).
+    const shownFor = Math.min(performance.now(), minDuration);
 
     const render = (v) => {
       path.style.strokeDashoffset = len * (1 - v);
@@ -60,17 +67,20 @@ export default function HKLoader({ ready = true, minDuration = 1800, onDone }) {
       else document.documentElement.classList.add('hk-loaded');
     };
     const tick = (now) => {
-      const t = now - t0;
-      let p;
+      vt += Math.min(Math.max(now - last, 0), 34); // a frame's timestamp can predate the effect: never go back
+      last = now;
       if (!finishing) {
-        p = 0.92 * (1 - Math.exp(-t / 900));
-        if (readyRef.current && t >= minDuration) { finishing = true; fStart = now; pStart = p; }
+        shown = 0.92 * (1 - Math.exp(-vt / 900));
+        if (readyRef.current && vt + shownFor >= minDuration) {
+          finishing = true; fStart = vt; pStart = shown;
+          fDur = 300 + 600 * (1 - shown); // further to go: take a little longer, so it never snaps
+        }
       } else {
-        const k = Math.min((now - fStart) / 300, 1);
-        p = pStart + (1 - pStart) * k;
+        const k = Math.min((vt - fStart) / fDur, 1);
+        shown = pStart + (1 - pStart) * (1 - Math.pow(1 - k, 3));
         if (k === 1) { render(1); exit(); return; }
       }
-      render(p);
+      render(shown);
       raf = requestAnimationFrame(tick);
     };
     render(0);

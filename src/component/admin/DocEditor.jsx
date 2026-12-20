@@ -82,22 +82,49 @@ export default function DocEditor({ kind, id, initial, updatedAt: initialUpdated
   const system = kind === "page" && doc.system;
   const path = pathOf(kind, doc);
 
-  const save = useCallback(() => {
+  // Saves `next` (the current edits by default). Publishing and unpublishing save straight away with the new status.
+  const saveAs = useCallback((next, message) => {
     if (readOnly || pending) return;
     start(async () => {
-      const res = await saveDoc(kind, id, doc, updatedAt);
+      const res = await saveDoc(kind, id, next, updatedAt);
       if (res?.error) return setToast({ error: true, text: res.error });
-      setSaved(JSON.stringify(doc));
+      setDoc(next);
+      setSaved(JSON.stringify(next));
       setUpdatedAt(res.updatedAt);
-      setToast({ text: doc.status === "draft" ? "Saved as a draft." : "Saved. The live site is updated." });
+      setToast({ text: message || (next.status === "draft" ? "Saved as a draft." : "Saved. The live site is updated.") });
     });
-  }, [readOnly, pending, kind, id, doc, updatedAt, setToast]);
+  }, [readOnly, pending, kind, id, updatedAt, setToast]);
+  const save = useCallback(() => saveAs(doc), [saveAs, doc]);
   useSaveShortcuts(dirty, save);
+
+  // Status lives in its own card on the right, not in the form.
+  const hasStatus = schema.fields.some((f) => f.key === "status");
+  const formFields = hasStatus ? schema.fields.filter((f) => f.key !== "status") : schema.fields;
+  const live = doc.status !== "draft";
+  const publish = hasStatus && (
+    <div className="adm-card">
+      <h2>Publish</h2>
+      <p className="adm-card-sub">
+        <span className={`adm-badge adm-badge--${live ? "published" : "draft"}`}>{live ? "Published" : "Draft"}</span>{" "}
+        {live ? "Live on the site." : doc.devSample ? "Development sample: shown when you run the site on your computer, never on the live site. Publish puts it live." : "Hidden from visitors. Preview shows it."}
+      </p>
+      <div className="adm-head-actions">
+        {live ? (
+          <button type="button" className="adm-btn adm-btn--sm" disabled={readOnly || pending}
+            onClick={() => saveAs({ ...doc, status: "draft" }, "Unpublished. It's a draft again.")}>Unpublish</button>
+        ) : (
+          <button type="button" className="adm-btn adm-btn--primary" disabled={readOnly || pending}
+            onClick={() => saveAs({ ...doc, status: "published" }, "Published. The live site is updated.")}>Publish</button>
+        )}
+      </div>
+      {dirty && <p className="adm-help" style={{ marginTop: 10 }}>Your unsaved changes are saved with it.</p>}
+    </div>
+  );
 
   const details = (
     <div className="adm-card">
       <h2>{schema.hasSections ? "Details" : schema.label}</h2>
-      <FieldForm fields={schema.fields} value={doc} onChange={setDoc} ctx={{ ...ctx, lockSlug: system }} />
+      <FieldForm fields={formFields} value={doc} onChange={setDoc} ctx={{ ...ctx, lockSlug: system }} />
       {system && <p className="adm-help" style={{ marginTop: 12 }}><AIcon name="lock" size={12} /> Built-in page: its URL is fixed{doc.mode === "fixed" ? " and its sections can be edited, reordered and hidden, but not added or removed" : ""}.</p>}
     </div>
   );
@@ -143,12 +170,12 @@ export default function DocEditor({ kind, id, initial, updatedAt: initialUpdated
             <p className="adm-card-sub">{doc.mode === "fixed" ? "Edit, drag to reorder, or hide sections." : "Add, edit, drag to reorder, hide or remove sections."}</p>
             <SectionsEditor sections={doc.sections || []} mode={doc.mode === "fixed" ? "fixed" : "full"} ctx={ctx} onChange={(sections) => setDoc({ ...doc, sections })} />
           </div>
-          <div className="adm-editor-side">{details}{seo}{danger}</div>
+          <div className="adm-editor-side">{publish}{details}{seo}{danger}</div>
         </div>
       ) : (
         <div className="adm-editor">
           <div>{details}</div>
-          <div className="adm-editor-side">{seo}{danger}</div>
+          <div className="adm-editor-side">{publish}{seo}{danger}</div>
         </div>
       )}
       {toast}

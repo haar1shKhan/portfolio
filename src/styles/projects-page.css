@@ -13,13 +13,13 @@
 .px-card:focus-visible { box-shadow: 0 0 0 0.1875rem #1A1A1A; }
 .px-card-idx { position: absolute; left: 0.75rem; top: 0.6rem; font-size: 0.72rem; letter-spacing: 0.14em; color: #F5F0E8; mix-blend-mode: difference; }
 
-.px-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 1.25rem clamp(1.25rem, 4vw, 4rem) 0.75rem; }
+.px-caption { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding: 1.25rem clamp(1.25rem, calc(4 * var(--vw)), 4rem) 0.75rem; }
 .px-meta { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin-bottom: 0.3rem; }
-.px-title { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1; animation: pxIn 0.6s cubic-bezier(0.22,1,0.36,1); }
+.px-title { font-size: clamp(2rem, calc(4.5 * var(--vw)), 3.5rem); line-height: 1; animation: pxIn 0.6s cubic-bezier(0.22,1,0.36,1); }
 .px-open { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #1A1A1A; text-decoration: none; border-bottom: 1px solid #FF4D00; padding-bottom: 0.1875rem; white-space: nowrap; }
 @keyframes pxIn { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
 
-.px-bar { padding: 0 clamp(1.25rem, 4vw, 4rem) 1.5rem; border-top: 1px solid rgba(26,26,26,0.15); margin-top: 0.75rem; }
+.px-bar { padding: 0 clamp(1.25rem, calc(4 * var(--vw)), 4rem) 1.5rem; border-top: 1px solid rgba(26,26,26,0.15); margin-top: 0.75rem; }
 .px-controls { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 0; }
 .px-controls button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid #1A1A1A; background: transparent; cursor: pointer; font-size: 1rem; color: #1A1A1A; }
 .px-controls button:hover, .px-controls button:focus-visible { background: #1A1A1A; color: #F5F0E8; }
@@ -38,7 +38,7 @@
 /* Touch / small screens: swipeable full-width presentation */
 .px-track { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 55svh; }
 .px-track::-webkit-scrollbar { display: none; }
-.px-slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; padding: 0 clamp(1.25rem, 4vw, 2rem); display: block; }
+.px-slide { position: relative; flex: 0 0 100%; scroll-snap-align: center; padding: 0 clamp(1.25rem, calc(4 * var(--vw)), 2rem); display: block; }
 .px-slide img { width: 100%; height: 100%; max-height: 62svh; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { .px-title { animation: none; } .px-card { transition: none; } }
 

@@ -461,3 +461,101 @@ export function HoseStub({ fed, className, style }) {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------------------------------------
+   Peek gnome: just hat, eyes and nose over the bottom rim of the floating navbar. His eyes follow the
+   cursor and he ducks when it gets close. Shown and hidden by CSS (navbar2.css).
+------------------------------------------------------------------------------------------------ */
+export function PeekGnome() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current, bar = el.closest(".navbar");
+    if (!matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    let raf = 0, x = 0, y = 0;
+    const look = () => {
+      raf = 0;
+      if (!bar.classList.contains("is-scrolled")) return;
+      const r = el.getBoundingClientRect();
+      const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.7);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60);
+      el.style.setProperty("--lx", `${f1((dx / d) * 4.5 * k)}px`);
+      el.style.setProperty("--ly", `${f1((dy / d) * 4.5 * k)}px`);
+      el.toggleAttribute("data-duck", d < 75);
+    };
+    const onMove = (e) => { x = e.clientX; y = e.clientY; raf ||= requestAnimationFrame(look); };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => { window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
+  }, []);
+
+  return (
+    <div ref={ref} className="peek" aria-hidden="true">
+      <div className="peek-window">
+      <svg className="peek-head" viewBox="55 0 90 135">
+        <HeadBase />
+        <path d="M76 87 Q85 82 93 87 M107 87 Q115 82 124 87" fill="none" {...line(3)} />
+        <g className="peek-eyes">
+          {[86, 114].map((x) => (
+            <g key={x}>
+              <ellipse cx={x} cy="100" rx="9.5" ry="11" fill="#FFFFFF" {...line(3)} />
+              <g className="peek-pupil">
+                <circle cx={x} cy="101" r="5" fill={INK} />
+                <circle cx={x + 2} cy="99" r="1.8" fill="#FFFFFF" />
+              </g>
+            </g>
+          ))}
+        </g>
+        <MoustacheNose />
+        <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
+        <rect x="60" y="72" width="80" height="18" rx="9" fill={ORANGE} {...line()} />
+        <path d="M74 74 L74 88 M87 73 L87 89 M100 73 L100 89 M113 73 L113 89 M126 74 L126 88" fill="none" {...line(2)} opacity="0.3" />
+      </svg>
+      </div>
+      {/* mittens holding the rim */}
+      <span className="peek-hand peek-hand--l" />
+      <span className="peek-hand peek-hand--r" />
+    </div>
+  );
+}
+
+/* Rope gnome for the page transition: a still drawing (no clock, no listeners), gripping the rope with both hands
+   and boots. Same head, body and boots as the other gnomes. Rope and gnome are two layers with the same box, so PageTransition can
+   drop the rope first and send him down it afterwards. The rope's end sits at the top of the box. */
+// the twist: one short slanted stroke every few units, all in a single path
+const TWIST = Array.from({ length: 250 }, (_, i) => `M44 ${-i * 12}l8 -9`).join("");
+
+export function RopeGnome({ className }) {
+  const rope = "M48 -3000 L48 0";
+  return (
+    <>
+    <svg className="pt-rope" viewBox="0 0 160 230">
+      <path d={rope} stroke={INK} strokeWidth="12" strokeLinecap="round" />
+      <path d={rope} stroke="#E6AE62" strokeWidth="7" strokeLinecap="round" />
+      <path d={TWIST} stroke="#8A5A2B" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+    <svg className={className} viewBox="0 0 160 230">
+      {/* drawn facing right, then flipped: he hangs on the right of the rope */}
+      <g transform="translate(160 0) scale(-1 1)">
+        <g transform="translate(-20 -10)">
+          <path d={BODY} fill="#2B2B2B" {...line()} />
+          {/* short legs: both boots clamped on the rope */}
+          <g transform="rotate(-24 128 170)"><ellipse cx="128" cy="170" rx="15" ry="8" fill={INK} {...line(3)} /></g>
+          <g transform="rotate(-14 130 186)"><ellipse cx="128" cy="186" rx="15" ry="8" fill={INK} {...line(3)} /></g>
+          <HeadBase />
+          <HappyEyes />
+          <Beard />
+          <SmileMouth />
+          <MoustacheNose />
+          <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
+          <rect x="60" y="72" width="80" height="20" rx="10" fill={ORANGE} {...line()} />
+          <path d="M72 74 L72 90 M82 73 L82 91 M92 73 L92 91 M102 73 L102 91 M112 73 L112 91 M122 74 L122 90" fill="none" {...line(2)} opacity="0.3" />
+          <Arms d="M126 140 Q158 126 136 100 M76 142 Q96 176 128 152" />
+          <Hand x={133} y={97} />
+          <Hand x={133} y={149} />
+          {/* he's on the move */}
+          <path d="M54 146 Q50 158 56 168 M42 152 Q38 160 42 168" fill="none" {...line(3)} />
+        </g>
+      </g>
+    </svg>
+    </>
+  );
+}

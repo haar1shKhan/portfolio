@@ -99,7 +99,7 @@
 /* Big name */
 .footer-big-name {
   font-family: var(--font-serif);
-  font-size: clamp(4rem, 10vw, 9rem);
+  font-size: clamp(4rem, calc(10 * var(--vw)), 9rem);
   font-weight: 400;
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -236,7 +236,7 @@
   }
 
   .footer-big-name {
-    font-size: clamp(3rem, 14vw, 5rem);
+    font-size: clamp(3rem, calc(14 * var(--vw)), 5rem);
   }
 
   .footer-bottom {

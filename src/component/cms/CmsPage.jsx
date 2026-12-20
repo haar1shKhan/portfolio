@@ -4,12 +4,13 @@ import PageShell from "../PageShell";
 import { renderSections, InnerSections } from "./Sections";
 import { getContent } from "../../lib/cms/content";
 import { plainText } from "../../lib/cms/accent";
+import { original } from "../../lib/img";
 
 // Builds <head> metadata for a page from its SEO fields, falling back to the site defaults.
 export function seoMetadata({ seo = {}, title, description, image }) {
   const t = seo.title || plainText(title || "");
   const d = seo.description || description || undefined;
-  const img = seo.image || image;
+  const img = original(seo.image || image); // link previews: the original, which every app can show
   return {
     ...(t ? { title: t } : {}),
     ...(d ? { description: d } : {}),
@@ -34,7 +35,7 @@ export default async function CmsPage({ slug }) {
   const items = renderSections(page.sections, content);
   if (page.layout === "home") return <HomePage items={items} />;
   return (
-    <PageShell solidNav={page.solidNav !== false}>
+    <PageShell>
       <InnerSections items={items} />
     </PageShell>
   );

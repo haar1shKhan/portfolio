@@ -6,9 +6,47 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { BucketGnome, BUCKET_MOUTH, HoseStub } from "./Gnomes";
 import { splitAccent } from "../lib/cms/accent";
+import { img } from "../lib/img";
 import "../styles/service2.css";
 
 
+
+// Points along an SVG path (M, L and C commands), about `step` units apart, worked out from the curve maths.
+// Chrome's getPointAtLength re-measures the path from the start on every call, so sampling a long path with it
+// costs seconds of frozen main thread on load; this takes well under a millisecond. Returns null for any other
+// command, and the caller falls back to the browser.
+function samplePath(d, step) {
+  const tok = d.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/gi) || [];
+  const pts = [];
+  let i = 0, cmd = "", x = 0, y = 0;
+  const num = () => parseFloat(tok[i++]);
+  while (i < tok.length) {
+    if (/[a-z]/i.test(tok[i])) cmd = tok[i++];
+    const rel = cmd === cmd.toLowerCase(), ox = rel ? x : 0, oy = rel ? y : 0;
+    if (/m/i.test(cmd)) { x = ox + num(); y = oy + num(); pts.push({ x, y }); cmd = rel ? "l" : "L"; }
+    else if (/l/i.test(cmd)) {
+      const nx = ox + num(), ny = oy + num();
+      const n = Math.max(1, Math.ceil(Math.hypot(nx - x, ny - y) / step));
+      for (let k = 1; k <= n; k++) pts.push({ x: x + ((nx - x) * k) / n, y: y + ((ny - y) * k) / n });
+      x = nx; y = ny;
+    } else if (/c/i.test(cmd)) {
+      const x1 = ox + num(), y1 = oy + num(), x2 = ox + num(), y2 = oy + num(), x3 = ox + num(), y3 = oy + num();
+      const net = Math.hypot(x1 - x, y1 - y) + Math.hypot(x2 - x1, y2 - y1) + Math.hypot(x3 - x2, y3 - y2);
+      const len = (net + Math.hypot(x3 - x, y3 - y)) / 2; // close estimate of the curve's length
+      const n = Math.max(1, Math.ceil(len / step));
+      for (let k = 1; k <= n; k++) {
+        const t = k / n, u = 1 - t;
+        pts.push({
+          x: u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3,
+          y: u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3,
+        });
+      }
+      x = x3; y = y3;
+    } else return null;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null; // malformed path
+  }
+  return pts.length > 1 ? pts : null;
+}
 
 const Service2 = ({ data: servicesSection, services = [] }) => {
   const h = splitAccent(servicesSection.heading);
@@ -86,7 +124,22 @@ const cardsRef = useRef([]);
     line.parentNode.insertBefore(outline, line);
 
     let tween = null;
-    let hoseY = null; // page y of the hose's mouth (desktop)
+    // where the hose's mouth sits, measured from the top of #services (desktop). Kept relative to the section, not
+    // as a page position: pinned sections above change height when the window does (zooming too), which moves
+    // the section, and ScrollTrigger re-measures an element-relative end on every refresh.
+    let hoseRel = null;
+    // The original line's points are in the SVG's own units, so they don't change with layout: sample once.
+    let samples = null;
+    const sampled = () => {
+      if (samples) return samples;
+      samples = samplePath(box.dataset.d, 2.5);
+      if (!samples) {
+        samples = [];
+        const L = line.getTotalLength();
+        for (let l = 0; l <= L; l += 4) samples.push(line.getPointAtLength(l));
+      }
+      return samples;
+    };
 
     const place = () => {
       const dot = document.querySelector(".services-heading .svc-dot");
@@ -105,7 +158,7 @@ const cardsRef = useRef([]);
     // which sits at the left edge halfway between that card and the bottom of the section.
     const reshape = () => {
       line.setAttribute("d", box.dataset.d);
-      hoseY = null;
+      hoseRel = null;
       const sec = document.getElementById("services");
       const cards = sec ? sec.querySelectorAll(".service-card") : [];
       if (!isDesktop || cards.length < 2) return;
@@ -118,22 +171,23 @@ const cardsRef = useRef([]);
       const inv = ctm.inverse();
       const toSvg = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; return p.matrixTransform(inv); };
       const toClient = (p) => ({ x: ctm.a * p.x + ctm.c * p.y + ctm.e, y: ctm.b * p.x + ctm.d * p.y + ctm.f });
-      const L = line.getTotalLength();
       const pts = [];
-      for (let l = 0; l <= L; l += 4) {
-        const p = line.getPointAtLength(l);
+      for (const p of sampled()) {
         pts.push(p);
         if (toClient(p).y >= cutY) break;
       }
       if (pts.length < 3) return;
-      const P = pts[pts.length - 1], Q = pts[pts.length - 2];
+      const P = pts[pts.length - 1];
+      let q = pts.length - 2;
+      while (q > 0 && Math.hypot(P.x - pts[q].x, P.y - pts[q].y) < 0.5) q--; // a real direction, not a repeat point
+      const Q = pts[q];
       const n = Math.hypot(P.x - Q.x, P.y - Q.y) || 1;
       const E = toSvg(68, mouthY); // the coupling's open end
       const reach = Math.min(220, Math.hypot(E.x - P.x, E.y - P.y) * 0.45);
       let d = "M" + pts.map((p) => p.x.toFixed(1) + " " + p.y.toFixed(1)).join(" L");
       d += ` C${(P.x + ((P.x - Q.x) / n) * reach).toFixed(1)} ${(P.y + ((P.y - Q.y) / n) * reach).toFixed(1)} ${(E.x + 200).toFixed(1)} ${E.y.toFixed(1)} ${E.x.toFixed(1)} ${E.y.toFixed(1)}`;
       line.setAttribute("d", d);
-      hoseY = mouthY + window.scrollY;
+      hoseRel = mouthY - secR.top;
       if (stubRef.current) stubRef.current.style.top = `${mouthY - secR.top - 20}px`;
     };
 
@@ -150,7 +204,7 @@ const cardsRef = useRef([]);
           trigger: ".services-stage",
           start: "top center",
           // on desktop the line is finished as the hose's mouth reaches the middle of the screen
-          end: hoseY != null ? () => Math.max(hoseY - window.innerHeight / 2, 1) : "bottom center",
+          ...(hoseRel != null ? { endTrigger: "#services", end: `top+=${Math.round(hoseRel)} center` } : { end: "bottom center" }),
           scrub: true,
           onUpdate: (st) => setFed(st.progress > 0.995),
         },
@@ -239,7 +293,7 @@ const cardsRef = useRef([]);
               ref={(el) => (cardsRef.current[index] = el)}
             >
               <div className="service-content">
-                <img src={service.image || "/demo.png"} alt="" />
+                <img src={service.image || img("/demo.png")} alt="" />
                 <div className="card-text">
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>

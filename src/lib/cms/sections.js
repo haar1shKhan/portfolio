@@ -73,9 +73,9 @@ export const SECTION_TYPES = {
     defaults: { eyebrow: "Case studies", heading: "How the work gets made", linkLabel: "Explore all case studies" },
   },
   testimonials: {
-    label: "Testimonials", group: "Home", description: "Quote carousel. Hidden while there are no published testimonials.",
-    fields: [text("eyebrow", "Eyebrow")],
-    defaults: { eyebrow: "Kind words" },
+    label: "Testimonials", group: "Home", description: "Letters in an envelope: it opens as you scroll to it, then they shuffle one by one. Hidden while there are no published testimonials.",
+    fields: [text("eyebrow", "Eyebrow"), heading("heading", "Heading"), text("linkLabel", "“All testimonials” link (shown once there are more than 10)")],
+    defaults: { eyebrow: "Kind words", heading: "Letters from *happy clients*.", linkLabel: "Read all testimonials" },
   },
 
   pageHeader: {
@@ -147,6 +147,11 @@ export const SECTION_TYPES = {
       text("emptyText", "Text when there are none (leave empty to hide)"),
     ],
     defaults: { heading: "Case studies", source: "all", style: "related", emptyText: "" },
+  },
+  testimonialWall: {
+    label: "Testimonials wall", group: "Lists", description: "Every published testimonial as letters drifting sideways in up to three rows.",
+    fields: [text("emptyText", "Text when there are none")],
+    defaults: { emptyText: "Testimonials are on their way." },
   },
   projectsExplorer: {
     label: "Projects canvas", group: "Lists", description: "The draggable canvas of every published project.",
