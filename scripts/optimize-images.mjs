@@ -13,7 +13,7 @@ const MIN_BYTES = 40 * 1024; // smaller files aren't worth it
 // files shown much smaller than they are: cap their width
 const MAX_WIDTH = [[/^\/logo\/hk-sticker-/, 400]];
 // files that must stay exactly as they are
-const SKIP = [/^\/opt\//, /^\/icons?\//];
+const SKIP = [/^\/opt\//, /^\/icons?\//, /^\/share\.jpg$/]; // link previews keep the JPG
 
 const files = [];
 (function walk(dir) {

@@ -28,7 +28,9 @@ export async function generateMetadata() {
     metadataBase,
     title: { default: seo.defaultTitle, template: seo.titleTemplate || "%s" },
     description: seo.description,
-    ...(seo.image ? { openGraph: { images: [original(seo.image)] } } : {}),
+    // link previews: the picture set in the admin, else the site's own. Pages with their own picture override it.
+    openGraph: { images: [original(seo.image) || "/share.jpg"] },
+    twitter: { card: "summary_large_image" },
   };
 }
 
