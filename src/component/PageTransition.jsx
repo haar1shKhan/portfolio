@@ -9,7 +9,7 @@ import { RopeGnome } from "./Gnomes";
 import "../styles/page-transition.css";
 
 
-const REVEAL = 1; // seconds for the sheet to leave and the gnome to climb down: they move together
+const PULL = 0.95; // seconds for the gnome's pull: the sheet goes up exactly as he goes down
 
 export default function PageTransition() {
   const router = useRouter();
@@ -23,19 +23,47 @@ export default function PageTransition() {
   useEffect(() => {
     const el = sheet.current;
     const mark = el.firstChild;
-    const rope = climber.current;
+    const box = climber.current;
+    const [rope, gnome] = box.children;
     let outro; // the sheet-up, gnome-down timeline
+    let waiting = 0;
+    // A new page can block the browser for a moment while it sets itself up, which would swallow the start of the
+    // animation. Play once frames are arriving smoothly again (or after 1.5s regardless).
+    const whenSettled = (play) => {
+      const start = performance.now();
+      let last = start, calm = 0;
+      const check = (now) => {
+        calm = now - last < 40 ? calm + 1 : 0;
+        last = now;
+        if (calm >= 8 || now - start > 1500) play();
+        else waiting = requestAnimationFrame(check);
+      };
+      waiting = requestAnimationFrame(check);
+    };
 
     reveal.current = () => {
       if (!busy.current) return;
       clearTimeout(fallback.current);
-      // a short beat so the new page has painted under the sheet; then the sheet goes up as he comes down
-      outro = gsap.timeline({ delay: 0.05, onComplete: () => { busy.current = false; gsap.set([el, rope], { autoAlpha: 0 }); } })
+      // Once the new page is there: the rope drops, the gnome slides down to the middle, then hauls on it,
+      // and as he goes down the sheet goes up.
+      const vh = () => window.innerHeight;
+      outro = gsap.timeline({ paused: true, onComplete: () => { busy.current = false; gsap.set([el, box], { autoAlpha: 0 }); } })
+        .set(box, { autoAlpha: 1 })
+        .set(rope, { y: 0 })
+        .set(gnome, { y: () => -gnome.getBoundingClientRect().height * 1.25 })
         .to(mark, { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" })
-        .set(rope, { autoAlpha: 1, y: () => -rope.getBoundingClientRect().height }, 0.1)
-        .to(el, { yPercent: -100, borderRadius: "0 0 50% 50% / 0 0 18% 18%", duration: REVEAL, ease: "power1.inOut" }, 0.1)
-        .to(rope, { y: () => window.innerHeight + 20, duration: REVEAL, ease: "power1.inOut" }, 0.1) // same timing as the sheet
-        .to(rope, { autoAlpha: 0, duration: 0.15 });
+        // 1. the rope comes down
+        .to(rope, { y: () => vh() + 60, duration: 0.4, ease: "back.out(1.1)" }, 0)
+        // 2. he follows it to the middle of the screen and catches himself
+        .to(gnome, { y: () => vh() * 0.3, duration: 0.45, ease: "power2.out" }, 0.25)
+        // 3. a little hitch up, then he pulls: down he goes, up goes the sheet
+        .to(gnome, { y: () => vh() * 0.3 - 22, duration: 0.14, ease: "power1.out" })
+        .addLabel("pull")
+        .to(gnome, { y: () => vh() + 40, duration: PULL, ease: "power2.inOut" }, "pull")
+        .to(rope, { y: () => vh() + 320, duration: PULL, ease: "power2.inOut" }, "pull")
+        .to(el, { yPercent: -100, borderRadius: "0 0 50% 50% / 0 0 18% 18%", duration: PULL, ease: "power2.inOut" }, "pull")
+        .to(box, { autoAlpha: 0, duration: 0.15 });
+      whenSettled(() => outro.play());
     };
 
     // Returns true when it takes over the navigation.
@@ -46,7 +74,8 @@ export default function PageTransition() {
       if (busy.current) return true; // ignore extra clicks while the sheet is moving
       busy.current = true;
       outro?.kill();
-      gsap.set(rope, { autoAlpha: 0 });
+      cancelAnimationFrame(waiting);
+      gsap.set(box, { autoAlpha: 0 });
       gsap.timeline({
         onComplete: () => {
           router.push(url.pathname + url.search + url.hash);

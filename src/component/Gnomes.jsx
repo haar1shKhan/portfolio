@@ -518,8 +518,8 @@ export function PeekGnome() {
 }
 
 /* Rope gnome for the page transition: a still drawing (no clock, no listeners), side-on, gripping the rope with
-   both hands and wrapping his legs round it. The rope runs far past him both ways, so PageTransition only has to
-   move the one element down the screen. */
+   both hands and wrapping his legs round it. Rope and gnome are two layers with the same box, so PageTransition can
+   drop the rope first and send him down it afterwards. The rope's end sits at the top of the box. */
 const Leg = ({ d }) => (
   <>
     <path d={d} fill="none" stroke={INK} strokeWidth="25" strokeLinecap="round" strokeLinejoin="round" />
@@ -534,20 +534,23 @@ const Boot = ({ x, y, r }) => (
 );
 
 // the twist: one short slanted stroke every few units, all in a single path
-const TWIST = Array.from({ length: 500 }, (_, i) => `M112 ${i * 12 - 3000 + 9}l8 -9`).join("");
+const TWIST = Array.from({ length: 250 }, (_, i) => `M44 ${-i * 12}l8 -9`).join("");
 
 export function RopeGnome({ className }) {
-  const rope = "M116 -3000 L116 3000";
+  const rope = "M48 -3000 L48 0";
   return (
+    <>
+    <svg className="pt-rope" viewBox="0 0 160 230">
+      <path d={rope} stroke={INK} strokeWidth="12" strokeLinecap="round" />
+      <path d={rope} stroke="#E6AE62" strokeWidth="7" strokeLinecap="round" />
+      <path d={TWIST} stroke="#8A5A2B" strokeWidth="3" strokeLinecap="round" />
+    </svg>
     <svg className={className} viewBox="0 0 160 230">
       {/* drawn facing right, then flipped: he hangs on the right of the rope */}
       <g transform="translate(160 0) scale(-1 1)">
-      {/* far leg, behind the rope */}
+      {/* far leg */}
       <Leg d="M78 166 Q126 146 136 168 L124 190" />
       <Boot x={121} y={196} r={14} />
-      <path d={rope} stroke={INK} strokeWidth="12" />
-      <path d={rope} stroke="#E6AE62" strokeWidth="7" />
-      <path d={TWIST} stroke="#8A5A2B" strokeWidth="3" strokeLinecap="round" />
       {/* reaching arm, behind the head */}
       <Arms d="M84 126 Q140 104 118 48" />
       {/* coat and belt */}
@@ -574,5 +577,6 @@ export function RopeGnome({ className }) {
       <path d="M26 146 Q22 158 28 168 M14 152 Q10 160 14 168" fill="none" {...line(3)} />
       </g>
     </svg>
+    </>
   );
 }
