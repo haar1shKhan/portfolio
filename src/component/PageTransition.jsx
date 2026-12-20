@@ -31,8 +31,8 @@ export default function PageTransition() {
       outro = gsap.timeline({ delay: 0.15, onComplete: () => { busy.current = false; gsap.set([el, rope], { autoAlpha: 0 }); } })
         .to(mark, { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" })
         .set(rope, { autoAlpha: 1, y: () => -rope.getBoundingClientRect().height }, 0.1)
-        .to(el, { yPercent: -100, borderRadius: "0 0 50% 50% / 0 0 18% 18%", duration: 0.75, ease: "power2.inOut" }, 0.1)
-        .to(rope, { y: () => window.innerHeight + 20, duration: 0.75, ease: "power2.inOut" }, 0.1) // same timing as the sheet
+        .to(el, { yPercent: -100, borderRadius: "0 0 50% 50% / 0 0 18% 18%", duration: 1.4, ease: "sine.inOut" }, 0.1)
+        .to(rope, { y: () => window.innerHeight + 20, duration: 1.4, ease: "sine.inOut" }, 0.1) // same timing as the sheet
         .to(rope, { autoAlpha: 0, duration: 0.15 });
     };
 
