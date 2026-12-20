@@ -37,7 +37,6 @@ export default function TestimonialsSection({ data = {}, items = [], projects = 
   const envRef = useRef(null);
   const letterRefs = useRef([]);
   const busy = useRef(false);
-  const swing = useRef(1);
   const reduced = useReducedMotion();
 
   // Measure, so the letters can sit inside the envelope and rise out of its mouth at any screen size.
@@ -90,20 +89,31 @@ export default function TestimonialsSection({ data = {}, items = [], projects = 
     setOrder(next);
     if (!el || reduced || !el.animate) return;
     busy.current = true;
-    const side = (swing.current = -swing.current);
-    const out = `translate(${side * 56}%, -9%) rotate(${side * 8}deg) scale(0.97)`;
-    const oFrom = step < 0 && n > 3 ? 0 : 1, oTo = step > 0 && n > 3 ? 0 : 1; // to and from the hidden part of a big stack
+    // Out to the left, a little smaller, far enough to be clear of the whole fanned stack, so the moment it
+    // swaps from in front to behind (or back) is never seen. The far point is a natural pendulum turn.
+    const out = "translate(calc(-112% - 1.5rem), -5%) rotate(-10deg) scale(0.86)";
     const [from, to, zFrom, zTo] = step > 0
       ? [poseTransform(0), poseTransform(n - 1), 50, 0]
       : [poseTransform(n - 1), poseTransform(0), 0, 50];
+    const D = 1100, ease = "cubic-bezier(.45,0,.3,1)";
+    const stage = stageRef.current;
     el.classList.add("is-moving");
-    const anim = el.animate([
-      { transform: from, zIndex: zFrom, opacity: oFrom, easing: "cubic-bezier(.3,.6,.35,1)" },
-      { transform: out, zIndex: zFrom, opacity: 1, offset: 0.46 },
-      { transform: out, zIndex: zTo, opacity: 1, offset: 0.46, easing: "cubic-bezier(.5,0,.25,1)" },
-      { transform: to, zIndex: zTo, opacity: oTo },
-    ], { duration: 1050 });
-    anim.onfinish = anim.oncancel = () => { el.classList.remove("is-moving"); busy.current = false; };
+    stage?.classList.add("is-shuffling"); // the others step along once it's out of the way
+    // Movement only (transform), so the browser can run it on the GPU without the page's other work
+    // getting in the way. The layer swap is a separate animation: z-index can't run on the GPU, and keeping it in
+    // the same animation would drag the movement onto the main thread too.
+    const move = el.animate([
+      { transform: from, easing: ease },
+      { transform: out, offset: 0.5, easing: ease },
+      { transform: to },
+    ], { duration: D });
+    const layer = el.animate([{ zIndex: zFrom }, { zIndex: zFrom, offset: 0.5 }, { zIndex: zTo, offset: 0.5 }, { zIndex: zTo }], { duration: D });
+    move.onfinish = move.oncancel = () => {
+      layer.cancel();
+      el.classList.remove("is-moving");
+      stage?.classList.remove("is-shuffling");
+      busy.current = false;
+    };
   }, [n, order, phase, items, reduced]);
 
   const docHidden = useDocHidden();
@@ -139,7 +149,7 @@ export default function TestimonialsSection({ data = {}, items = [], projects = 
               <article key={t.id || i} ref={(el) => (letterRefs.current[i] = el)} className="tl-letter"
                 role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}
                 aria-hidden={isFront ? undefined : true} inert={!isFront}
-                style={{ "--x": q.x, "--y": q.y, "--r": q.r, "--p": p, zIndex: n - p, opacity: p > 2 ? 0 : undefined }}>
+                style={{ "--x": q.x, "--y": q.y, "--r": q.r, "--p": p, zIndex: n - p }}>
                 <div className="tl-letter-top">
                   <span className="tl-no">No. {String(i + 1).padStart(2, "0")}</span>
                   <span className="tl-stamp" aria-hidden="true">“</span>
