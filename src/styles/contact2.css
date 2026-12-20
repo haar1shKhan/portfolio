@@ -13,7 +13,7 @@
 /* ── Eyebrow ── */
 .contact-eyebrow {
   font-family: var(--font-sans);
-  font-size: clamp(0.7rem, 1.2vw, 0.9rem);
+  font-size: clamp(0.7rem, calc(1.2 * var(--vw)), 0.9rem);
   font-weight: 400;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -28,7 +28,7 @@
   background: #1F1409;
   border: 0.5px solid rgba(255, 255, 255, 0.07);
   border-radius: 1.5rem;
-  padding: clamp(3rem, 8vw, 6rem) clamp(2rem, 6vw, 5rem);
+  padding: clamp(3rem, calc(8 * var(--vw)), 6rem) clamp(2rem, calc(6 * var(--vw)), 5rem);
   max-width: 68.75rem;
   margin: 0 auto;
   display: flex;
@@ -78,7 +78,7 @@
 /* ── Heading ── */
 .contact-heading {
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-size: clamp(2.4rem, calc(6 * var(--vw)), 5.5rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -96,7 +96,7 @@
 
 /* ── Subline ── */
 .contact-subline {
-  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-size: clamp(0.9rem, calc(1.4 * var(--vw)), 1.05rem);
   color: rgba(255, 255, 255, 0.72);
   line-height: 1.7;
   font-weight: 400;
@@ -212,8 +212,8 @@
 
 /* Desktop: a shorter card, so the card and the gnome sitting on it fit in the window while they animate */
 @media (min-width: 1025px) {
-  .contact-wrapper { padding: clamp(2.5rem, 6vh, 3.75rem) clamp(3rem, 5vw, 5rem); gap: 1.25rem; }
-  .contact-heading { font-size: clamp(2.8rem, min(5vw, 9vh), 4.75rem); }
+  .contact-wrapper { padding: clamp(2.5rem, 6vh, 3.75rem) clamp(3rem, calc(5 * var(--vw)), 5rem); gap: 1.25rem; }
+  .contact-heading { font-size: clamp(2.8rem, min(calc(5 * var(--vw)), 9vh), 4.75rem); }
   .contact-eyebrow { margin-bottom: 2.5rem; }
   .contact-section { padding-top: 11rem; }
 }

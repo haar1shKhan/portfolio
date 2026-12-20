@@ -5,8 +5,8 @@
 .text-link { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
 /* Case studies */
-.cs-home { height: auto; overflow: visible; background: #F5F0E8; padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem); }
-.cs-home h2 { font-size: clamp(3rem, 6vw, 4rem); line-height: 1.02; max-width: 16ch; margin-bottom: 3rem; }
+.cs-home { height: auto; overflow: visible; background: #F5F0E8; padding: clamp(4rem, calc(9 * var(--vw)), 8rem) clamp(1.25rem, calc(4 * var(--vw)), 4rem); }
+.cs-home h2 { font-size: clamp(3rem, calc(6 * var(--vw)), 4rem); line-height: 1.02; max-width: 16ch; margin-bottom: 3rem; }
 .cs-list { list-style: none; border-top: 1px solid rgba(26,26,26,0.2); margin-bottom: 2.5rem; }
 .cs-row {
   position: relative; display: grid; grid-template-columns: 4rem 1fr auto; gap: 1.5rem; align-items: baseline;
@@ -15,7 +15,7 @@
 }
 .cs-row:hover { padding-left: 1rem; }
 .cs-idx, .cs-meta { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.6; }
-.cs-title { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; }
+.cs-title { font-family: var(--font-serif); font-size: clamp(2rem, calc(4 * var(--vw)), 3.25rem); line-height: 1.05; }
 .cs-thumb { display: none; }
 @media (hover: hover) and (min-width: 900px) {
   .cs-thumb { display: block; position: absolute; right: 12rem; top: 50%; width: 11.25rem; height: 6.875rem; object-fit: cover;
@@ -25,7 +25,7 @@
 @media (max-width: 640px) { .cs-row { grid-template-columns: 2.5rem 1fr; } .cs-meta { grid-column: 2; } }
 
 /* Testimonials */
-.testi { height: auto; background: #FF4D00; color: #F5F0E8; padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4vw, 4rem); position: relative; overflow: hidden; }
+.testi { height: auto; background: #FF4D00; color: #F5F0E8; padding: clamp(4rem, calc(9 * var(--vw)), 8rem) clamp(1.25rem, calc(4 * var(--vw)), 4rem); position: relative; overflow: hidden; }
 .testi .eyebrow { color: #1A1A1A; }
 @media (prefers-reduced-motion: reduce) { .cs-row { transition: none; } }
 

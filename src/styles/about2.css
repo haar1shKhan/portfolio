@@ -150,13 +150,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1rem, 3vw, 3rem);
+  gap: clamp(1rem, calc(3 * var(--vw)), 3rem);
   width: 100%;
 }
 
 .cert-card {
   flex: 0 0 auto;
-  height: min(52vh, 26vw);    /* portrait cards; landscape one gets wider automatically */
+  height: min(52vh, calc(26 * var(--vw)));    /* portrait cards; landscape one gets wider automatically */
   will-change: transform;
 }
 
@@ -181,7 +181,7 @@
 
 @media (max-width: 768px) {
   .cert-row { gap: 0.625rem; }
-  .cert-card { height: min(30vh, 30vw); }
+  .cert-card { height: min(30vh, calc(30 * var(--vw))); }
 }
 
 
@@ -329,19 +329,19 @@
   }
 }
 /* Instrument Serif is condensed: size the statement heading up so it keeps its original presence */
-.about-content h2 { font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.98; letter-spacing: -0.015em; max-width: 14ch; }
-@media (max-width: 700px) { .about-content h2 { font-size: clamp(2.75rem, 13vw, 3.5rem); max-width: none; } }
+.about-content h2 { font-size: clamp(3.5rem, calc(8 * var(--vw)), 7rem); line-height: 0.98; letter-spacing: -0.015em; max-width: 14ch; }
+@media (max-width: 700px) { .about-content h2 { font-size: clamp(2.75rem, calc(13 * var(--vw)), 3.5rem); max-width: none; } }
 
 /* ---- About revamp: portrait sticker + details on cream ---- */
-.about-image-box{width:min(26rem,70vw,49.6vh);height:auto;aspect-ratio:4/5;border:0 solid #1A1A1A;border-radius:1.5rem;box-shadow:0 0 0 #1A1A1A;background:#E8E0D0;will-change:transform,box-shadow}
+.about-image-box{width:min(26rem,calc(70 * var(--vw)),49.6vh);height:auto;aspect-ratio:4/5;border:0 solid #1A1A1A;border-radius:1.5rem;box-shadow:0 0 0 #1A1A1A;background:#E8E0D0;will-change:transform,box-shadow}
 .about-image-box .desk{object-position:50% 20%}
 .about-scrim{display:none}
 .about-overlay{justify-content:center;align-items:flex-end;padding:4rem 5vw 4rem 52vw}
-.about-overlay .paragraph{width:100%;margin-left:0;text-align:left;color:#1A1A1A;font-size:clamp(1.1rem,1.6vw,1.5rem);line-height:1.5}
+.about-overlay .paragraph{width:100%;margin-left:0;text-align:left;color:#1A1A1A;font-size:clamp(1.1rem,calc(1.6 * var(--vw)),1.5rem);line-height:1.5}
 .about-overlay .stats{width:100%;gap:1.5rem;margin-top:2.5rem;justify-content:flex-start}
 .about-overlay .stat{min-width:0;flex:1;text-align:left;color:#1A1A1A;background:#E8E0D0;border:0.1875rem solid #1A1A1A;border-radius:0.875rem;box-shadow:0.25rem 0.25rem 0 #1A1A1A;padding:.8rem 1rem}
 .about-overlay .stat p{font-size:.95rem}
-.about-overlay .stats h3{font-size:clamp(2rem,3.4vw,3rem)}
+.about-overlay .stats h3{font-size:clamp(2rem,calc(3.4 * var(--vw)),3rem)}
 @media (max-width:800px){.about-overlay{padding:0 1.5rem 2rem;justify-content:flex-end}.about-overlay .stats{flex-direction:row;gap:.6rem}.about-overlay .stat{min-width:0;max-width:none;width:auto;padding:.5rem}.about-overlay .stats h3{font-size:1.6rem}.about-overlay .paragraph{font-size:.95rem;line-height:1.45}}
 
 /* Whoosh layer for the About → Certifications pan */

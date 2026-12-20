@@ -48,7 +48,8 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
       st?.kill();
       const VW = window.innerWidth;
       const VH = window.innerHeight;
-      const k = Math.min(VW / 1440, VH / D.H);
+      // never drawn bigger than the 1440px design, so browser zoom-out makes it smaller like the rest of the site
+      const k = Math.min(VW / 1440, VH / D.H, 1);
       const offY = (VH - D.H * k) / 2;
       const vw = VW / k; // the viewport's width in design units
       const L = D.x0 + (count - 1) * D.S;

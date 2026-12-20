@@ -271,9 +271,9 @@ button {
 .buttons a.view-projects { color: #050505; }
 
 /* Instrument Serif is condensed: size the display type up to compensate */
-.hero-left h1 { font-size: clamp(3.75rem, 7.5vw, 6.25rem); line-height: 0.95; letter-spacing: -0.01em; }
-.hero-left h2 { font-size: clamp(1.7rem, 2.6vw, 2.25rem); line-height: 1.1; }
-@media (max-width: 850px) { .hero-left h1 { font-size: clamp(3rem, 12vw, 4rem); } }
+.hero-left h1 { font-size: clamp(3.75rem, calc(7.5 * var(--vw)), 6.25rem); line-height: 0.95; letter-spacing: -0.01em; }
+.hero-left h2 { font-size: clamp(1.7rem, calc(2.6 * var(--vw)), 2.25rem); line-height: 1.1; }
+@media (max-width: 850px) { .hero-left h1 { font-size: clamp(3rem, calc(12 * var(--vw)), 4rem); } }
 
 /* Interactive hero: canvas sits exactly over the placeholder image (same 1536x1002 box) */
 .hero-art { position: relative; width: 100%; line-height: 0; }
@@ -285,17 +285,17 @@ button {
 
 /* One layout everywhere: copy left, character right, scaling fluidly with the viewport (section keeps its full height) */
 @media (min-width: 0px) {
-  html body .hero { padding: clamp(5.5rem, 8vw, 100rem) clamp(1rem, 4vw, 100rem) 0; min-height: 100svh; }
+  html body .hero { padding: clamp(5.5rem, calc(8 * var(--vw)), 100rem) clamp(1rem, calc(4 * var(--vw)), 100rem) 0; min-height: 100svh; }
   html body .hero-content { flex-direction: row; gap: 0; }
   html body .hero-left { width: 56%; text-align: left; align-items: flex-start; }
   html body .hero-right { width: 48%; min-height: 0; scale: none; }
-  html body .hero-left h1 { font-size: clamp(2rem, 6.6vw, 100rem); margin-bottom: clamp(.5rem, 1vw, 20rem); }
-  html body .hero-left h2 { width: 100%; font-size: clamp(1rem, 2.6vw, 40rem); margin-bottom: clamp(.75rem, 2vw, 2rem); }
-  html body .hero-left p { width: 78%; font-size: clamp(.78rem, 1.4vw, 20rem); margin-bottom: clamp(1rem, 2vw, 2rem); }
-  html body .buttons { justify-content: flex-start; flex-wrap: wrap; gap: clamp(.5rem, 1vw, 1rem); }
-  html body .buttons a { padding: clamp(.55rem, 1vw, 20rem) clamp(.9rem, 1.7vw, 20rem); font-size: clamp(.78rem, 1.2vw, 20rem); }
-  html body .semi-circle { width: 43vw; height: 43vw; bottom: -15.7vw; right: -3.6vw; transform: none; }
-  html body .semi-circle-stroke { width: 50vw; height: 50vw; bottom: -18.5vw; right: -7vw; transform: none; }
+  html body .hero-left h1 { font-size: clamp(2rem, calc(6.6 * var(--vw)), 100rem); margin-bottom: clamp(.5rem, calc(1 * var(--vw)), 20rem); }
+  html body .hero-left h2 { width: 100%; font-size: clamp(1rem, calc(2.6 * var(--vw)), 40rem); margin-bottom: clamp(.75rem, calc(2 * var(--vw)), 2rem); }
+  html body .hero-left p { width: 78%; font-size: clamp(.78rem, calc(1.4 * var(--vw)), 20rem); margin-bottom: clamp(1rem, calc(2 * var(--vw)), 2rem); }
+  html body .buttons { justify-content: flex-start; flex-wrap: wrap; gap: clamp(.5rem, calc(1 * var(--vw)), 1rem); }
+  html body .buttons a { padding: clamp(.55rem, calc(1 * var(--vw)), 20rem) clamp(.9rem, calc(1.7 * var(--vw)), 20rem); font-size: clamp(.78rem, calc(1.2 * var(--vw)), 20rem); }
+  html body .semi-circle { width: calc(43 * var(--vw)); height: calc(43 * var(--vw)); bottom: calc(-15.7 * var(--vw)); right: calc(-3.6 * var(--vw)); transform: none; }
+  html body .semi-circle-stroke { width: calc(50 * var(--vw)); height: calc(50 * var(--vw)); bottom: calc(-18.5 * var(--vw)); right: calc(-7 * var(--vw)); transform: none; }
 }
 
 /* Portrait screens: text on top, the character fills the lower part so the full-height hero never looks empty */
@@ -303,9 +303,9 @@ button {
   html body .hero-left p { width: 100%; }
   html body .hero-right { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; }
   html body .hero-left { width: 62%; }
-  html body .hero { padding-top: clamp(6.5rem, 14vw, 8rem); }
-  html body .semi-circle { width: 92vw; height: 92vw; bottom: -34vw; right: -8vw; }
-  html body .semi-circle-stroke { width: 108vw; height: 108vw; bottom: -41vw; right: -16vw; }
+  html body .hero { padding-top: clamp(6.5rem, calc(14 * var(--vw)), 8rem); }
+  html body .semi-circle { width: calc(92 * var(--vw)); height: calc(92 * var(--vw)); bottom: calc(-34 * var(--vw)); right: calc(-8 * var(--vw)); }
+  html body .semi-circle-stroke { width: calc(108 * var(--vw)); height: calc(108 * var(--vw)); bottom: calc(-41 * var(--vw)); right: calc(-16 * var(--vw)); }
 }
 
 /* Character image +24% on every screen below the desktop breakpoint */
@@ -315,6 +315,6 @@ button {
 
 /* Short phones: keep the circles below the copy and socials */
 @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
-  html body .semi-circle { width: 80vw; height: 80vw; bottom: -34vw; right: -6vw; }
-  html body .semi-circle-stroke { width: 90vw; height: 90vw; bottom: -42vw; right: -10vw; }
+  html body .semi-circle { width: calc(80 * var(--vw)); height: calc(80 * var(--vw)); bottom: calc(-34 * var(--vw)); right: calc(-6 * var(--vw)); }
+  html body .semi-circle-stroke { width: calc(90 * var(--vw)); height: calc(90 * var(--vw)); bottom: calc(-42 * var(--vw)); right: calc(-10 * var(--vw)); }
 }

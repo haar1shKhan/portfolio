@@ -1,4 +1,8 @@
 :root {
+  /* 1% of the window's width, but never more than at a 1440px window. Sizes that grow with the screen use this
+     instead of vw, so they stop at the design size: zooming the browser out then makes them smaller (plain vw
+     grows as you zoom out and cancels it), and very wide monitors get the 1440 design, centred. */
+  --vw: min(1vw, 14.4px);
   --cream: #F5F0E8;
   --sand: #E8E0D0;
   --ink: #1A1A1A;

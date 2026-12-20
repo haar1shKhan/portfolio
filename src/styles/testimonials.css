@@ -1,12 +1,12 @@
 /* Testimonials: letters in an envelope. The section keeps the orange band (.testi); the envelope is sand with
    ink outlines and the letters are cream sticker-paper, both with the site's hard ink shadow. */
 .tl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 36rem); grid-template-areas: "head stage" "nav stage";
-  column-gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  column-gap: clamp(2rem, calc(6 * var(--vw)), 6rem); align-items: center; }
 .tl-head { grid-area: head; align-self: end; }
 /* a single letter has no controls: the heading sits level with the envelope */
 .tl:not(:has(.tl-nav)) { grid-template-areas: "head stage"; }
 .tl:not(:has(.tl-nav)) .tl-head { align-self: center; }
-.tl-heading { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.02; letter-spacing: -0.01em; max-width: 12ch; color: #F5F0E8; }
+.tl-heading { font-size: clamp(2.6rem, calc(5.4 * var(--vw)), 4.4rem); line-height: 1.02; letter-spacing: -0.01em; max-width: 12ch; color: #F5F0E8; }
 .tl-heading em { font-style: normal; color: #1A1A1A; }
 
 /* ---------- the stage: envelope back, flap, the letters, envelope front (pocket), in that stacking order ---------- */
@@ -45,7 +45,7 @@
 .tl-stage[data-phase="out"] .tl-stack { z-index: 7; transform: none; transition: transform 0.72s cubic-bezier(0.3, 1.25, 0.45, 1); }
 
 .tl-letter { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1.1rem; min-height: 17rem;
-  padding: clamp(1.25rem, 3vw, 2rem); background: #F5F0E8; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 0.6rem;
+  padding: clamp(1.25rem, calc(3 * var(--vw)), 2rem); background: #F5F0E8; color: #1A1A1A; border: 2px solid #1A1A1A; border-radius: 0.6rem;
   box-shadow: 0.35rem 0.35rem 0 #1A1A1A; transform: translateY(calc(var(--p) * -0.3rem)); backface-visibility: hidden; }
 .tl-stage[data-phase="out"] .tl-letter { transform: translate(var(--x), var(--y)) rotate(var(--r));
   transition: transform 0.6s cubic-bezier(0.3, 1.1, 0.4, 1) calc(0.12s + var(--p) * 0.07s), opacity 0.4s 0.3s; }
@@ -58,7 +58,7 @@
   outline: 2px dotted #F5F0E8; outline-offset: -5px; border: 2px solid #1A1A1A; transform: rotate(5deg);
   font-family: var(--font-serif), serif; font-size: 3.4rem; line-height: 1; padding-top: 1.05rem; }
 .tl-quote { flex: 1; margin: 0; }
-.tl-quote p { font-family: var(--font-serif), serif; font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.32; letter-spacing: -0.005em; text-wrap: pretty; }
+.tl-quote p { font-family: var(--font-serif), serif; font-size: clamp(1.15rem, calc(1.7 * var(--vw)), 1.45rem); line-height: 1.32; letter-spacing: -0.005em; text-wrap: pretty; }
 .tl-sign { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
 .tl-sign strong { font-family: var(--font-serif), serif; font-size: 1.1rem; font-weight: 700; }
 .tl-sign span { opacity: 0.75; }

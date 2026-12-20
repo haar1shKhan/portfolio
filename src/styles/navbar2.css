@@ -130,7 +130,7 @@
 /* ── Split link ── */
 .fullscreen-menu a {
   color: white;
-  font-size: clamp(2rem, 5vw, 5rem);
+  font-size: clamp(2rem, calc(5 * var(--vw)), 5rem);
   font-weight: 400;
   text-decoration: none;
   transition: opacity 0.2s ease;

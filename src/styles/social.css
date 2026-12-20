@@ -21,10 +21,10 @@
 .social-row--dark .social-btn:hover { --bg: #F5F0E8; }
 
 /* hero row: label + tiles under the buttons */
-.hero-socials { display: flex; align-items: center; gap: 1rem; margin-top: clamp(1rem, 2vw, 2rem); }
-.hero-socials .label { font-size: clamp(0.7rem, 0.9vw, 0.85rem); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26, 26, 26, 0.6); white-space: nowrap; }
-.hero-socials .rule { width: clamp(1.5rem, 3vw, 3rem); height: 2px; background: #1A1A1A; opacity: 0.3; border-radius: 2px; }
-.hero-socials .social-btn { width: clamp(2.3rem, 3vw, 2.9rem); height: clamp(2.3rem, 3vw, 2.9rem); }
+.hero-socials { display: flex; align-items: center; gap: 1rem; margin-top: clamp(1rem, calc(2 * var(--vw)), 2rem); }
+.hero-socials .label { font-size: clamp(0.7rem, calc(0.9 * var(--vw)), 0.85rem); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(26, 26, 26, 0.6); white-space: nowrap; }
+.hero-socials .rule { width: clamp(1.5rem, calc(3 * var(--vw)), 3rem); height: 2px; background: #1A1A1A; opacity: 0.3; border-radius: 2px; }
+.hero-socials .social-btn { width: clamp(2.3rem, calc(3 * var(--vw)), 2.9rem); height: clamp(2.3rem, calc(3 * var(--vw)), 2.9rem); }
 
 /* Phones: one tidy row, no label, so the tiles never wrap over the artwork */
 @media (max-width: 800px) {
