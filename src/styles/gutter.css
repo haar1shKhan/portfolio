@@ -9,5 +9,8 @@
   html body .cs-home,
   html body .testi { padding-inline: calc(var(--gx) + 4rem); }
   html body .footer-section { padding-inline: calc(var(--gx) + 5rem); }
+}
+/* only from 1400px: below that --gx is negative and the fixed 45.5rem pushes the stat cards off screen */
+@media (min-width: 87.5rem) {
   html body .about-overlay { padding-left: calc(var(--gx) + 45.5rem); padding-right: calc(var(--gx) + 4.375rem); }
 }
