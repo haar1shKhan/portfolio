@@ -1,0 +1,2 @@
+.pt-sheet { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: #FF4D00; visibility: hidden; will-change: transform; }
+.pt-sheet img { width: clamp(7rem, 16vw, 11rem); height: auto; }

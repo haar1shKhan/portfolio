@@ -132,14 +132,13 @@ const Navbar = ({ solid = false }) => {
     }
   };
 
-  // Adaptive contrast: sample the first opaque background under the menu icon and under the logo, then
-  // switch the icon (light/dark) and the logo sticker (light/dark/orange variant) so neither blends into the section.
+  // Adaptive contrast: sample the first opaque background under the logo and switch the sticker
+  // (light/dark/orange variant) so it doesn't blend into the section.
   useEffect(() => {
     const navbar = document.querySelector(".navbar");
-    const burger = hamburgerRef.current;
     const logo = navbar?.querySelector(".logo");
-    if (!navbar || !burger) return;
-    let last = 0, tone = "", logoTone = "";
+    if (!navbar || !logo) return;
+    let last = 0, logoTone = "";
     const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     // returns "light" | "dark" | "orange" for the background under the centre of an element
     const kindUnder = (target) => {
@@ -170,13 +169,8 @@ const Navbar = ({ solid = false }) => {
     const tick = (time) => {
       if (time - last < 0.05) return;
       last = time;
-      const k = kindUnder(burger);
-      const t = k === "orange" ? "light" : k; // dark icon on both light and orange backgrounds
-      if (t !== tone) { tone = t; navbar.dataset.tone = t; }
-      if (logo) {
-        const lk = kindUnder(logo);
-        if (lk !== logoTone) { logoTone = lk; navbar.dataset.logo = lk; }
-      }
+      const lk = kindUnder(logo);
+      if (lk !== logoTone) { logoTone = lk; navbar.dataset.logo = lk; }
     };
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);
@@ -298,15 +292,18 @@ const Navbar = ({ solid = false }) => {
           >
             {site.hireLabel || "Hire Me"}
           </a>
-          <div
+          <button
+            type="button"
             ref={hamburgerRef}
             className={`hamburger ${isOpen ? "active" : ""}`}
             onClick={toggleMenu}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
           >
             <span></span>
             <span></span>
             <span></span>
-          </div>
+          </button>
         </div>
       </header>
 

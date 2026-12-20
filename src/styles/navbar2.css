@@ -174,31 +174,46 @@
   mix-blend-mode: normal;
 }
 
-/* Inner pages: soft background that fades in after scrolling */
-.navbar.navbar-solid {
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+/* ── Menu button: the same sticker as Hire Me (styles/buttons.css), in cream so it reads on any background ── */
+.navbar .btn.primary { font-weight: 600; }
+.navbar .btn.primary.menu-open { background-color: #F5F0E8; }
+.navbar .hamburger {
+  box-sizing: border-box; width: 2.9rem; height: 2.75rem; padding: 0.76rem 0.68rem; appearance: none; background: #F5F0E8;
+  border: 2px solid #1A1A1A; border-radius: var(--btn-r); box-shadow: 0.1875rem 0.1875rem 0 var(--btn-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.navbar.navbar-solid.is-scrolled {
-  background-color: rgba(245, 240, 232, 0.9);
-  -webkit-backdrop-filter: blur(0.625rem);
-  backdrop-filter: blur(0.625rem);
-  box-shadow: 0 1px 0 rgba(26, 26, 26, 0.08);
-}
-/* the blur creates its own blending context, so keep the menu icon a plain dark colour there */
-.navbar.navbar-solid.is-scrolled .hamburger span { mix-blend-mode: normal; background-color: #1F1409; }
-.navbar-solid.navbar-on-dark.is-scrolled { background-color: rgba(26, 26, 26, 0.88); }
-@media (prefers-reduced-motion: reduce) { .navbar.navbar-solid { transition: none; } }
+.navbar .hamburger:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--btn-shadow); }
+.navbar .hamburger:active { transform: translate(0.1875rem, 0.1875rem); box-shadow: 0 0 0 var(--btn-shadow); }
+.navbar .hamburger:focus-visible { outline: 0.1875rem solid var(--btn-shadow); outline-offset: 0.1875rem; }
+.navbar .hamburger span { display: block; width: 100%; height: 0.14rem; background: #1A1A1A; mix-blend-mode: normal;
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease; }
+.navbar .hamburger.active span:nth-child(1) { transform: translateY(0.45rem) rotate(45deg); }
+.navbar .hamburger.active span:nth-child(3) { transform: translateY(-0.45rem) rotate(-45deg); }
 
-/* Over the orange Process stages: keep logo, button and menu icon readable */
+/* Inner pages: once scrolled, the bar floats as a cream sticker */
+.navbar.navbar-solid { transition: padding 0.35s ease; }
+.navbar.navbar-solid::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 0.6rem calc(var(--gw) + min(2.5%, 2.25rem)) 0.6rem;
+  background: #F5F0E8; border: 2px solid #1A1A1A; border-radius: 1.25rem; box-shadow: 0.3rem 0.3rem 0 #1A1A1A;
+  opacity: 0; transform: translateY(-0.9rem);
+  transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* on the cream bar the button shadows are always ink */
+.navbar.navbar-solid.is-scrolled { padding-block: 1.15rem; --btn-shadow: #1A1A1A; }
+.navbar.navbar-solid.is-scrolled::before { opacity: 1; transform: none; }
+/* on the pill the logo always sits on cream */
+.navbar.navbar-solid.is-scrolled .logo-img { opacity: 0; }
+.navbar.navbar-solid.is-scrolled .logo-img--light { opacity: 1; }
+@media (max-width: 640px) {
+  .navbar.navbar-solid::before { inset-inline: 0.5rem; }
+  .navbar.navbar-solid.is-scrolled { padding-inline: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .navbar.navbar-solid, .navbar.navbar-solid::before { transition: none; } }
+
+/* Over the orange Process stages: keep logo and button readable */
 .navbar-on-orange .logo { color: #1A1A1A; }
-.navbar-on-orange .btn.primary { background: #1A1A1A; color: #F5F0E8; }
-.navbar-on-orange .hamburger span { background-color: #1A1A1A; mix-blend-mode: normal; }
-
-/* Menu icon follows the background under it (set by Navbar2: data-tone = "light" | "dark" background) */
-.navbar .hamburger span { mix-blend-mode: normal; transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease, background-color 0.3s ease; }
-.navbar[data-tone="light"] .hamburger span { background-color: #1A1A1A; }
-.navbar[data-tone="dark"] .hamburger span { background-color: #F5F0E8; }
-.navbar .hamburger span { transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease, background-color 0.12s ease; }
+.navbar .btn.primary:where(.navbar-on-orange *) { background: #1A1A1A; color: #F5F0E8; }
 
 /* ── Sticker logo: 3 variants stacked, the one for the background underneath is shown ── */
 .logo { font-size: 0; line-height: 0; letter-spacing: 0; }
