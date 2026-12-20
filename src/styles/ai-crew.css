@@ -20,7 +20,6 @@
 .ai-card:hover .ai-gnome { transform: translateY(-0.5rem) rotate(-2deg); }
 .ai-card h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin: 0 0 0.5rem; }
 .ai-role { padding: 0.2rem 0.75rem; margin-bottom: 0.75rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1A1A1A; border: 2px solid var(--brand); border-radius: 999px; }
-.ai-card > p:last-child { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #5A5048; }
 /* Gemini trips every few seconds */
 .ai-gnome--gemini { transform-origin: 50% 95%; animation: ai-stumble 4s ease-in-out infinite; }
 @keyframes ai-stumble { 0%, 72%, 100% { rotate: 0deg; } 77% { rotate: 9deg; } 83% { rotate: -5deg; } 89% { rotate: 2deg; } }

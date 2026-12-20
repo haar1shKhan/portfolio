@@ -19,7 +19,6 @@ export default function AiCrew({ d }) {
             <AiGnome helper={m.helper} />
             <h3>{NAMES[m.helper]}</h3>
             {m.role && <span className="ai-role">{m.role}</span>}
-            {m.text && <p>{m.text}</p>}
           </li>
         ))}
       </ul>
