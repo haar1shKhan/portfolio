@@ -2,4 +2,4 @@
 .pt-sheet img { width: clamp(7rem, 16vw, 11rem); height: auto; }
 /* the gnome on his rope, right side, above the sheet */
 .pt-climber { position: fixed; top: 0; right: 4vw; z-index: 9001; pointer-events: none; visibility: hidden; will-change: transform; }
-.pt-gnome { display: block; height: clamp(8rem, 27vh, 14rem); width: auto; aspect-ratio: 160 / 230; overflow: visible; }
+.pt-gnome { display: block; height: clamp(6rem, 19vh, 10rem); width: auto; aspect-ratio: 160 / 230; overflow: visible; }
