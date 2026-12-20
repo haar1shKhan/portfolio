@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { useSiteContent } from "./SiteContent";
 import { whatsappLink } from "../lib/cms/links";
 import { PeekGnome } from "./Gnomes";
+import { img } from "../lib/img";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -166,14 +167,37 @@ const Navbar = () => {
       }
       return "light";
     };
-    const tick = (time) => {
-      if (time - last < 0.05) return;
-      last = time;
+    // Looking under the logo makes the browser lay the page out, so only look when something can have moved:
+    // while scrolling (at most ~8 times a second), just after it stops (scrubbed animations ease on for about a
+    // second), on resize, while the menu opens or closes, and a few times after the page appears.
+    let raf = 0;
+    const timers = new Set();
+    const check = () => {
+      raf = 0;
+      last = performance.now();
       const lk = kindUnder(logo);
       if (lk !== logoTone) { logoTone = lk; navbar.dataset.logo = lk; }
     };
-    gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
+    const soon = () => { if (!raf) raf = requestAnimationFrame(check); };
+    const later = (...delays) => delays.forEach((ms) => { const t = setTimeout(() => { timers.delete(t); soon(); }, ms); timers.add(t); });
+    let settle = [];
+    const onScroll = () => {
+      if (performance.now() - last > 120) soon();
+      settle.forEach(clearTimeout);
+      settle = [150, 500, 1100].map((ms) => setTimeout(soon, ms));
+    };
+    const onBurst = () => later(0, 250, 500, 750, 1000, 1300);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("navbar:recheck", onBurst);
+    later(0, 600, 1500, 3000);
+    return () => {
+      cancelAnimationFrame(raf);
+      settle.forEach(clearTimeout); timers.forEach(clearTimeout);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("navbar:recheck", onBurst);
+    };
   }, []);
 
   // Watches actual page sections tagged data-navbar-theme="dark" and
@@ -249,6 +273,7 @@ const Navbar = () => {
   useLayoutEffect(() => {
     if (!tl.current) return;
     const wrapper = menuWrapperRef.current;
+    window.dispatchEvent(new Event("navbar:recheck"));
 
     if (isOpen && startedOpen && !tl.current.jumped) {
       // arrived with the menu already open (page change): jump to the fully open state, no re-animation
@@ -281,9 +306,9 @@ const Navbar = () => {
         <h2 className="logo">
           <Link href="/" aria-label={`${site.name}, home`}>
             {/* three sticker variants stacked; the one matching the background underneath fades in */}
-            <img className="logo-img logo-img--light" src="/logo/hk-sticker-light.png" alt="" width="760" height="620" />
-            <img className="logo-img logo-img--dark" src="/logo/hk-sticker-dark.png" alt="" width="760" height="620" />
-            <img className="logo-img logo-img--orange" src="/logo/hk-sticker-orange.png" alt="" width="760" height="620" />
+            <img className="logo-img logo-img--light" src={img("/logo/hk-sticker-light.png")} alt="" width="760" height="620" />
+            <img className="logo-img logo-img--dark" src={img("/logo/hk-sticker-dark.png")} alt="" width="760" height="620" />
+            <img className="logo-img logo-img--orange" src={img("/logo/hk-sticker-orange.png")} alt="" width="760" height="620" />
           </Link>
         </h2>
         <PeekGnome />

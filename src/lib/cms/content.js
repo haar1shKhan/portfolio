@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
+import { swapImages } from "../img";
 import { draftMode } from "next/headers";
 import { hasDb, readAllDocs } from "./db";
 import { seedDocs, seedSettings } from "./seed";
@@ -91,7 +92,8 @@ function buildView(docs, preview) {
 export const getContent = cache(async () => {
   const preview = await isPreview();
   const docs = preview ? await loadDocs() : await cachedDocs();
-  return buildView(docs, preview);
+  // serve the lighter WebP copies of large images (the saved addresses don't change)
+  return swapImages(buildView(docs, preview));
 });
 
 // Values the client components (navbar, footer, contact card, social icons) need on every page.

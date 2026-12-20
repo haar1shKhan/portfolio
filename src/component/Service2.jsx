@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { BucketGnome, BUCKET_MOUTH, HoseStub } from "./Gnomes";
 import { splitAccent } from "../lib/cms/accent";
+import { img } from "../lib/img";
 import "../styles/service2.css";
 
 
@@ -292,7 +293,7 @@ const cardsRef = useRef([]);
               ref={(el) => (cardsRef.current[index] = el)}
             >
               <div className="service-content">
-                <img src={service.image || "/demo.png"} alt="" />
+                <img src={service.image || img("/demo.png")} alt="" />
                 <div className="card-text">
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>

@@ -50,6 +50,10 @@ export default function HKLoader({ ready = true, minDuration = 1800, onDone }) {
     // keeps the main thread busy (hydration, effects), the counter pauses and carries on from the same spot
     // instead of leaping ahead to catch up with wall-clock time.
     let vt = 0, shown = 0, last = performance.now();
+    // The loader is in the server HTML, so its intro has been playing since the page first appeared. On a slow
+    // phone the scripts can take seconds to arrive; that time counts toward minDuration (the counter itself
+    // still starts from 0 and climbs smoothly).
+    const shownFor = Math.min(performance.now(), minDuration);
 
     const render = (v) => {
       path.style.strokeDashoffset = len * (1 - v);
@@ -67,7 +71,7 @@ export default function HKLoader({ ready = true, minDuration = 1800, onDone }) {
       last = now;
       if (!finishing) {
         shown = 0.92 * (1 - Math.exp(-vt / 900));
-        if (readyRef.current && vt >= minDuration) {
+        if (readyRef.current && vt + shownFor >= minDuration) {
           finishing = true; fStart = vt; pStart = shown;
           fDur = 300 + 600 * (1 - shown); // further to go: take a little longer, so it never snaps
         }

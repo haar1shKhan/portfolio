@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { GO } from "../lib/page-go";
 import { RopeGnome } from "./Gnomes";
+import { img } from "../lib/img";
 import "../styles/page-transition.css";
 
 
@@ -108,7 +109,7 @@ export default function PageTransition() {
   return (
     <>
       <div ref={sheet} className="pt-sheet" aria-hidden="true">
-        <img src="/logo/hk-sticker-orange.png" alt="" width="760" height="620" />
+        <img src={img("/logo/hk-sticker-orange.png")} alt="" width="760" height="620" />
       </div>
       <div ref={climber} className="pt-climber" aria-hidden="true">
         <RopeGnome className="pt-gnome" />

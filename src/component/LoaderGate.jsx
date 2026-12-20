@@ -18,14 +18,21 @@ export default function LoaderGate() {
     return () => { el.style.overflow = prev; };
   }, [active]);
 
-  // ready = fonts loaded AND the window load event fired (images included); 8 s safety net.
+  // ready = fonts loaded AND the images on the first screen are decoded, so nothing pops in when the loader lifts.
+  // Images further down keep loading afterwards (waiting for all of them kept phones on the loader for 20 s).
+  // 6 s safety net.
   useEffect(() => {
     if (!active) return;
     let dead = false;
     const fonts = document.fonts?.ready ?? Promise.resolve();
-    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((r) => window.addEventListener("load", r, { once: true }));
-    Promise.all([fonts, loaded]).then(() => { if (!dead) setReady(true); });
-    const t = setTimeout(() => { if (!dead) setReady(true); }, 8000);
+    const firstScreen = [...document.images].filter((im) => {
+      if (im.closest(".hk-loader") || im.loading === "lazy") return false;
+      const r = im.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+    });
+    const shown = firstScreen.map((im) => im.decode().catch(() => {})); // decode() waits for the download too
+    Promise.all([fonts, ...shown]).then(() => { if (!dead) setReady(true); });
+    const t = setTimeout(() => { if (!dead) setReady(true); }, 6000);
     return () => { dead = true; clearTimeout(t); };
   }, [active]);
 
