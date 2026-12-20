@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSiteContent } from "./SiteContent";
 import { whatsappLink } from "../lib/cms/links";
+import { PeekGnome } from "./Gnomes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -286,6 +287,7 @@ const Navbar = ({ solid = false }) => {
             <img className="logo-img logo-img--orange" src="/logo/hk-sticker-orange.png" alt="" width="760" height="620" />
           </Link>
         </h2>
+        {solid && <PeekGnome />}
         <div className="nav-actions">
           <a  href={whatsappLink(site, "")}
             className={`btn primary ${isOpen ? "menu-open" : ""}`}

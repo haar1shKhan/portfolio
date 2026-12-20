@@ -461,3 +461,51 @@ export function HoseStub({ fed, className, style }) {
     </svg>
   );
 }
+
+/* ------------------------------------------------------------------------------------------------
+   Peek gnome: just hat, eyes and nose over the bottom rim of the floating navbar. His eyes follow the
+   cursor and he ducks when it gets close. Shown and hidden by CSS (navbar2.css).
+------------------------------------------------------------------------------------------------ */
+export function PeekGnome() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.7);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60);
+      el.style.setProperty("--lx", `${f1((dx / d) * 4.5 * k)}px`);
+      el.style.setProperty("--ly", `${f1((dy / d) * 4.5 * k)}px`);
+      el.toggleAttribute("data-duck", d < 75);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  return (
+    <div ref={ref} className="peek" aria-hidden="true">
+      <svg className="peek-head" viewBox="55 0 90 135">
+        <HeadBase />
+        <path d="M76 87 Q85 82 93 87 M107 87 Q115 82 124 87" fill="none" {...line(3)} />
+        <g className="peek-eyes">
+          {[86, 114].map((x) => (
+            <g key={x}>
+              <ellipse cx={x} cy="100" rx="9.5" ry="11" fill="#FFFFFF" {...line(3)} />
+              <g className="peek-pupil">
+                <circle cx={x} cy="101" r="5" fill={INK} />
+                <circle cx={x + 2} cy="99" r="1.8" fill="#FFFFFF" />
+              </g>
+            </g>
+          ))}
+        </g>
+        <MoustacheNose />
+        <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
+        <rect x="60" y="72" width="80" height="18" rx="9" fill={ORANGE} {...line()} />
+        <path d="M74 74 L74 88 M87 73 L87 89 M100 73 L100 89 M113 73 L113 89 M126 74 L126 88" fill="none" {...line(2)} opacity="0.3" />
+      </svg>
+      {/* mittens holding the rim */}
+      <span className="peek-hand peek-hand--l" />
+      <span className="peek-hand peek-hand--r" />
+    </div>
+  );
+}
