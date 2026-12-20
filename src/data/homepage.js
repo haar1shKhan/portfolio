@@ -84,4 +84,5 @@ export const caseStudiesSection = {
 export const testimonialsSection = {
   eyebrow: "Kind words",
   heading: "Letters from *happy clients*.",
+  linkLabel: "Read all testimonials",
 };

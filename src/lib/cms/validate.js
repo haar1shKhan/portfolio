@@ -4,7 +4,7 @@ import { SECTION_TYPES } from "./sections";
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // URLs the site already uses, which a new page must not take.
-export const RESERVED_SLUGS = ["", "about", "projects", "services", "case-studies", "admin", "api", "sitemap.xml", "robots.txt", "icon.png", "apple-icon.png", "_next"];
+export const RESERVED_SLUGS = ["", "about", "projects", "services", "case-studies", "testimonials", "feedback", "admin", "api", "sitemap.xml", "robots.txt", "icon.png", "apple-icon.png", "_next"];
 
 const MAX_STRING = 20000;
 const LINK_KEY = /(href|url|src|image|portrait)$/i;

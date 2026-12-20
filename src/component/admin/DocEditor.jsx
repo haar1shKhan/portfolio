@@ -106,7 +106,7 @@ export default function DocEditor({ kind, id, initial, updatedAt: initialUpdated
       <h2>Publish</h2>
       <p className="adm-card-sub">
         <span className={`adm-badge adm-badge--${live ? "published" : "draft"}`}>{live ? "Published" : "Draft"}</span>{" "}
-        {live ? "Live on the site." : "Hidden from visitors. Preview shows it."}
+        {live ? "Live on the site." : doc.devSample ? "Development sample: shown when you run the site on your computer, never on the live site. Publish puts it live." : "Hidden from visitors. Preview shows it."}
       </p>
       <div className="adm-head-actions">
         {live ? (

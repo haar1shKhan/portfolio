@@ -1,13 +1,13 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import LetterBody from "./TestimonialLetter";
 import { Accent } from "../lib/cms/accent";
 
 import "../styles/home-sections.css";
 import "../styles/testimonials.css";
 
 const DEFAULT_HEADING = "Letters from *happy clients*.";
-const companyHref = (u) => (/^[a-z][a-z0-9+.-]*:|^\//i.test(u) ? u : `https://${u}`);
 // Time on each letter before it's shuffled to the back: long enough to read it.
 const readTime = (q = "") => Math.min(13000, Math.max(5500, 2600 + q.length * 48));
 
@@ -23,7 +23,7 @@ const poseTransform = (p) => { const q = pose(p); return `translate(${q.x}, ${q.
 // Renders nothing until at least one published testimonial exists.
 // The letters wait inside an envelope; when the section scrolls into view the flap opens and they slide out
 // into a little stack. Then the front letter is read and shuffled to the back, and the next one is on top.
-export default function TestimonialsSection({ data = {}, items = [], projects = [] }) {
+export default function TestimonialsSection({ data = {}, items = [], projects = [], moreHref = null }) {
   const n = items.length;
   const [order, setOrder] = useState(() => items.map((_, i) => i)); // order[0] is the letter in front
   const [phase, setPhase] = useState("closed"); // closed → open (flap) → rising → out
@@ -150,23 +150,7 @@ export default function TestimonialsSection({ data = {}, items = [], projects = 
                 role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`}
                 aria-hidden={isFront ? undefined : true} inert={!isFront}
                 style={{ "--x": q.x, "--y": q.y, "--r": q.r, "--p": p, zIndex: n - p }}>
-                <div className="tl-letter-top">
-                  <span className="tl-no">No. {String(i + 1).padStart(2, "0")}</span>
-                  <span className="tl-stamp" aria-hidden="true">“</span>
-                </div>
-                <blockquote className="tl-quote"><p>{t.quote}</p></blockquote>
-                <footer className="tl-sign">
-                  <strong>— {t.name}</strong>
-                  {(t.role || t.company) && (
-                    <span>
-                      {t.role}{t.role && t.company ? ", " : ""}
-                      {t.company && (t.companyUrl
-                        ? <a href={companyHref(t.companyUrl)} target="_blank" rel="noopener noreferrer">{t.company} ↗</a>
-                        : t.company)}
-                    </span>
-                  )}
-                  {project && <Link href={`/projects/${project.slug}`}>On {project.title} →</Link>}
-                </footer>
+                <LetterBody t={t} n={i + 1} project={project} />
               </article>
             );
           })}
@@ -198,6 +182,7 @@ export default function TestimonialsSection({ data = {}, items = [], projects = 
                 onAnimationEnd={() => shuffle(1, false)} />
             )}
           </span>
+          {moreHref && <Link className="tl-more" href={moreHref}>{data.linkLabel || "Read all testimonials"} →</Link>}
         </div>
       )}
       <p className="tl-sr" aria-live="polite">{said}</p>

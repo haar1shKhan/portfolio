@@ -19,7 +19,7 @@ export default async function Testimonials() {
         row={(d) => ({
           title: [d.name, d.company].filter(Boolean).join(", ") || "Untitled",
           quote: (d.quote || "").slice(0, 70) + ((d.quote || "").length > 70 ? "…" : ""),
-          from: d.source === "feedback link" ? "Feedback link" : "Added here",
+          from: d.devSample ? "Dev sample (local only)" : d.source === "feedback link" ? "Feedback link" : "Added here",
         })} />
       <div style={{ marginTop: "2rem" }}>
         <FeedbackLinks initialLinks={links} defaultMinutes={options.defaultMinutes} smtpReady={Boolean(smtp && smtpReady(smtp))} projects={projects}
