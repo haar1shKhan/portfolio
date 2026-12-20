@@ -516,25 +516,3 @@ export function PeekGnome() {
     </div>
   );
 }
-
-/* Curtain gnome: a still drawing (no clock, no listeners). PageTransition only moves it. */
-export function PushGnome({ className }) {
-  return (
-    <svg className={className} viewBox="30 0 140 194">
-      <Boots l={74} r={126} />
-      <path d={BODY} fill="#2B2B2B" {...line()} />
-      <Arms d="M72 140 Q50 140 46 168 M128 140 Q150 140 154 168" />
-      <Hand x={46} y={171} />
-      <Hand x={154} y={171} />
-      <HeadBase />
-      <StrainEyes />
-      <Beard />
-      <GritMouth />
-      <MoustacheNose />
-      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" transform="translate(4 4)" fill={INK} />
-      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
-      <rect x="60" y="72" width="80" height="20" rx="10" transform="translate(4 4)" fill={INK} />
-      <rect x="60" y="72" width="80" height="20" rx="10" fill={CREAM} {...line()} />
-    </svg>
-  );
-}

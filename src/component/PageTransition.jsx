@@ -1,12 +1,10 @@
 "use client";
-// Barba-style page transition for the App Router: a gnome jumps onto a curtain and pushes it down over the page,
-// Next swaps the route underneath, then both carry on out of the bottom. (Barba swaps the DOM, which React owns.)
-// Only transforms are animated, so it stays on the compositor.
+// Barba-style page transition for the App Router: an orange sheet covers the page, Next swaps the route
+// underneath, then the sheet leaves. (Barba itself swaps the DOM, which React owns.)
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { GO } from "../lib/page-go";
-import { PushGnome } from "./Gnomes";
 import "../styles/page-transition.css";
 
 
@@ -20,19 +18,15 @@ export default function PageTransition() {
 
   useEffect(() => {
     const el = sheet.current;
-    const [top, bottom, gnome] = el.children;
-    const hem = () => window.innerHeight * 0.09; // how far a hem bulges past the curtain
+    const mark = el.firstChild;
 
     reveal.current = () => {
       if (!busy.current) return;
       clearTimeout(fallback.current);
       // a short beat so the new page has painted under the sheet
-      gsap.timeline({ delay: 0.1, onComplete: () => { busy.current = false; gsap.set(el, { autoAlpha: 0 }); } })
-        // one more shove: he drops out of the bottom and the curtain follows him
-        .to(gnome, { scaleY: 0.82, scaleX: 1.1, duration: 0.16, ease: "power2.out" })
-        .to(gnome, { y: () => gnome.getBoundingClientRect().height * 1.2, scaleY: 1.12, scaleX: 0.94, duration: 0.3, ease: "power2.in" })
-        .to(el, { yPercent: 112, duration: 0.65, ease: "power3.inOut" }, "-=0.18")
-        .to(top, { scaleY: 1, duration: 0.35, ease: "power2.out" }, "<");
+      gsap.timeline({ delay: 0.15, onComplete: () => { busy.current = false; gsap.set(el, { autoAlpha: 0 }); } })
+        .to(mark, { y: -30, opacity: 0, duration: 0.25, ease: "power2.in" })
+        .to(el, { yPercent: -100, borderRadius: "0 0 50% 50% / 0 0 18% 18%", duration: 0.65, ease: "power4.inOut" }, 0.08);
     };
 
     // Returns true when it takes over the navigation.
@@ -48,17 +42,10 @@ export default function PageTransition() {
           fallback.current = setTimeout(() => reveal.current(), 6000); // never leave the sheet stuck
         },
       })
-        .set(el, { autoAlpha: 1, yPercent: -112 })
-        .set(top, { scaleY: 0 })
-        .set(bottom, { scaleY: 1 })
-        // the jump happens above the screen; we first see him as the curtain comes down
-        .set(gnome, { y: () => hem() - window.innerHeight * 0.45, scaleX: 0.92, scaleY: 1.14 })
-        .to(gnome, { y: hem, duration: 0.24, ease: "power2.in" })
-        .to(gnome, { scaleX: 1.16, scaleY: 0.76, duration: 0.1, ease: "power1.out" })
-        .to(el, { yPercent: 0, duration: 0.7, ease: "power2.inOut" }, "<")
-        .to(gnome, { scaleX: 1, scaleY: 1, duration: 0.45, ease: "elastic.out(1, 0.45)" }, "<0.1")
-        .to(bottom, { scaleY: 0, duration: 0.28, ease: "power1.in" }, "-=0.28")
-        .to(gnome, { y: 0, duration: 0.28, ease: "power1.in" }, "<");
+        .set(el, { autoAlpha: 1, yPercent: 100, borderRadius: "50% 50% 0 0 / 18% 18% 0 0" })
+        .set(mark, { y: 30, opacity: 0 })
+        .to(el, { yPercent: 0, borderRadius: "0% 0% 0 0 / 0% 0% 0 0", duration: 0.6, ease: "power4.inOut" })
+        .to(mark, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, "-=0.2");
       return true;
     };
 
@@ -80,9 +67,7 @@ export default function PageTransition() {
 
   return (
     <div ref={sheet} className="pt-sheet" aria-hidden="true">
-      <span className="pt-hem pt-hem--top" />
-      <span className="pt-hem pt-hem--bottom" />
-      <PushGnome className="pt-gnome" />
+      <img src="/logo/hk-sticker-orange.png" alt="" width="760" height="620" />
     </div>
   );
 }

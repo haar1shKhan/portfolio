@@ -1,8 +1,2 @@
-/* The curtain: flat folds, a bulging hem on the leading edge, and the gnome standing on it. */
-.pt-sheet, .pt-hem { background-color: #FF4D00; background-image: repeating-linear-gradient(90deg, rgba(26, 26, 26, 0) 0 5vw, rgba(26, 26, 26, 0.09) 7.5vw, rgba(26, 26, 26, 0) 10vw); }
-.pt-sheet { position: fixed; inset: 0; z-index: 9000; visibility: hidden; will-change: transform; }
-.pt-hem { position: absolute; left: 0; right: 0; height: 18vh; border-radius: 50%; background-image: none; }
-.pt-hem--top { top: -9vh; transform: scaleY(0); }
-.pt-hem--bottom { bottom: -9vh; box-shadow: 0 0.45rem 0 #1A1A1A; }
-.pt-gnome { position: absolute; bottom: 0.5rem; left: 50%; height: clamp(8rem, 26vh, 15rem); width: auto; aspect-ratio: 140 / 194;
-  margin-left: calc(clamp(8rem, 26vh, 15rem) * -0.36); transform-origin: 50% 100%; overflow: visible; }
+.pt-sheet { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: #FF4D00; visibility: hidden; will-change: transform; }
+.pt-sheet img { width: clamp(7rem, 16vw, 11rem); height: auto; }
