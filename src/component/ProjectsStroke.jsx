@@ -84,7 +84,7 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
       [line, ink].forEach((p) => { p.setAttribute("d", d); p.setAttribute("stroke-width", (D.stroke / k).toFixed(2)); });
       ink.setAttribute("transform", `translate(${(D.ink / k).toFixed(2)} ${(D.ink / k).toFixed(2)})`);
       // never under the fixed navbar (~80px tall, not scaled); still ends above the labels that pass beneath it
-      gsap.set(headRef.current, { top: Math.max(offY + 92 * k, 96), right: 96 * k, scale: k, transformOrigin: "100% 0" });
+      gsap.set(headRef.current, { top: Math.max(offY + 92 * k, 96), right: 96 * k + Math.max(0, (VW - 1440) / 2), scale: k, transformOrigin: "100% 0" });
       const total = line.getTotalLength();
       [line, ink].forEach((p) => { p.style.strokeDasharray = `${total} ${total}`; });
 

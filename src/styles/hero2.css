@@ -285,7 +285,7 @@ button {
 
 /* One layout everywhere: copy left, character right, scaling fluidly with the viewport (section keeps its full height) */
 @media (min-width: 0px) {
-  html body .hero { padding: clamp(5.5rem, calc(8 * var(--vw)), 100rem) clamp(1rem, calc(4 * var(--vw)), 100rem) 0; min-height: 100svh; }
+  html body .hero { padding: clamp(5.5rem, calc(8 * var(--vw)), 100rem) calc(var(--gw) + clamp(1rem, calc(4 * var(--vw)), 100rem)) 0; min-height: 100svh; }
   html body .hero-content { flex-direction: row; gap: 0; }
   html body .hero-left { width: 56%; text-align: left; align-items: flex-start; }
   html body .hero-right { width: 48%; min-height: 0; scale: none; }

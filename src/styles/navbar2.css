@@ -2,7 +2,7 @@
   position: fixed;
   width: 100%;
   max-width: none;
-  padding: 1.5rem 5%;
+  padding: 1.5rem calc(var(--gw) + min(5%, 4.5rem)); /* 5% up to a 1440 window, then held to the 1440 column */
   display: flex;
   justify-content: space-between;
   align-items: center;

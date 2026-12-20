@@ -123,7 +123,10 @@ const cardsRef = useRef([]);
     line.parentNode.insertBefore(outline, line);
 
     let tween = null;
-    let hoseY = null; // page y of the hose's mouth (desktop)
+    // where the hose's mouth sits, measured from the top of #services (desktop). Kept relative to the section, not
+    // as a page position: pinned sections above change height when the window does (zooming too), which moves
+    // the section, and ScrollTrigger re-measures an element-relative end on every refresh.
+    let hoseRel = null;
     // The original line's points are in the SVG's own units, so they don't change with layout: sample once.
     let samples = null;
     const sampled = () => {
@@ -154,7 +157,7 @@ const cardsRef = useRef([]);
     // which sits at the left edge halfway between that card and the bottom of the section.
     const reshape = () => {
       line.setAttribute("d", box.dataset.d);
-      hoseY = null;
+      hoseRel = null;
       const sec = document.getElementById("services");
       const cards = sec ? sec.querySelectorAll(".service-card") : [];
       if (!isDesktop || cards.length < 2) return;
@@ -183,7 +186,7 @@ const cardsRef = useRef([]);
       let d = "M" + pts.map((p) => p.x.toFixed(1) + " " + p.y.toFixed(1)).join(" L");
       d += ` C${(P.x + ((P.x - Q.x) / n) * reach).toFixed(1)} ${(P.y + ((P.y - Q.y) / n) * reach).toFixed(1)} ${(E.x + 200).toFixed(1)} ${E.y.toFixed(1)} ${E.x.toFixed(1)} ${E.y.toFixed(1)}`;
       line.setAttribute("d", d);
-      hoseY = mouthY + window.scrollY;
+      hoseRel = mouthY - secR.top;
       if (stubRef.current) stubRef.current.style.top = `${mouthY - secR.top - 20}px`;
     };
 
@@ -200,7 +203,7 @@ const cardsRef = useRef([]);
           trigger: ".services-stage",
           start: "top center",
           // on desktop the line is finished as the hose's mouth reaches the middle of the screen
-          end: hoseY != null ? () => Math.max(hoseY - window.innerHeight / 2, 1) : "bottom center",
+          ...(hoseRel != null ? { endTrigger: "#services", end: `top+=${Math.round(hoseRel)} center` } : { end: "bottom center" }),
           scrub: true,
           onUpdate: (st) => setFed(st.progress > 0.995),
         },
