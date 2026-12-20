@@ -230,9 +230,10 @@
 
 /* ── Peek gnome: lives on the bottom rim of the floating bar ── */
 .peek { position: absolute; left: 50%; bottom: calc(0.6rem + 2px); width: 2.6rem; height: 3.5rem; margin-left: -1.3rem; pointer-events: none; visibility: hidden; }
-.peek::before { content: ""; position: absolute; inset: 0 -0.6rem; } /* room for the mittens */
+/* the window ends exactly on the rim: whatever is below it is out of sight */
+.peek-window { position: absolute; inset: -0.25rem -0.5rem 0; overflow: hidden; padding: 0.25rem 0.5rem 0; }
 .peek-head { display: block; width: 100%; height: auto; overflow: visible;
-  clip-path: inset(-10% -20% 8% -20%); transform: translateY(105%); transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), clip-path 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  transform: translateY(105%); transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .peek-hand { position: absolute; bottom: -0.2rem; width: 0.8rem; height: 0.6rem; border: 2px solid #1A1A1A; border-radius: 0.5rem 0.5rem 0.25rem 0.25rem; background: #F7D5BF;
   opacity: 0; transform: translateY(0.4rem); transition: opacity 0.2s ease, transform 0.3s ease; }
 .peek-hand--l { left: -0.45rem; }
@@ -243,10 +244,10 @@
 
 .navbar.is-scrolled .peek { visibility: visible; }
 /* he comes up a moment after the bar has landed */
-.navbar.is-scrolled .peek-head { transform: translateY(0); clip-path: inset(-10% -20% 8% -20%); transition-delay: 0.45s; }
+.navbar.is-scrolled .peek-head { transform: translateY(0); transition-delay: 0.45s; }
 .navbar.is-scrolled .peek-hand { opacity: 1; transform: none; transition-delay: 0.5s; }
 /* ducking: only the tip of the hat and the mittens stay */
-.navbar.is-scrolled .peek[data-duck] .peek-head { transform: translateY(78%); clip-path: inset(-10% -20% 80% -20%); transition-delay: 0s; transition-duration: 0.2s; }
+.navbar.is-scrolled .peek[data-duck] .peek-head { transform: translateY(68%); transition-delay: 0s; transition-duration: 0.2s; }
 @media (max-width: 640px) { .peek { left: 37%; } }
 @media (max-width: 359px) { .peek { display: none; } }
 @media (prefers-reduced-motion: reduce) { .peek-head, .peek-hand, .peek-pupil { transition: none; } .peek-eyes { animation: none; } }

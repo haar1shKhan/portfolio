@@ -484,6 +484,7 @@ export function PeekGnome() {
 
   return (
     <div ref={ref} className="peek" aria-hidden="true">
+      <div className="peek-window">
       <svg className="peek-head" viewBox="55 0 90 135">
         <HeadBase />
         <path d="M76 87 Q85 82 93 87 M107 87 Q115 82 124 87" fill="none" {...line(3)} />
@@ -503,6 +504,7 @@ export function PeekGnome() {
         <rect x="60" y="72" width="80" height="18" rx="9" fill={ORANGE} {...line()} />
         <path d="M74 74 L74 88 M87 73 L87 89 M100 73 L100 89 M113 73 L113 89 M126 74 L126 88" fill="none" {...line(2)} opacity="0.3" />
       </svg>
+      </div>
       {/* mittens holding the rim */}
       <span className="peek-hand peek-hand--l" />
       <span className="peek-hand peek-hand--r" />
