@@ -516,3 +516,28 @@ export function PeekGnome() {
     </div>
   );
 }
+
+/* Rope gnome for the page transition: a still drawing (no clock, no listeners). He hangs beside his rope, which
+   runs far above him, so PageTransition only has to move the one element down the screen. */
+export function RopeGnome({ className }) {
+  const rope = "M162 -3000 L162 196";
+  return (
+    <svg className={className} viewBox="30 0 150 194">
+      <path d={rope} stroke={INK} strokeWidth="9" />
+      <path d={rope} stroke={SAND} strokeWidth="4" strokeDasharray="7 5" />
+      <Boots l={86} r={120} />
+      <path d={BODY} fill="#2B2B2B" {...line()} />
+      <Arms d="M72 140 Q52 136 46 112 M128 136 Q150 130 160 112 M128 152 Q146 168 160 156" />
+      <Hand x={45} y={108} />
+      <HeadBase />
+      <HappyEyes />
+      <Beard />
+      <SmileMouth />
+      <MoustacheNose />
+      <path d="M66 80 Q62 44 90 24 Q104 14 100 2 Q120 10 122 32 Q138 52 134 80 Z" fill={ORANGE} {...line()} />
+      <rect x="60" y="72" width="80" height="20" rx="10" fill={ORANGE} {...line()} />
+      <Hand x={162} y={110} />
+      <Hand x={162} y={155} />
+    </svg>
+  );
+}

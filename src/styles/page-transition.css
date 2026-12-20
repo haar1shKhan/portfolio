@@ -1,2 +1,5 @@
 .pt-sheet { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: #FF4D00; visibility: hidden; will-change: transform; }
 .pt-sheet img { width: clamp(7rem, 16vw, 11rem); height: auto; }
+/* the gnome on his rope, left side, above the sheet */
+.pt-climber { position: fixed; top: 0; left: 5vw; z-index: 9001; pointer-events: none; visibility: hidden; will-change: transform; }
+.pt-gnome { display: block; height: clamp(6rem, 18vh, 9.5rem); width: auto; aspect-ratio: 150 / 194; overflow: visible; }
