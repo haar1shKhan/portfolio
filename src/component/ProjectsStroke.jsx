@@ -12,22 +12,32 @@ gsap.registerPlugin(ScrollTrigger);
 // Everything on the stage is laid out in design units (a 1440 × 860 screen) and the stage is scaled to the viewport.
 // The wave crests over even cards and troughs under odd ones; with A 200 it stays clear of every card's corners.
 // The heading lives in the top-right corner (to y ≈ 165), so labels above the line start below it.
-const D = {
-  H: 860, mid: 470, A: 200, x0: 780, S: 800,
+const WIDE = {
+  W: 1440, H: 860, mid: 470, A: 200, x0: 780, S: 800,
   cardW: 520, cardH: 330, reach: 700,
   evenCard: 388, oddCard: 222, evenLabel: 188, oddLabel: 708,
   stroke: 10, ink: 7, // screen px, the same as the services line
-  gnome: { left: -HOSE_NOZZLE.edge, top: 450 }, // the hose's end sits flush with the screen's left edge
-  hose: 0.12, // share of the pin spent with the gnome straining at the tap before the paint flows
+  gnome: { size: 1, top: 450 },
+  swing: [103, 280], // how far the line's first curve reaches out of the nozzle, and into the first crest
 };
-const N = { x: D.gnome.left + HOSE_NOZZLE.x, y: D.gnome.top + HOSE_NOZZLE.y }; // the nozzle's tip on the stage
+// Upright screens (phones, tablets held upright): the same scene on a 420 × 800 screen, the gnome in the bottom corner.
+const TALL = {
+  W: 420, H: 800, mid: 425, A: 150, x0: 410, S: 400,
+  cardW: 300, cardH: 190, reach: 350,
+  evenCard: 387, oddCard: 273, evenLabel: 196, oddLabel: 600,
+  stroke: 7, ink: 4.5,
+  gnome: { size: 0.62, top: 585 },
+  swing: [50, 180],
+};
+const HOSE = 0.12; // share of the pin spent with the gnome straining at the tap before the paint flows
 const smooth = (u) => u * u * (3 - 2 * u);
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 
-// Desktop projects section: the fire hose gnome strains at his nozzle's tap until it bursts open, then the
+// Projects section: the fire hose gnome strains at his nozzle's tap until it bursts open, then the
 // orange stroke weaves sideways over and under the cards while the section is pinned. Each card grows as the
-// stroke's tip reaches it. Phones keep Project.jsx (see ProjectsSection).
+// stroke's tip reaches it.
 export default function ProjectsStroke({ data: projectsSection, projects = [], moreCount = 0 }) {
+  const wrapRef = useRef(null);
   const pinRef = useRef(null);
   const stageRef = useRef(null);
   const svgRef = useRef(null);
@@ -37,6 +47,7 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
   const labelsRef = useRef([]);
   const headRef = useRef(null);
   const barRef = useRef(null);
+  const gnomeRef = useRef(null);
   const hosePose = useRef(0);
 
   useEffect(() => {
@@ -48,29 +59,38 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
       st?.kill();
       const VW = window.innerWidth;
       const VH = window.innerHeight;
+      const small = VW <= 1024;
+      const tall = small && VH > VW;
+      const D = tall ? TALL : WIDE;
+      const u = D.S / WIDE.S; // the design's lengths along the line, relative to the wide one
+      wrapRef.current.classList.toggle("is-tall", tall);
       // never drawn bigger than the 1440px design, so browser zoom-out makes it smaller like the rest of the site
-      const k = Math.min(VW / 1440, VH / D.H, 1);
+      const k = Math.min(VW / D.W, VH / D.H, tall ? 1.6 : 1);
+      const g = D.gnome.size;
+      const gx = -HOSE_NOZZLE.edge * g; // the hose's end sits flush with the screen's left edge
+      const N = { x: gx + HOSE_NOZZLE.x * g, y: D.gnome.top + HOSE_NOZZLE.y * g }; // the nozzle's tip on the stage
+      Object.assign(gnomeRef.current.style, { left: `${gx}px`, top: `${D.gnome.top}px`, width: `${HOSE_NOZZLE.w * g}px`, height: `${HOSE_NOZZLE.h * g}px` });
       const offY = (VH - D.H * k) / 2;
       const vw = VW / k; // the viewport's width in design units
       const L = D.x0 + (count - 1) * D.S;
-      const W = L + Math.max(620, vw * 0.43);
+      const W = L + (tall ? vw / 2 : Math.max(620, vw * 0.43));
 
       // From the nozzle, swing up onto the first crest, then weave. The orange stroke plus its ink shadow form one
       // band; centre that band (not the orange alone) in the nozzle's mouth so neither pokes out of it.
       const half = D.ink / k / 2;
       const s = { x: N.x - half, y: N.y - half };
-      let d = `M${s.x.toFixed(1)} ${s.y.toFixed(1)} C${s.x + 103} ${s.y - 14} ${D.x0 - 280} ${D.mid - D.A} ${D.x0} ${D.mid - D.A}`;
+      let d = `M${s.x.toFixed(1)} ${s.y.toFixed(1)} C${s.x + D.swing[0]} ${s.y - 14 * u} ${D.x0 - D.swing[1]} ${D.mid - D.A} ${D.x0} ${D.mid - D.A}`;
       // Weave until just before the last ("All projects") card, then turn and run into the edge it faces, ending
       // tucked under the card so the paint reads as flowing into it.
       const wave = (x) => D.mid - D.A * Math.cos((Math.PI * (x - D.x0)) / D.S);
-      const xa = L - 340;
+      const xa = L - 340 * u;
       for (let x = D.x0 + 8; x <= xa; x += 8) d += ` L${x} ${wave(x).toFixed(1)}`;
       const lastBelow = (count - 1) % 2 === 0; // even cards sit below the line, so it enters from the top
       const edge = lastBelow ? D.evenCard : D.oddCard + D.cardH;
       const dir = lastBelow ? -1 : 1; // which side of the edge the line comes from
       const ya = wave(xa);
       const slope = ((D.A * Math.PI) / D.S) * Math.sin((Math.PI * (xa - D.x0)) / D.S);
-      d += ` C${xa + 110} ${(ya + 110 * slope).toFixed(1)} ${L} ${edge + dir * 150} ${L} ${edge - dir * 24}`;
+      d += ` C${xa + 110 * u} ${(ya + 110 * u * slope).toFixed(1)} ${L} ${edge + dir * 150 * u} ${L} ${edge - dir * 24}`;
 
       const stage = stageRef.current;
       const svg = svgRef.current;
@@ -84,7 +104,7 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
       [line, ink].forEach((p) => { p.setAttribute("d", d); p.setAttribute("stroke-width", (D.stroke / k).toFixed(2)); });
       ink.setAttribute("transform", `translate(${(D.ink / k).toFixed(2)} ${(D.ink / k).toFixed(2)})`);
       // never under the fixed navbar (~80px tall, not scaled); still ends above the labels that pass beneath it
-      gsap.set(headRef.current, { top: Math.max(offY + 92 * k, 96), right: 96 * k + Math.max(0, (VW - 1440) / 2), scale: k, transformOrigin: "100% 0" });
+      gsap.set(headRef.current, { top: Math.max(offY + 92 * k, small ? 88 : 96), right: tall ? 20 : 96 * k + Math.max(0, (VW - 1440) / 2), scale: k, transformOrigin: "100% 0" });
       const total = line.getTotalLength();
       [line, ink].forEach((p) => { p.style.strokeDasharray = `${total} ${total}`; });
 
@@ -102,8 +122,8 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
 
       const update = () => {
         const p = st ? st.progress : 0;
-        hosePose.current = clamp01(p / D.hose);
-        const r = clamp01((p - D.hose * 0.83) / (1 - D.hose * 0.83)); // the tap gives just before he's fully lost control
+        hosePose.current = clamp01(p / HOSE);
+        const r = clamp01((p - HOSE * 0.83) / (1 - HOSE * 0.83)); // the tap gives just before he's fully lost control
         const len = r * total;
         line.style.strokeDashoffset = total - len;
         ink.style.strokeDashoffset = total - len;
@@ -124,7 +144,7 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
       st = ScrollTrigger.create({
         trigger: pinRef.current,
         start: "top top",
-        end: `+=${Math.round((total * k) / (1 - D.hose) * 1.05)}`,
+        end: `+=${Math.round((total * k) / (1 - HOSE) * 1.05)}`,
         pin: true,
         refreshPriority: 3, // pins refresh in page order (hero > about > projects > process) so spacers stack correctly
         onUpdate: update,
@@ -138,6 +158,8 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
     ScrollTrigger.addEventListener("refresh", onRefresh);
     let raf = 0, t = 0, lastW = window.innerWidth, lastH = window.innerHeight;
     const onResize = () => {
+      // a phone's URL bar only changes the height, mid-scroll: rebuilding the pin then would make the page jump
+      if (lastW <= 1024 && window.innerWidth === lastW) return;
       clearTimeout(t);
       t = setTimeout(() => {
         if (window.innerWidth === lastW && window.innerHeight === lastH) return;
@@ -161,7 +183,7 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
   const num = (i) => String(i + 1).padStart(2, "0");
 
   return (
-    <div id="portfolio" className="ps-wrap">
+    <div id="portfolio" className="ps-wrap" ref={wrapRef}>
       <div className="ps-pin" ref={pinRef}>
         <div className="ps-stage" ref={stageRef}>
           <svg className="ps-svg" ref={svgRef} aria-hidden="true">
@@ -169,11 +191,7 @@ export default function ProjectsStroke({ data: projectsSection, projects = [], m
             <path ref={lineRef} className="ps-line" />
           </svg>
 
-          <HoseGnome
-            poseRef={hosePose}
-            className="ps-gnome"
-            style={{ left: D.gnome.left, top: D.gnome.top, width: HOSE_NOZZLE.w, height: HOSE_NOZZLE.h }}
-          />
+          <div className="ps-gnome" ref={gnomeRef}><HoseGnome poseRef={hosePose} style={{ display: "block", width: "100%", height: "100%" }} /></div>
 
           {projects.map((p, i) => (
             <div key={`l-${p.slug}`} className="ps-label" ref={(el) => (labelsRef.current[i] = el)}>

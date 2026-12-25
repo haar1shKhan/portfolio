@@ -131,13 +131,6 @@
 
   .service-card {
     width: 100%;
-    align-self: center !important;
-    padding: 1.5rem;
-    transform: none !important;
-  }
-
-  .services-line {
-    display: none; /* hide SVG line on mobile for clarity */
   }
 }
 
@@ -183,12 +176,12 @@ html body .services-line { top: calc(8% + 9rem); padding: 1rem 1rem 0; box-sizin
 
 .services-heading .svc-dot { color: #FF4D00; }
 
-/* Desktop: the bucket gnome replaces the full stop (Service2.jsx places him so his bucket's mouth sits on the dot) */
+/* The bucket gnome replaces the full stop (Service2.jsx places him so his bucket's mouth sits on the dot) */
 .svc-gnome { position: absolute; z-index: 3; width: 15.5rem; aspect-ratio: 240 / 200; pointer-events: none; }
 .svc-gnome svg { display: block; width: 100%; height: 100%; }
 .services-section.has-gnome .services-heading .svc-dot { visibility: hidden; }
 
-/* Desktop: the line ends in a fire-hose stub at the left edge (Service2.jsx sets its top), so it no longer fades out */
+/* The line ends in a fire-hose stub at the left edge (Service2.jsx sets its top), so it no longer fades out */
 .services-section.has-gnome .services-line { -webkit-mask-image: none; mask-image: none; }
 .svc-hose { position: absolute; left: 0; z-index: 3; width: 90px; height: 40px; pointer-events: none; }
 .svc-hose svg { display: block; width: 100%; height: 100%; }
@@ -197,3 +190,22 @@ html body .services-line { top: calc(8% + 9rem); padding: 1rem 1rem 0; box-sizin
 .svc-hose .hose-blob { animation: hose-blob 0.9s ease-in forwards; }
 @keyframes hose-blob { from { transform: translateX(0); } to { transform: translateX(-110px); } }
 @media (prefers-reduced-motion: reduce) { .svc-hose .hose-blob { animation: none; opacity: 0; } }
+
+/* Tablets and phones: the same scene, sized to the screen. The heading is set flush against the gnome, so however
+   it wraps, the full stop he stands on always has his width free beside it. */
+@media (max-width: 1024px) {
+  .services-section { --gnome: clamp(7rem, 39vw, 15.5rem); }
+  html body .services-section { padding-inline: 0; }
+  .services-section .services-wrapper { padding: 0; }
+  .services-section .services-heading, .services-section .services-subtitle { text-align: right; padding-inline: 1.25rem calc(var(--gnome) * 0.84 + 0.75rem); }
+  .services-section .services-heading { font-size: clamp(1.7rem, 9vw, 3.25rem); line-height: 1.05; margin: 0.75rem 0 0; }
+  .services-section .services-subtitle { margin: 1.5rem 0 0; }
+  .svc-gnome { width: var(--gnome); }
+
+  .services-section .services-stage { gap: clamp(6rem, 22vw, 10rem); padding: clamp(5rem, 18vw, 8rem) clamp(1rem, 5vw, 4rem) clamp(13rem, 50vw, 17rem); }
+  .services-section .service-card { width: 78%; }
+  .services-section .card-text { padding: 1.25rem 1.5rem 1.75rem; }
+
+  html body .services-line { top: 0; left: 0; width: 100%; padding: 0; transform: none; }
+  .svc-hose { width: 4rem; height: 1.7778rem; }
+}

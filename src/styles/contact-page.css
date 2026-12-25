@@ -75,3 +75,21 @@
   .sc-actor--gemini::before { content: ""; position: absolute; left: 14%; right: 4%; top: -0.4rem; z-index: 1; height: 0.9rem; background: #E6AE62; border: 3px solid #1A1A1A; border-radius: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc *, .sc-actor--gemini { animation: none !important; transition: none !important; } }
+
+/* Tablets and phones: the rest of the worksite, under the form. Gemini's swing hangs from the right post, high enough
+   to leave the ground free for the props. */
+@media (max-width: 1024px) {
+  .sc { container-type: inline-size; }
+  .sc-board::before, .sc-board::after { display: block; height: min(27rem, 105cqw); width: 0.8rem; }
+  .sc-board::before { left: 0.25rem; }
+  .sc-board::after { right: 0.25rem; }
+  .sc-board .sc-actor--gemini { margin-bottom: 6.75rem; }
+  .sc-board .sc-actor--gemini::before { right: 0.5rem; }
+  .sc-board .sc-actor--gemini .sc-say { right: 0.25rem; }
+  .sc-prop { display: block; }
+  .sc-mail { left: auto; right: calc(max(0px, (100cqw - 34rem) / 2) + 2.4rem); width: 4rem; }
+  .sc-spill { left: calc(50% - 0.7rem); width: 5.2rem; }
+  .sc-tools { left: calc(50% - 4.7rem); width: 3.6rem; }
+  .sc-letter { display: block; animation-name: sc-post-down; }
+}
+@keyframes sc-post-down { from { left: 50%; top: 30%; transform: translate(-50%, -50%); } 85% { opacity: 1; } to { left: calc(100% - 4.4rem); top: calc(100% - 4rem); transform: translate(-50%, -50%) scale(0.4) rotate(25deg); opacity: 0; } }

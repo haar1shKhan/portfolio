@@ -554,13 +554,13 @@ export function HoseStub({ fed, className, style }) {
 
 /* ------------------------------------------------------------------------------------------------
    Peek gnome: just hat, eyes and nose over the bottom rim of the floating navbar. His eyes follow the
-   cursor and he ducks when it gets close. Shown and hidden by CSS (navbar2.css).
+   cursor (or finger) and he ducks when it gets close. Shown and hidden by CSS (navbar2.css).
 ------------------------------------------------------------------------------------------------ */
 export function PeekGnome() {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current, bar = el.closest(".navbar");
-    if (!matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0, x = 0, y = 0;
     const look = () => {
       raf = 0;
@@ -573,8 +573,22 @@ export function PeekGnome() {
       el.toggleAttribute("data-duck", d < 75);
     };
     const onMove = (e) => { x = e.clientX; y = e.clientY; raf ||= requestAnimationFrame(look); };
+    // a finger scrolling the page sends no pointermove, so he follows it through touch events, and pops back up when it lifts
+    const onTouch = (e) => onMove(e.touches[0]);
+    const onLift = () => { cancelAnimationFrame(raf); raf = 0; el.removeAttribute("data-duck"); };
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => { window.removeEventListener("pointermove", onMove); cancelAnimationFrame(raf); };
+    window.addEventListener("touchstart", onTouch, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
+    window.addEventListener("touchend", onLift);
+    window.addEventListener("touchcancel", onLift);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchstart", onTouch);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("touchend", onLift);
+      window.removeEventListener("touchcancel", onLift);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
