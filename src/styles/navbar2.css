@@ -159,11 +159,13 @@
 }
 .menu-foot a:hover, .menu-foot a:focus-visible { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1A1A1A; }
 
-/* narrow screens: no room for him to talk */
+/* narrow screens: links on the left like on wide ones, and he talks from the free space above him on the right */
 @media (max-width: 700px) {
   .menu-link { --size: max(1.5rem, min(9vw, calc((100svh - 16rem) / var(--items) / 1.35), 2.75rem)); }
-  .fullscreen-menu nav { align-items: center; }
-  .menu-say { display: none; }
+  .menu-body { margin-inline: 0 auto; }
+  /* its right edge stays 0.75rem from the screen's: he stands --to along the nav, which starts 1.25rem in */
+  .menu-say { left: auto; right: calc(100% - (100vw - 2rem - var(--to))); top: auto; bottom: 95%; padding: 0.4rem 0.7rem; font-size: 0.85rem; }
+  .menu-say::before { left: 0.9rem; top: auto; bottom: -0.45rem; margin: 0; transform: rotate(-45deg); }
 }
 @media (prefers-reduced-motion: reduce) { .menu-painter, .menu-gnome-roller, .menu-say, .menu-word[data-painted] .menu-paint { animation-duration: 1ms; animation-delay: 0s; animation-iteration-count: 1; } .menu-word { transition: none; } }
 

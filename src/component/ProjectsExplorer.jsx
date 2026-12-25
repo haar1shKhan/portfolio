@@ -1,9 +1,10 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Doodles from "./Doodles";
 import { useRouter } from "next/navigation";
 import { go } from "../lib/page-go";
+import { depthOf, layoutCards, scaleAt } from "../lib/canvas-layout";
 import gsap from "gsap";
 import "../styles/projects-page.css";
 
@@ -11,9 +12,6 @@ import "../styles/projects-page.css";
 const SHOW_STRIP = false; // bottom thumbnail strip
 const SHOW_CAPTION = false; // bottom title + prev/next bar
 
-// Composition (px at a 760px-tall stage). Project 1 is the centre of the canvas; the rest ring around it.
-// cx/cy = offset of the card's CENTRE from project 1's centre; w = width. Height always follows the image's own
-// aspect ratio, so nothing is cropped. More than 7 projects continue outward in wider rings.
 // Background doodles drift at a different speed than the cards, which gives the canvas some depth.
 const BG_DOODLES = [
   { n: "sparkle", t: "8%", l: "6%", s: 54 }, { n: "cloud", t: "12%", l: "40%", s: 96 }, { n: "planet", t: "6%", l: "72%", s: 86, rot: -10 },
@@ -22,18 +20,6 @@ const BG_DOODLES = [
   { n: "cursor", t: "86%", l: "26%", s: 64, rot: -8 }, { n: "spiral", t: "84%", l: "58%", s: 70, rot: 20 }, { n: "sparkle", t: "88%", l: "88%", s: 44 },
 ];
 
-const LAYOUT = [
-  { cx: 0, cy: 0, w: 560 },
-  { cx: 560, cy: 200, w: 380 },
-  { cx: -580, cy: -150, w: 440 },
-  { cx: 540, cy: -250, w: 420 },
-  { cx: -520, cy: 230, w: 460 },
-  { cx: 0, cy: 430, w: 440 },
-  { cx: 0, cy: -440, w: 400 },
-];
-// Each card sits at its own "depth": far cards are small and soft, near ones large. Dragging a card toward the
-// middle of the screen scales it up as if it were moving closer in 3D space.
-const DEPTH = [0.9, 0.7, 0.84, 0.66, 0.78, 0.74, 0.68];
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
 export default function ProjectsExplorer({ projects }) {
@@ -46,10 +32,11 @@ export default function ProjectsExplorer({ projects }) {
   const stripRef = useRef(null);
   const cardRefs = useRef([]);
   const pos = useRef({ x: 0, y: 0 });
-  const geo = useRef({ cards: [], worldW: 0, worldH: 0, stageW: 0, stageH: 0 });
+  const geo = useRef({ cards: [], worldW: 0, worldH: 0, stageW: 0, stageH: 0, s: 1 });
   const drag = useRef(null);
   const reduce = useRef(false);
   const n = projects.length;
+  const layout = useMemo(() => layoutCards(projects), [projects]);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 0px)") // every device gets the draggable canvas (touch drags it with a finger);
@@ -65,7 +52,8 @@ export default function ProjectsExplorer({ projects }) {
     const g = geo.current;
     if (!g.cards.length) return;
     const cx = g.stageW / 2, cy = g.stageH / 2;
-    const reach = Math.max(g.stageW, g.stageH) * 0.6;
+    // Capped so that on tall or very large screens the neighbours don't grow into the centre card.
+    const reach = Math.min(Math.max(g.stageW, g.stageH) * 0.6, 960 * g.s);
     g.cards.forEach((c, i) => {
       const el = cardRefs.current[i];
       if (!el) return;
@@ -73,9 +61,8 @@ export default function ProjectsExplorer({ projects }) {
       const dy = c.y + c.h / 2 + pos.current.y - cy;
       const t0 = clamp(1 - Math.hypot(dx, dy) / reach, 0, 1);
       const t = t0 * t0 * (3 - 2 * t0); // smoothstep
-      const base = DEPTH[i % DEPTH.length];
-      const scale = base * (0.8 + 0.55 * t);
-      gsap.set(el, { scale, opacity: 0.5 + 0.5 * Math.max(t, base - 0.2), zIndex: Math.round(scale * 100) });
+      const scale = scaleAt(i, t);
+      gsap.set(el, { scale, opacity: 0.5 + 0.5 * Math.max(t, depthOf(i) - 0.2), zIndex: Math.round(scale * 100) });
     });
   }, []);
 
@@ -86,19 +73,13 @@ export default function ProjectsExplorer({ projects }) {
     const stageW = stage.clientWidth, stageH = stage.clientHeight;
     const s = clamp(Math.min(stageH / 760, stageW / 1500), 0.55, 1.2);
     const padX = stageW / 2, padY = stageH / 2;
-    const raw = projects.map((p, i) => {
-      const b = LAYOUT[i % LAYOUT.length];
-      const ring = 1 + 0.9 * Math.floor(i / LAYOUT.length); // outer rings sit further from the centre
-      const ratio = p.imageWidth && p.imageHeight ? p.imageWidth / p.imageHeight : 16 / 9;
-      const w = b.w * s, h = w / ratio;
-      return { cx: b.cx * ring * s, cy: b.cy * ring * s, w, h };
-    });
+    const raw = layout.map((c) => ({ cx: c.cx * s, cy: c.cy * s, w: c.w * s, h: c.h * s }));
     const minX = Math.min(...raw.map((c) => c.cx - c.w / 2));
     const minY = Math.min(...raw.map((c) => c.cy - c.h / 2));
     const cards = raw.map((c) => ({ x: c.cx - c.w / 2 - minX + padX, y: c.cy - c.h / 2 - minY + padY, w: c.w, h: c.h }));
     const maxX = Math.max(...cards.map((c) => c.x + c.w));
     const maxY = Math.max(...cards.map((c) => c.y + c.h));
-    geo.current = { cards, worldW: maxX + padX, worldH: Math.max(maxY + padY, stageH), stageW, stageH };
+    geo.current = { cards, worldW: maxX + padX, worldH: Math.max(maxY + padY, stageH), stageW, stageH, s };
     cards.forEach((c, i) => {
       const el = cardRefs.current[i];
       if (el) gsap.set(el, { left: c.x, top: c.y, width: c.w, height: c.h });
@@ -106,7 +87,7 @@ export default function ProjectsExplorer({ projects }) {
     gsap.set(worldRef.current, { width: geo.current.worldW, height: geo.current.worldH });
     if (bgRef.current) gsap.set(bgRef.current, { width: geo.current.worldW, height: geo.current.worldH });
     applyDepth();
-  }, [projects, applyDepth]);
+  }, [layout, applyDepth]);
 
   const clampPos = (x, y) => {
     const g = geo.current;

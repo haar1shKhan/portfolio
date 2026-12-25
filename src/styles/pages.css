@@ -176,3 +176,9 @@
   .pg-shot:first-child, .pg-shot:last-child:nth-child(even) { grid-column: auto; }
   .pg-shot { box-shadow: 4px 4px 0 #1A1A1A; }
 }
+
+/* Phones: number beside the title, the small print below it (they used to share a cell and overlap) */
+@media (max-width: 800px) {
+  .pg-index a .pg-meta:first-child { grid-column: 1; }
+  .pg-index a .pg-index-title { grid-column: 2; }
+}

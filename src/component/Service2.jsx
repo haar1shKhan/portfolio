@@ -89,9 +89,11 @@ const cardsRef = useRef([]);
       .then((data) => setSvgContent(data));
   }, []);
 
-  // Desktop: the bucket gnome replaces the full stop, and the paint he spills runs into a fire-hose stub at the
-  // left edge (which carries it on to the hose gnome in Projects). Phones keep the plain line.
-  const [isDesktop, setIsDesktop] = useState(false);
+  // The bucket gnome replaces the full stop, and the paint he spills runs into a fire-hose stub at the left edge
+  // (which carries it on to the hose gnome in Projects). Desktop draws line5.svg; smaller screens weave their own
+  // line around the cards. null until the screen size is known.
+  const [isDesktop, setIsDesktop] = useState(null);
+  const ready = isDesktop !== null;
   const [fed, setFed] = useState(false); // the line has reached the hose: a blob of paint goes down it
   const stubRef = useRef(null);
   useEffect(() => {
@@ -105,26 +107,27 @@ const cardsRef = useRef([]);
   // The services line: line it up with the heading's full stop, on desktop reshape its end into the hose stub,
   // then draw it on scroll. Re-run on resize and font load, since all of it depends on layout.
   useEffect(() => {
-    if (!svgContent || !lineRef.current) return;
+    if (!svgContent || !lineRef.current || !ready) return;
     const box = lineRef.current;
     const svg = box.querySelector("svg");
     const line = box.querySelector("line") || box.querySelector("path:not(.svc-outline)");
     if (!svg || !line) return;
     if (!box.dataset.d) box.dataset.d = line.getAttribute("d") || "";
+    const thick = isDesktop ? 10 : 7, ink = isDesktop ? 7 : 4.5;
 
     // brand look: a thicker orange stroke over an ink outline offset to one side, like the sticker buttons
     box.querySelectorAll(".svc-outline").forEach((n) => n.remove());
     const outline = line.cloneNode();
     outline.setAttribute("class", "svc-outline");
     outline.setAttribute("stroke", "#1A1A1A");
-    outline.setAttribute("stroke-width", "10");
-    outline.setAttribute("transform", "translate(7 7)");
+    outline.setAttribute("stroke-width", thick);
+    outline.setAttribute("transform", `translate(${ink} ${ink})`);
     line.setAttribute("stroke", "#FF4D00");
-    line.setAttribute("stroke-width", "10");
+    line.setAttribute("stroke-width", thick);
     line.parentNode.insertBefore(outline, line);
 
     let tween = null;
-    // where the hose's mouth sits, measured from the top of #services (desktop). Kept relative to the section, not
+    // where the hose's mouth sits, measured from the top of #services. Kept relative to the section, not
     // as a page position: pinned sections above change height when the window does (zooming too), which moves
     // the section, and ScrollTrigger re-measures an element-relative end on every refresh.
     let hoseRel = null;
@@ -157,11 +160,14 @@ const cardsRef = useRef([]);
     // Keep the drawn line down to just below the second-to-last card, then swoop left into the hose's mouth,
     // which sits at the left edge halfway between that card and the bottom of the section.
     const reshape = () => {
+      svg.setAttribute("width", "1442");
+      svg.setAttribute("height", "2700");
+      svg.setAttribute("viewBox", "0 0 1442 2700");
       line.setAttribute("d", box.dataset.d);
       hoseRel = null;
       const sec = document.getElementById("services");
       const cards = sec ? sec.querySelectorAll(".service-card") : [];
-      if (!isDesktop || cards.length < 2) return;
+      if (cards.length < 2) return;
       const pen = cards[cards.length - 2];
       const secR = sec.getBoundingClientRect();
       const cutY = secR.top + pen.offsetTop + pen.offsetHeight + 40; // client y
@@ -191,6 +197,43 @@ const cardsRef = useRef([]);
       if (stubRef.current) stubRef.current.style.top = `${mouthY - secR.top - 20}px`;
     };
 
+    // Smaller screens: from the full stop, swing down through the free gutter beside each card, crossing over in the
+    // gaps between them, then loop under the last card into the hose's mouth. In px, measured from the section.
+    const weave = () => {
+      const sec = document.getElementById("services");
+      const dot = document.querySelector(".services-heading .svc-dot");
+      const stub = stubRef.current;
+      const cards = sec ? [...sec.querySelectorAll(".service-card")] : [];
+      hoseRel = null;
+      if (!dot || !stub || !cards.length) return;
+      box.style.transform = "";
+      const W = sec.offsetWidth, H = sec.offsetHeight;
+      svg.setAttribute("width", W);
+      svg.setAttribute("height", H);
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const s = sec.getBoundingClientRect(), b = dot.getBoundingClientRect();
+      let x = b.left + b.width * 0.5 - s.left, y = b.top + b.height * 0.82 - s.top;
+      let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
+      const swing = (nx, ny) => {
+        const my = (ny - y) * 0.55;
+        d += ` C${x.toFixed(1)} ${(y + my).toFixed(1)} ${nx.toFixed(1)} ${(ny - my).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
+        x = nx; y = ny;
+      };
+      cards.forEach((c) => {
+        const left = c.offsetLeft, right = W - left - c.offsetWidth;
+        swing(right > left ? W - right * 0.45 : left * 0.45, c.offsetTop + c.offsetHeight * 0.5);
+      });
+      const last = cards[cards.length - 1];
+      const bottom = last.offsetTop + last.offsetHeight;
+      const k = stub.offsetWidth / 90; // the stub is drawn 90 wide, its mouth centred at (62, 20)
+      const mouthX = 66 * k, mouthY = bottom + (H - bottom) * 0.62;
+      if (x < W / 2) swing(W * 0.62, bottom + (mouthY - bottom) * 0.4);
+      d += ` C${x.toFixed(1)} ${mouthY.toFixed(1)} ${(mouthX + W * 0.25).toFixed(1)} ${mouthY.toFixed(1)} ${mouthX.toFixed(1)} ${mouthY.toFixed(1)}`;
+      line.setAttribute("d", d);
+      hoseRel = mouthY;
+      stub.style.top = `${mouthY - 20 * k}px`;
+    };
+
     const arm = () => {
       tween?.scrollTrigger?.kill();
       tween?.kill();
@@ -203,7 +246,7 @@ const cardsRef = useRef([]);
         scrollTrigger: {
           trigger: ".services-stage",
           start: "top center",
-          // on desktop the line is finished as the hose's mouth reaches the middle of the screen
+          // the line is finished as the hose's mouth reaches the middle of the screen
           ...(hoseRel != null ? { endTrigger: "#services", end: `top+=${Math.round(hoseRel)} center` } : { end: "bottom center" }),
           scrub: true,
           onUpdate: (st) => setFed(st.progress > 0.995),
@@ -211,11 +254,16 @@ const cardsRef = useRef([]);
       });
     };
 
-    const run = () => { place(); reshape(); arm(); ScrollTrigger.refresh(); };
+    const run = () => { if (isDesktop) { place(); reshape(); } else weave(); arm(); ScrollTrigger.refresh(); };
     run();
     document.fonts?.ready.then(run);
-    let t = 0;
-    const onResize = () => { clearTimeout(t); t = setTimeout(run, 150); };
+    let t = 0, lastW = window.innerWidth;
+    const onResize = () => {
+      // a phone's URL bar only changes the height, mid-scroll: nothing here depends on that
+      if (!isDesktop && window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      clearTimeout(t); t = setTimeout(run, 150);
+    };
     window.addEventListener("resize", onResize);
     const late = setTimeout(run, 800);
     return () => {
@@ -225,14 +273,15 @@ const cardsRef = useRef([]);
       tween?.scrollTrigger?.kill();
       tween?.kill();
     };
-  }, [svgContent, isDesktop]);
+  }, [svgContent, isDesktop, ready]);
 
-  // Desktop: the bucket gnome stands on the heading's baseline where the full stop was. He's happy, trips, and
+  // The bucket gnome stands on the heading's baseline where the full stop was. He's happy, trips, and
   // the paint he spills is the services line (it starts at the dot, which is where his bucket's mouth lands).
   const gnomeRef = useRef(null);
   const bucketPose = useRef(0);
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!ready) return;
+    const ink = isDesktop ? 7 : 4.5;
     const place = () => {
       const g = gnomeRef.current;
       const dot = document.querySelector(".services-heading .svc-dot");
@@ -241,10 +290,10 @@ const cardsRef = useRef([]);
       const d = dot.getBoundingClientRect();
       const s = sec.getBoundingClientRect();
       const scale = g.offsetWidth / BUCKET_MOUTH.w;
-      // the line starts at the dot's base; its orange + 7px ink shadow form one band, so centre the bucket's
-      // mouth on that band (3.5px right and down of the start) rather than on the orange alone
-      g.style.left = `${d.left + d.width * 0.5 + 3.5 - s.left - BUCKET_MOUTH.x * scale}px`;
-      g.style.top = `${d.top + d.height * 0.82 + 3.5 - s.top - BUCKET_MOUTH.y * scale}px`;
+      // the line starts at the dot's base; its orange + ink shadow form one band, so centre the bucket's
+      // mouth on that band (half the shadow's offset right and down of the start) rather than on the orange alone
+      g.style.left = `${d.left + d.width * 0.5 + ink / 2 - s.left - BUCKET_MOUTH.x * scale}px`;
+      g.style.top = `${d.top + d.height * 0.82 + ink / 2 - s.top - BUCKET_MOUTH.y * scale}px`;
     };
     place();
     document.fonts?.ready.then(place);
@@ -263,12 +312,12 @@ const cardsRef = useRef([]);
       onUpdate: (s) => { b = s.progress; set(); }, onRefresh: (s) => { b = s.progress; set(); },
     });
     return () => { window.removeEventListener("resize", place); clearTimeout(late); spill.kill(); shock.kill(); };
-  }, [isDesktop]);
+  }, [isDesktop, ready]);
 
   return (
-       <section className={`services-section${isDesktop ? " has-gnome" : ""}`} id="services">
-      {isDesktop && <div className="svc-gnome" ref={gnomeRef}><BucketGnome poseRef={bucketPose} /></div>}
-      {isDesktop && <div className="svc-hose" ref={stubRef}><HoseStub fed={fed} /></div>}
+       <section className={`services-section${ready ? " has-gnome" : ""}`} id="services">
+      {ready && <div className="svc-gnome" ref={gnomeRef}><BucketGnome poseRef={bucketPose} /></div>}
+      {ready && <div className="svc-hose" ref={stubRef}><HoseStub fed={fed} /></div>}
       <Doodles items={[{"n":"cloud","t":"2.5%","l":"5%","s":84},{"n":"cup","t":"26%","l":"64%","s":88,"rot":-6},{"n":"bolt","t":"16%","r":"3%","s":40,"rot":12},{"n":"sparkle","t":"31%","l":"4%","s":40},{"n":"spiral","t":"48%","r":"5%","s":60,"rot":20},{"n":"smiley","t":"66%","l":"3%","s":50,"rot":-8},{"n":"heart","t":"82%","r":"6%","s":42,"rot":10},{"n":"flower","b":"3%","l":"9%","s":58}]} />
       <div className="services-wrapper">
         <p className="services-subtitle">

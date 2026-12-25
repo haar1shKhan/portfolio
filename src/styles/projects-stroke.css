@@ -1,4 +1,4 @@
-/* Desktop projects section: the hose gnome's stroke weaves past the cards (ProjectsStroke.jsx). Phones keep Project.jsx. */
+/* Projects section: the hose gnome's stroke weaves past the cards (ProjectsStroke.jsx). */
 .ps-wrap { position: relative; background: #F5F0E8; }
 
 .ps-pin {
@@ -9,7 +9,7 @@
   color: #1A1A1A;
 }
 
-/* The stage is laid out in 1440 × 860 design px and scaled/moved from JS. */
+/* The stage is laid out in design px (1440 × 860, or 420 × 800 on upright screens: .is-tall) and scaled/moved from JS. */
 .ps-stage { position: absolute; top: 0; left: 0; height: 860px; will-change: transform; }
 .ps-svg { position: absolute; inset: 0; overflow: visible; }
 .ps-line, .ps-ink { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -89,3 +89,21 @@
 
 .ps-progress { position: absolute; left: 6rem; right: 6rem; bottom: 1.25rem; height: 4px; border-radius: 4px; background: #E8E0D0; }
 .ps-progress div { height: 100%; border-radius: 4px; background: #1A1A1A; transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Upright phones and tablets: sizes in the 420 × 800 design */
+.is-tall .ps-card { width: 300px; height: 190px; border-radius: 12px; box-shadow: 4px 4px 0 #1A1A1A; }
+.is-tall .ps-card.is-active { box-shadow: 4px 4px 0 #FF4D00; }
+.is-tall .ps-card.ps-end { padding: 22px; font-size: 36px; }
+.is-tall .ps-card.ps-end.is-active { box-shadow: 4px 4px 0 #1A1A1A; }
+.is-tall .ps-label { width: 300px; gap: 2px; }
+.is-tall .ps-label-row { gap: 8px; }
+.is-tall .ps-num { font-size: 32px; }
+.is-tall .ps-title { font-size: 21px; }
+.is-tall .ps-meta { font-size: 13px; }
+.is-tall .ps-head { gap: 4px; }
+.is-tall .ps-eyebrow { font-size: 12px; }
+.is-tall .ps-heading { font-size: 32px; }
+@media (max-width: 1024px) {
+  .ps-pin { height: 100lvh; } /* the largest viewport, so no strip shows under the pin when the URL bar hides */
+  .ps-progress { left: 1.5rem; right: 1.5rem; bottom: calc(100lvh - 100svh + 1.25rem); }
+}

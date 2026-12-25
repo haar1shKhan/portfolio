@@ -26,25 +26,19 @@ const Contact = () => {
   const btnRef = useRef(null);
   const gnomeRef = useRef(null);
   const gnomePose = useRef(0);
-  const [isDesktop, setIsDesktop] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMounted(true), []);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1025px)");
-    const on = () => setIsDesktop(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-
-  // Desktop: after all that work the fire-hose gnome sits on the card's top edge, legs dangling, with an ice cream.
+  // After all that work the fire-hose gnome sits on the card's top edge, legs dangling, with an ice cream.
   // He sits outside the card (it clips its content) and is placed by its untransformed layout box.
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!mounted) return;
     const g = gnomeRef.current, card = wrapperRef.current;
     if (!g || !card) return;
-    const S = 0.9;
     const place = () => {
-      g.style.left = `${card.offsetLeft + card.offsetWidth - CHILL.w * S - 72}px`;
+      const S = g.offsetWidth / CHILL.w; // his size is set in contact2.css
+      g.style.left = `${card.offsetLeft + card.offsetWidth - CHILL.w * S - 80 * S}px`;
       g.style.top = `${card.offsetTop - CHILL.edge * S}px`;
     };
     place();
@@ -62,7 +56,7 @@ const Contact = () => {
       });
     }, sectionRef);
     return () => { window.removeEventListener("resize", place); ctx.revert(); };
-  }, [isDesktop]);
+  }, [mounted]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -151,7 +145,7 @@ const Contact = () => {
         {contact.eyebrow}
       </h2>
 
-      {isDesktop && (
+      {mounted && (
         <div ref={gnomeRef} className="contact-gnome">
           <ChillGnome poseRef={gnomePose} />
         </div>

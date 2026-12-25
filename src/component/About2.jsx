@@ -66,7 +66,8 @@ const About = ({ data: about }) => {
           pinSpacing: true,
           invalidateOnRefresh: true,
           snap: {
-            snapTo: "labels",
+            // small screens: always on to the next stop in the direction of the swipe; "labels" pulls a short swipe back
+            snapTo: window.innerWidth <= 1024 ? "labelsDirectional" : "labels",
             duration: { min: 0.6, max: 1.3 },
             delay: 0.05,
             ease: "power3.inOut",

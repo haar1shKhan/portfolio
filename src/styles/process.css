@@ -64,7 +64,7 @@
   .pw-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: clamp(8rem, 20vh, 9.5rem); gap: 1rem; }
   .pw-num { font-size: min(24vh, calc(36 * var(--vw))); }
   .pw-title { font-size: clamp(1.8rem, 5vh, 2.6rem); margin-top: 0.2rem; }
-  .pw-count { display: none; }
+  .pw-count { margin-top: 0.5rem; }
   .pw-right { border-left: 0; border-top: 1px solid currentColor; padding: 1rem 0 0; height: auto; align-self: stretch; }
   .pw-frame { width: min(60%, 13.75rem); max-height: 20vh; }
   .pw-slide p { font-size: 1rem; max-width: 34ch; }
@@ -102,4 +102,13 @@
   .pw-grid { inset: 0 0 calc(100lvh - 100svh) 0; padding-top: clamp(10.75rem, 24vh, 12rem); }
   .pw-head h2 { font-size: 1.3rem; }
   .pw-num { font-size: min(20vh, calc(32 * var(--vw))); }
+}
+@media (max-width: 860px) { .pw-frame--art { width: min(100%, 24rem); max-height: 28svh; } }
+/* phones held sideways: number and art side by side, like the wide layout */
+@media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
+  .pw-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; padding-top: 8rem; }
+  .pw-num { font-size: 30svh; }
+  .pw-right { border-top: 0; border-left: 1px solid currentColor; padding: 0 0 0 1.25rem; }
+  .pw-slide { gap: 0.6rem; }
+  .pw-frame--art { max-height: 36svh; }
 }
